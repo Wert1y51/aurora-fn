@@ -1,13 +1,13 @@
 /**
- * Silky Inertial Smooth Scroll (Lenis-style) + Bidirectional Staggered Reveal
- * Delivers weighted, buttery smooth mouse-wheel, anchor, and scroll-to-top motion
- * at any refresh rate (60Hz–240Hz) while cleanly respecting modals and reduced motion.
+ * Always-Active Inertial Smooth Scroll (Lenis-style) + Bidirectional Scroll Up/Down Animations
+ * Provides weighted, silky mouse-wheel scrolling, scroll-driven hero depth transitions,
+ * and smooth staggered block reveals in BOTH scroll directions (down and back up).
  */
 export function initScrollAnimations() {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.querySelector('.site-header');
   const progressBar = document.getElementById('scroll-progress');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
+  const heroContent = document.querySelector('.hero-content');
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
   const navLinks = Array.from(document.querySelectorAll('.header-nav .nav-link'));
   const sections = navLinks
@@ -17,14 +17,8 @@ export function initScrollAnimations() {
     })
     .filter(Boolean);
 
-  if (prefersReduced) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-    scrollTopBtn?.addEventListener('click', () => window.scrollTo(0, 0));
-    return;
-  }
-
   // =========================================================
-  // 1. Inertial Smooth Wheel & Anchor Scroll Engine
+  // 1. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
   // =========================================================
   let currentY = window.scrollY;
   let targetY = window.scrollY;
@@ -36,14 +30,25 @@ export function initScrollAnimations() {
 
   const clampY = (val) => Math.max(0, Math.min(getMaxScroll(), val));
 
-  const updateChrome = (y) => {
+  const updateScrollDrivenUI = (y) => {
     header?.classList.toggle('is-scrolled', y > 20);
-    scrollTopBtn?.classList.toggle('is-shown', y > 320);
+    scrollTopBtn?.classList.toggle('is-shown', y > 280);
 
     if (progressBar) {
       const maxScroll = Math.max(1, getMaxScroll());
       const progress = Math.min(1, Math.max(0, y / maxScroll));
       progressBar.style.transform = `scaleX(${progress})`;
+    }
+
+    // Continuous smooth hero glide on scroll down & smooth return on scroll up
+    if (heroContent) {
+      const vh = Math.max(1, window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / (vh * 0.72)));
+      const liftY = -ratio * 78;
+      const fade = 1 - ratio * 0.88;
+      const scale = 1 - ratio * 0.05;
+      heroContent.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      heroContent.style.opacity = fade.toFixed(3);
     }
 
     const probe = y + 200;
@@ -62,14 +67,14 @@ export function initScrollAnimations() {
     const dt = lastTime ? Math.min(0.05, (now - lastTime) * 0.001) : 0.016;
     lastTime = now;
 
-    // Frame-rate-independent exponential damping (silky weighted deceleration)
-    const ease = 1 - Math.exp(-7.8 * dt);
+    // Silky weighted exponential easing (consistent across 60Hz–240Hz monitors)
+    const ease = 1 - Math.exp(-6.8 * dt);
     const diff = targetY - currentY;
 
-    if (Math.abs(diff) < 0.45) {
+    if (Math.abs(diff) < 0.4) {
       currentY = targetY;
       window.scrollTo(0, currentY);
-      updateChrome(currentY);
+      updateScrollDrivenUI(currentY);
       isAnimating = false;
       lastTime = 0;
       return;
@@ -77,7 +82,7 @@ export function initScrollAnimations() {
 
     currentY += diff * ease;
     window.scrollTo(0, currentY);
-    updateChrome(currentY);
+    updateScrollDrivenUI(currentY);
     window.requestAnimationFrame(stepSmoothScroll);
   };
 
@@ -93,32 +98,31 @@ export function initScrollAnimations() {
     }
   };
 
-  // Smooth mouse wheel scrolling (skip when a modal dialog is open or zooming with Ctrl)
+  // Smooth inertial mouse wheel & trackpad scrolling (skip inside open dialogs or Ctrl+zoom)
   window.addEventListener(
     'wheel',
     (e) => {
       if (e.ctrlKey || document.querySelector('dialog[open]')) return;
       e.preventDefault();
 
-      // Normalize pixel/line/page wheel deltas across mice and Windows trackpads
       let delta = e.deltaY;
-      if (e.deltaMode === 1) delta *= 32;
+      if (e.deltaMode === 1) delta *= 34;
       else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
 
       const base = isAnimating ? targetY : window.scrollY;
-      smoothScrollTo(base + delta * 1.05);
+      smoothScrollTo(base + delta * 1.15);
     },
     { passive: false },
   );
 
-  // Keep engine synced if user drags scrollbar, uses keyboard, or swipes on touch
+  // Sync engine cleanly if user drags scrollbar, uses touch swipe, or presses PageDown/Up
   window.addEventListener(
     'scroll',
     () => {
       if (!isAnimating) {
         currentY = window.scrollY;
         targetY = window.scrollY;
-        updateChrome(currentY);
+        updateScrollDrivenUI(currentY);
       }
     },
     { passive: true },
@@ -128,12 +132,12 @@ export function initScrollAnimations() {
     'resize',
     () => {
       targetY = clampY(targetY);
-      updateChrome(window.scrollY);
+      updateScrollDrivenUI(window.scrollY);
     },
     { passive: true },
   );
 
-  // Smooth anchor links (#about, #game, #top)
+  // Smooth scrolling for navigation & anchor links
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
@@ -174,8 +178,8 @@ export function initScrollAnimations() {
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.1,
+      rootMargin: '0px 0px -6% 0px',
     },
   );
 
@@ -183,7 +187,6 @@ export function initScrollAnimations() {
     const rect = el.getBoundingClientRect();
     const isHero = Boolean(el.closest('.hero'));
     if (isHero) {
-      // Let hero elements animate smoothly in on first paint
       el.dataset.exit = 'bottom';
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
@@ -199,5 +202,5 @@ export function initScrollAnimations() {
     observer.observe(el);
   });
 
-  updateChrome(window.scrollY);
+  updateScrollDrivenUI(window.scrollY);
 }
