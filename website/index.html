@@ -20,6 +20,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="Aurora Home">
@@ -30,14 +32,13 @@
           <circle cx="32" cy="18" r="3" fill="#0EA5E9" />
         </svg>
         <span class="brand-name">Aurora</span>
-        <span class="badge badge-accent brand-badge">10.40</span>
       </a>
 
       <nav class="header-nav" aria-label="Навигация">
-        <a href="#ecosystem" class="nav-link" data-i18n="nav.ecosystem">Экосистема</a>
-        <a href="#season-x" class="nav-link" data-i18n="nav.seasonx">Сезон X</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Атмосфера</a>
+        <a href="#season-x" class="nav-link" data-i18n="nav.seasonx">Локации и лут</a>
         <a href="#account" class="nav-link" data-i18n="nav.account">Aurora ID</a>
-        <a href="#roadmap" class="nav-link" data-i18n="nav.roadmap">Этапы</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">Преимущества</a>
       </nav>
 
       <div class="header-actions">
@@ -57,7 +58,7 @@
         </button>
 
         <button type="button" class="btn btn-primary btn-sm" id="header-auth-btn" command="show-modal" commandfor="auth-dialog" data-i18n="header.auth">
-          Aurora ID
+          Войти
         </button>
       </div>
     </div>
@@ -67,377 +68,203 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.eyebrow">FORTNITE 10.40 · CHAPTER 1 · SEASON X</span>
-          </span>
+        <div class="hero-copy" data-reveal="left">
+          <span class="section-kicker" data-i18n="hero.kicker">FORTNITE 10.40 · CHAPTER 1 · SEASON X</span>
 
           <h1 class="hero-title" data-i18n="hero.title">
             Десятый сезон Fortnite. <span class="hero-title-accent">Чистый взгляд</span> на классику.
           </h1>
 
           <p class="hero-lead" data-i18n="hero.lead">
-            Независимая экосистема для билда 10.40 без визуального шума: воздушный интерфейс Daylight Frost, единый Windows-лаунчер и аккуратное оформление прямо внутри игрового лобби.
+            Независимый проект для билда 10.40 без визуального шума: выверенная эстетика Daylight Frost, стабильный EU-кластер и единый аккаунт Aurora ID.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" class="btn btn-primary" command="show-modal" commandfor="auth-dialog" data-i18n="hero.ctaPrimary">
-              Создать Aurora ID
+              Войти в Aurora ID
             </button>
-            <a href="#ecosystem" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
-              Обзор лаунчера
+            <a href="#season-x" class="btn btn-secondary" data-i18n="hero.ctaSecondary">
+              Исследовать локации
             </a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric-box">
               <span class="metric-value">10.40</span>
-              <span class="metric-label" data-i18n="hero.m1">CL-9127471 · UE 4.23</span>
+              <span class="metric-label" data-i18n="hero.m1">Билд CL-9127471 · UE 4.23</span>
             </div>
             <div class="metric-box">
-              <span class="metric-value">1-Click</span>
-              <span class="metric-label" data-i18n="hero.m2">Discord + Email вход</span>
+              <span class="metric-value">Aurora ID</span>
+              <span class="metric-label" data-i18n="hero.m2">Discord и Email вход</span>
             </div>
             <div class="metric-box">
               <span class="metric-value">100% Free</span>
-              <span class="metric-label" data-i18n="hero.m3">Без доната и pay-to-win</span>
+              <span class="metric-label" data-i18n="hero.m3">Полный шкафчик без доната</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal="right">
           <figure class="hero-frame">
-            <img
-              src="./assets/hero-zeropoint.jpg"
-              alt="Zero Point над заснеженным островом Fortnite Season X в стиле Aurora Daylight Frost"
-              class="hero-img"
-              width="1200"
-              height="750"
-            />
+            <div class="hero-img-wrap">
+              <img
+                src="./assets/hero-zeropoint.jpg"
+                alt="Zero Point над заснеженным островом Fortnite Season X в стиле Aurora Daylight Frost"
+                class="hero-img"
+                data-parallax="16"
+                width="1280"
+                height="720"
+              />
+            </div>
             <figcaption class="hero-frame-bar">
-              <span class="mono" style="font-weight: 700;" data-i18n="hero.cardTitle">ZERO POINT · STAGE 01</span>
-              <span class="badge badge-cyan" data-i18n="hero.cardBadge">Сайт готов · Билд 10.40 в планах</span>
+              <span class="mono" style="font-weight: 700;" data-i18n="hero.cardTitle">ZERO POINT · SEASON X</span>
+              <span class="hero-frame-state" data-i18n="hero.cardState">ONLINE · 10.40</span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Ecosystem Showcase -->
-    <section class="section" id="ecosystem">
+    <!-- 10.40 In-Game Experience -->
+    <section class="section" id="experience">
       <div class="container">
-        <div class="ecosystem-header">
-          <div class="section-header">
-            <span class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span data-i18n="eco.eyebrow">ЕДИНАЯ СИСТЕМА</span>
-            </span>
-            <h2 class="section-title" data-i18n="eco.title">Сайт, лаунчер и игра в одном ритме</h2>
-            <p class="section-lead" data-i18n="eco.lead">
-              Переключай вкладки ниже, чтобы посмотреть интерактивный макет будущего лаунчера и то, как оформление Aurora будет выглядеть прямо внутри лобби 10.40.
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="exp.kicker">ИГРОВОЙ ОПЫТ 10.40</span>
+          <h2 class="section-title" data-i18n="exp.title">Чистое лобби и классический геймплей</h2>
+          <p class="section-lead" data-i18n="exp.lead">
+            Мы перенесли дух финального сезона Первой главы в современную оболочку — без перегруженных меню, рекламы и навязчивых окон.
+          </p>
+        </div>
+
+        <div class="experience-showcase" data-reveal="scale">
+          <img
+            src="./assets/ingame-lobby.jpg"
+            alt="Минималистичное лобби Fortnite 10.40 в стиле Aurora"
+            class="experience-bg"
+            data-parallax="18"
+            width="1280"
+            height="720"
+          />
+          <div class="experience-scrim" aria-hidden="true"></div>
+
+          <div class="experience-topbar">
+            <span class="experience-label">AURORA FN · LOBBY 10.40</span>
+            <span class="experience-label">DAYLIGHT FROST EDITION</span>
+          </div>
+
+          <div class="experience-content">
+            <div class="motd-card">
+              <span class="motd-kicker">AURORA NEWS · SEASON X</span>
+              <h3 style="font-size: 1.25rem; font-weight: 800;" data-i18n="exp.motdTitle">Добро пожаловать в Aurora 10.40</h3>
+              <p style="font-size: 0.9rem; color: #334155;" data-i18n="exp.motdBody">
+                Фирменный фон лобби Daylight Frost, аккуратные новости патчей, бесплатная ротация магазина и полный доступ к предметам Chapter 1.
+              </p>
+            </div>
+
+            <div class="shop-mini-grid">
+              <div class="shop-mini-card is-legendary">
+                <span class="mono" style="font-size: 0.7rem; color: #fbbf24;">LEGENDARY · FREE</span>
+                <strong style="font-size: 1rem;">Catalyst Zero</strong>
+                <span style="font-size: 0.8rem; color: #cbd5e1;">0 V-Bucks · Season X</span>
+              </div>
+              <div class="shop-mini-card">
+                <span class="mono" style="font-size: 0.7rem; color: #c4b5fd;">EPIC · DAILY</span>
+                <strong style="font-size: 1rem;">Zero Point Wrap</strong>
+                <span style="font-size: 0.8rem; color: #cbd5e1;">Daily Rotation</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-bottom">
+            <span style="font-weight: 700; font-size: 0.95rem;">SOLO &amp; DUOS · SEASON X (10.40)</span>
+            <span class="mono" style="font-size: 0.78rem; opacity: 0.88;">EU Cluster · CL-9127471</span>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="surface-card is-interactive pillar-card" data-reveal data-delay="1">
+            <span class="pillar-num">01 / LOCKER</span>
+            <h3 style="font-size: 1.18rem; font-weight: 800;" data-i18n="exp.c1Title">Полный шкафчик Season X</h3>
+            <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="exp.c1Body">
+              Все экипировки, кирки, дельтапланы и эмоции до десятого сезона включительно открыты бесплатно и синхронизируются с аккаунтом.
             </p>
-          </div>
+          </article>
 
-          <div class="tablist" role="tablist" aria-label="Компоненты Aurora">
-            <button type="button" class="tab-btn" role="tab" id="tab-launcher" aria-selected="true" aria-controls="panel-launcher" data-i18n="eco.tabLauncher">
-              Лаунчер Aurora
-            </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-ingame" aria-selected="false" aria-controls="panel-ingame" tabindex="-1" data-i18n="eco.tabIngame">
-              Внутри игры 10.40
-            </button>
-            <button type="button" class="tab-btn" role="tab" id="tab-arch" aria-selected="false" aria-controls="panel-arch" tabindex="-1" data-i18n="eco.tabArch">
-              Архитектура
-            </button>
-          </div>
-        </div>
+          <article class="surface-card is-interactive pillar-card" data-reveal data-delay="2">
+            <span class="pillar-num">02 / SERVERS</span>
+            <h3 style="font-size: 1.18rem; font-weight: 800;" data-i18n="exp.c2Title">Выделенный EU-кластер</h3>
+            <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="exp.c2Body">
+              Низкий пинг в Европе и СНГ, стабильные выделенные серверы и быстрый подбор матчей в Solo и Duos.
+            </p>
+          </article>
 
-        <!-- Tab 1: Interactive Miniature Launcher -->
-        <div id="panel-launcher" class="tab-panel" role="tabpanel" aria-labelledby="tab-launcher">
-          <div class="launcher-window">
-            <div class="launcher-titlebar">
-              <div class="window-dots" aria-hidden="true">
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-              </div>
-              <span class="mono" style="font-size: 0.78rem; font-weight: 700;">Aurora Launcher · Preview Concept (v0.1)</span>
-              <span class="badge badge-gold" data-i18n="launcher.prelaunch">Pre-Launch</span>
-            </div>
-
-            <div class="launcher-body">
-              <aside class="launcher-sidebar">
-                <div class="launcher-nav" aria-label="Разделы лаунчера">
-                  <button type="button" class="launcher-nav-btn is-active" data-lview="home" data-i18n="launcher.navHome">Главная 10.40</button>
-                  <button type="button" class="launcher-nav-btn" data-lview="locker" data-i18n="launcher.navLocker">Шкафчик</button>
-                  <button type="button" class="launcher-nav-btn" data-lview="servers" data-i18n="launcher.navServers">Серверы EU</button>
-                  <button type="button" class="launcher-nav-btn" data-lview="settings" data-i18n="launcher.navSettings">Запуск и DLL</button>
-                </div>
-
-                <div class="mini-stat">
-                  <span class="mini-stat-label" data-i18n="launcher.accountLabel">Профиль</span>
-                  <span class="mini-stat-val" id="launcher-user-handle">Guest · Demo</span>
-                </div>
-              </aside>
-
-              <div class="launcher-main">
-                <!-- View: Home -->
-                <div class="launcher-view" data-lpanel="home">
-                  <div style="display: grid; gap: 1rem;">
-                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-                      <div>
-                        <span class="badge badge-accent">Season X · 10.40</span>
-                        <h3 style="font-size: 1.5rem; font-weight: 800; margin-top: 0.45rem;" data-i18n="launcher.homeTitle">Fortnite Chapter 1 — Season X</h3>
-                      </div>
-                      <button type="button" class="btn btn-secondary btn-sm" disabled style="opacity: 0.78; cursor: not-allowed;" data-i18n="launcher.launchDisabled">
-                        Ожидает билд 10.40
-                      </button>
-                    </div>
-
-                    <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="launcher.homeDesc">
-                      Клиент на базе .NET 10 проверит целостность файлов 10.40, автоматически подтянет одноразовый код входа от Aurora ID и запустит игру с выбранными флагами производительности.
-                    </p>
-
-                    <div class="launcher-stats-row">
-                      <div class="mini-stat">
-                        <span class="mini-stat-label" data-i18n="launcher.statBuild">Целевой билд</span>
-                        <span class="mini-stat-val">10.40 (CL-9127471)</span>
-                      </div>
-                      <div class="mini-stat">
-                        <span class="mini-stat-label" data-i18n="launcher.statEngine">Рендер</span>
-                        <span class="mini-stat-val">UE 4.23 · DX11</span>
-                      </div>
-                      <div class="mini-stat">
-                        <span class="mini-stat-label" data-i18n="launcher.statStatus">Статус запуска</span>
-                        <span class="mini-stat-val" data-i18n="launcher.statPlanned">Этап 02 (в планах)</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- View: Locker -->
-                <div class="launcher-view" data-lpanel="locker" hidden>
-                  <div style="display: grid; gap: 1rem;">
-                    <h3 style="font-size: 1.35rem; font-weight: 800;" data-i18n="launcher.lockerTitle">Синхронизация шкафчика 10.40</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="launcher.lockerDesc">
-                      Все предметы Chapter 1 (вплоть до 10-го сезона) доступны бесплатно в профиле Athena. Избранные пресеты сохраняются в базе Aurora.
-                    </p>
-                    <div class="launcher-stats-row">
-                      <div class="mini-stat" style="border-top: 3px solid var(--rarity-legendary);">
-                        <span class="mini-stat-label">Outfit · Season X</span>
-                        <span class="mini-stat-val">Ultima Knight</span>
-                      </div>
-                      <div class="mini-stat" style="border-top: 3px solid var(--rarity-epic);">
-                        <span class="mini-stat-label">Pickaxe</span>
-                        <span class="mini-stat-val">Star Wand</span>
-                      </div>
-                      <div class="mini-stat" style="border-top: 3px solid var(--rarity-rare);">
-                        <span class="mini-stat-label">Glider</span>
-                        <span class="mini-stat-val">X Umbrella</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- View: Servers -->
-                <div class="launcher-view" data-lpanel="servers" hidden>
-                  <div style="display: grid; gap: 1rem;">
-                    <h3 style="font-size: 1.35rem; font-weight: 800;" data-i18n="launcher.serversTitle">Игровые узлы (Планируемая топология)</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="launcher.serversDesc">
-                      На этапе запуска планируется выделенный EU-кластер для минимального пинга в Европе и СНГ, плюс отдельный XMPP-узел для пати и матчмейкера.
-                    </p>
-                    <div class="launcher-stats-row">
-                      <div class="mini-stat">
-                        <span class="mini-stat-label">EU Central (Frankfurt)</span>
-                        <span class="mini-stat-val">Planned · ~28 ms</span>
-                      </div>
-                      <div class="mini-stat">
-                        <span class="mini-stat-label">EU North (Helsinki)</span>
-                        <span class="mini-stat-val">Planned · ~34 ms</span>
-                      </div>
-                      <div class="mini-stat">
-                        <span class="mini-stat-label">MCP / XMPP Core</span>
-                        <span class="mini-stat-val">Node.js · Stage 03</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- View: Settings & Flags -->
-                <div class="launcher-view" data-lpanel="settings" hidden>
-                  <div style="display: grid; gap: 1rem;">
-                    <h3 style="font-size: 1.35rem; font-weight: 800;" data-i18n="launcher.settingsTitle">Универсальный запуск и аргументы UE 4.23</h3>
-                    <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="launcher.settingsDesc">
-                      Встроенная поддержка любой Redirect DLL для 10.40 с проверкой SHA-256. Нажми на флаги ниже, чтобы проверить интерактивную сборку командной строки:
-                    </p>
-                    <div class="flag-grid" role="group" aria-label="Аргументы запуска">
-                      <button type="button" class="flag-chip" data-flag="-dx11" aria-pressed="true">-dx11</button>
-                      <button type="button" class="flag-chip" data-flag="-nosplash" aria-pressed="true">-nosplash</button>
-                      <button type="button" class="flag-chip" data-flag="-high" aria-pressed="false">-high</button>
-                      <button type="button" class="flag-chip" data-flag="-USEALLAVAILABLECORES" aria-pressed="true">-USEALLAVAILABLECORES</button>
-                      <button type="button" class="flag-chip" data-flag="-noeac" aria-pressed="true">-noeac</button>
-                    </div>
-                    <div class="mini-stat">
-                      <span class="mini-stat-label">Preview CLI</span>
-                      <span class="mini-stat-val" id="cli-preview" style="word-break: break-all;">FortniteClient-Win64-Shipping.exe -dx11 -nosplash -USEALLAVAILABLECORES -noeac</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="launcher-statusbar">
-                  <span data-i18n="launcher.statusLeft">Токены синхронизированы с brand/tokens.json</span>
-                  <span>SHA-256 Guard · Ready for Stage 02</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: In-Game 10.40 Styling Preview -->
-        <div id="panel-ingame" class="tab-panel" role="tabpanel" aria-labelledby="tab-ingame" hidden>
-          <div class="ingame-frame">
-            <img
-              src="./assets/ingame-lobby.jpg"
-              alt="Светлое минималистичное лобби Fortnite 10.40 в стиле Aurora"
-              class="ingame-bg"
-              width="1200"
-              height="675"
-            />
-            <div class="ingame-scrim" aria-hidden="true"></div>
-
-            <div class="ingame-topbar">
-              <div class="ingame-tabs" aria-hidden="true">
-                <span class="ingame-tab is-active">Play</span>
-                <span class="ingame-tab">Battle Pass</span>
-                <span class="ingame-tab">Locker</span>
-                <span class="ingame-tab">Item Shop</span>
-              </div>
-              <span class="badge" style="background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.24);">
-                AURORA 10.40 · CUSTOM MOTD &amp; SHOP
-              </span>
-            </div>
-
-            <div class="ingame-content">
-              <div class="motd-card">
-                <span class="motd-kicker">AURORA NEWS · CONTENTPAGES</span>
-                <h3 style="font-size: 1.2rem; font-weight: 800;" data-i18n="ingame.motdTitle">Добро пожаловать в Aurora 10.40</h3>
-                <p style="font-size: 0.875rem; color: #334155;" data-i18n="ingame.motdBody">
-                  Бэкенд подменяет стандартные баннеры и фон лобби на фирменный Daylight Frost. Чистые новости патчей, без визуального мусора.
-                </p>
-              </div>
-
-              <div class="shop-mini-grid">
-                <div class="shop-mini-card is-legendary">
-                  <span class="mono" style="font-size: 0.68rem; color: #fbbf24;">LEGENDARY · FREE</span>
-                  <strong style="font-size: 0.95rem;">Catalyst Zero</strong>
-                  <span style="font-size: 0.78rem; color: #cbd5e1;">0 V-Bucks (Match Reward)</span>
-                </div>
-                <div class="shop-mini-card">
-                  <span class="mono" style="font-size: 0.68rem; color: #c4b5fd;">EPIC · DAILY</span>
-                  <strong style="font-size: 0.95rem;">Zero Point Wrap</strong>
-                  <span style="font-size: 0.78rem; color: #cbd5e1;">Season X Rotation</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="ingame-bottom">
-              <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <span class="badge badge-gold">PLAYLIST</span>
-                <span style="font-weight: 700; font-size: 0.95rem;">SOLO · SEASON X (10.40)</span>
-              </div>
-              <span class="mono" style="font-size: 0.78rem; opacity: 0.9;">Lobby Background: Season10_Frost_Rift</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Unified Architecture -->
-        <div id="panel-arch" class="tab-panel" role="tabpanel" aria-labelledby="tab-arch" hidden>
-          <div class="arch-grid">
-            <article class="surface-card arch-card">
-              <span class="arch-num">01 / DESIGN SYSTEM</span>
-              <h3 style="font-size: 1.2rem; font-weight: 800;" data-i18n="arch.c1Title">Общие токены brand/tokens.json</h3>
-              <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="arch.c1Body">
-                Один источник правды для цветов, радиусов, редкостей 10.40 и типографики. Сайт и будущий лаунчер выглядят как единый продукт.
-              </p>
-            </article>
-
-            <article class="surface-card arch-card">
-              <span class="arch-num">02 / DESKTOP CLIENT</span>
-              <h3 style="font-size: 1.2rem; font-weight: 800;" data-i18n="arch.c2Title">Чистый лаунчер на .NET 10</h3>
-              <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="arch.c2Body">
-                Лёгкий клиент без тяжёлых 3D-шейдеров в фоне. Быстрая проверка файлов 10.40, выбор флагов UE 4.23 и безопасный обмен токена запуска.
-              </p>
-            </article>
-
-            <article class="surface-card arch-card">
-              <span class="arch-num">03 / 10.40 SERVER CORE</span>
-              <h3 style="font-size: 1.2rem; font-weight: 800;" data-i18n="arch.c3Title">MCP + XMPP + CloudStorage</h3>
-              <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="arch.c3Body">
-                Полноценная серверная обвязка под 10.40: шкафчик, друзья, пати, кастомные новости MOTD и настройка плейлистов Season X.
-              </p>
-            </article>
-          </div>
+          <article class="surface-card is-interactive pillar-card" data-reveal data-delay="3">
+            <span class="pillar-num">03 / LAUNCHER</span>
+            <h3 style="font-size: 1.18rem; font-weight: 800;" data-i18n="exp.c3Title">Лёгкий Windows-лаунчер</h3>
+            <p style="color: var(--text-secondary); font-size: 0.925rem;" data-i18n="exp.c3Body">
+              Запуск билда 10.40 в один клик, проверка целостности файлов и автоматическая авторизация через Aurora ID.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Season X 10.40 Vault -->
+    <!-- Season X 10.40 Locations & Arsenal -->
     <section class="section" id="season-x">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="sx.eyebrow">КАРТА И БАЛАНС 10.40</span>
-          </span>
-          <h2 class="section-title" data-i18n="sx.title">Зоны Разлома и арсенал Season X</h2>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="sx.kicker">КАРТА И АРСЕНАЛ 10.40</span>
+          <h2 class="section-title" data-i18n="sx.title">Зоны Разлома и баланс Season X</h2>
           <p class="section-lead" data-i18n="sx.lead">
-            Билд 10.40 — финальная и самая выверенная точка Первой главы. Выбери локацию на острове или отфильтруй предметы по редкости.
+            Выбирай ключевые локации острова и изучай курируемый лут-пул 10.40 — классический баланс без лишнего спама.
           </p>
         </div>
 
         <div class="season-bento">
           <!-- Interactive Rift Zones -->
-          <article class="surface-card poi-card reveal-card">
+          <article class="surface-card poi-card" data-reveal="left">
             <div class="poi-image-wrap">
               <img
                 src="./assets/island-seasonx.jpg"
                 alt="Диорама Dusty Depot и Зоны Разлома из Fortnite Season X"
                 class="poi-image"
-                width="1200"
-                height="675"
+                width="1280"
+                height="720"
               />
               <span class="poi-coords" id="poi-coords">E4 · LOOT LAKE</span>
             </div>
 
             <div class="poi-body">
-              <div style="display: grid; gap: 0.75rem;">
-                <div class="poi-pills" role="group" aria-label="Зоны Разлома Season X">
-                  <button type="button" class="poi-pill" data-poi="lootlake" aria-pressed="true">Loot Lake</button>
-                  <button type="button" class="poi-pill" data-poi="dusty" aria-pressed="false">Dusty Depot</button>
-                  <button type="button" class="poi-pill" data-poi="tilted" aria-pressed="false">Tilted Town</button>
-                  <button type="button" class="poi-pill" data-poi="retail" aria-pressed="false">Retail Row</button>
-                  <button type="button" class="poi-pill" data-poi="starry" aria-pressed="false">Starry Suburbs</button>
+              <div style="display: grid; gap: 1rem;">
+                <div class="poi-tabs" role="group" aria-label="Зоны Разлома Season X">
+                  <button type="button" class="poi-tab" data-poi="lootlake" aria-pressed="true">Loot Lake</button>
+                  <button type="button" class="poi-tab" data-poi="dusty" aria-pressed="false">Dusty Depot</button>
+                  <button type="button" class="poi-tab" data-poi="tilted" aria-pressed="false">Tilted Town</button>
+                  <button type="button" class="poi-tab" data-poi="retail" aria-pressed="false">Retail Row</button>
+                  <button type="button" class="poi-tab" data-poi="starry" aria-pressed="false">Starry Suburbs</button>
                 </div>
 
-                <h3 id="poi-title" style="font-size: 1.35rem; font-weight: 800;">Loot Lake · Zero Point</h3>
-                <p id="poi-desc" style="color: var(--text-secondary); font-size: 0.93rem;">
-                  Сфера Zero Point парит над центром озера, создавая купол пониженной гравитации и прямой проход в воздушный разлом для ротации по карте.
-                </p>
+                <div class="poi-info-wrap" id="poi-info-wrap">
+                  <h3 id="poi-title" style="font-size: 1.4rem; font-weight: 800;">Loot Lake · Zero Point</h3>
+                  <p id="poi-desc" style="color: var(--text-secondary); font-size: 0.94rem;">
+                    Сфера Zero Point парит над центром озера, создавая купол пониженной гравитации и прямой проход в воздушный разлом для ротации по карте.
+                  </p>
+                </div>
               </div>
 
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
-                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);" id="poi-rule">Rift Rule: Low Gravity Sphere</span>
-                <span class="badge badge-cyan">10.40 Live Map</span>
+              <div class="poi-footer">
+                <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);" id="poi-rule">Аномалия: купол низкой гравитации</span>
+                <span class="mono" style="font-size: 0.75rem; font-weight: 700; color: var(--accent);">SEASON X MAP</span>
               </div>
             </div>
           </article>
 
-          <!-- Curated 10.40 Loot Pool -->
-          <article class="surface-card loot-panel reveal-card">
+          <!-- Curated 10.40 Arsenal -->
+          <article class="surface-card loot-panel" data-reveal="right">
             <div class="loot-head">
               <div>
-                <h3 style="font-size: 1.25rem; font-weight: 800;" data-i18n="sx.lootTitle">Курируемый лут 10.40</h3>
-                <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="sx.lootSub">Классический баланс без лишнего спама</p>
+                <h3 style="font-size: 1.3rem; font-weight: 800;" data-i18n="sx.lootTitle">Арсенал 10.40</h3>
+                <p style="font-size: 0.86rem; color: var(--text-muted);" data-i18n="sx.lootSub">Классический баланс оружия и мобильности</p>
               </div>
 
               <div class="loot-filters" role="group" aria-label="Фильтр редкости">
@@ -485,18 +312,15 @@
       </div>
     </section>
 
-    <!-- Aurora ID Account & Player Pass -->
+    <!-- Aurora ID Account -->
     <section class="section" id="account">
       <div class="container account-grid">
-        <div style="display: grid; gap: 1.5rem;">
+        <div style="display: grid; gap: 1.5rem;" data-reveal="left">
           <div class="section-header" style="margin-bottom: 0;">
-            <span class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span data-i18n="acc.eyebrow">АВТОРИЗАЦИЯ ДЛЯ ИГРОКОВ</span>
-            </span>
-            <h2 class="section-title" data-i18n="acc.title">Единый Aurora ID без лишних барьеров</h2>
+            <span class="section-kicker" data-i18n="acc.kicker">ЕДИНЫЙ АККАУНТ</span>
+            <h2 class="section-title" data-i18n="acc.title">Aurora ID для сайта, лаунчера и игры</h2>
             <p class="section-lead" data-i18n="acc.lead">
-              Для обычных игроков лучший баланс удобства и простоты — вход через Discord в один клик как основной вариант и классический Email + пароль для тех, кто не пользуется Discord.
+              Один аккаунт объединяет твой игровой никнейм 10.40, шкафчик, статистику и быстрый вход в лаунчер без лишних шагов.
             </p>
           </div>
 
@@ -504,117 +328,102 @@
             <div class="auth-reason-card">
               <span class="auth-icon-box">01</span>
               <div>
-                <strong style="display: block; font-size: 0.95rem;" data-i18n="acc.r1Title">Discord OAuth2 — основной вход</strong>
-                <span style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="acc.r1Desc">Никаких паролей и писем подтверждения: ник, аватар и доступ к бета-тесту подтягиваются сразу.</span>
+                <strong style="display: block; font-size: 0.96rem;" data-i18n="acc.r1Title">Вход через Discord в один клик</strong>
+                <span style="font-size: 0.87rem; color: var(--text-secondary);" data-i18n="acc.r1Desc">Быстрая авторизация без паролей: никнейм и профиль синхронизируются мгновенно.</span>
               </div>
             </div>
 
             <div class="auth-reason-card">
               <span class="auth-icon-box">02</span>
               <div>
-                <strong style="display: block; font-size: 0.95rem;" data-i18n="acc.r2Title">Email + пароль — запасной вход</strong>
-                <span style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="acc.r2Desc">Полный доступ к лаунчеру и статистике даже без привязки Discord.</span>
+                <strong style="display: block; font-size: 0.96rem;" data-i18n="acc.r2Title">Классический вход по Email</strong>
+                <span style="font-size: 0.87rem; color: var(--text-secondary);" data-i18n="acc.r2Desc">Надёжная авторизация по почте и паролю с защищённым шифрованием сессии.</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Live Aurora Player Pass -->
-        <aside class="player-pass reveal-card" aria-label="Aurora Player Pass">
+        <!-- Live Aurora Player Profile Card -->
+        <aside class="player-pass" aria-label="Профиль Aurora ID" data-reveal="right">
           <div class="pass-header">
             <div class="pass-user">
               <div class="pass-avatar" id="pass-avatar">A</div>
               <div>
-                <div style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted);" data-i18n="pass.kicker">AURORA ID · SEASON X PASS</div>
-                <strong style="font-size: 1.2rem;" id="pass-username">AuroraGuest</strong>
+                <div style="font-size: 0.74rem; font-family: var(--font-mono); color: var(--text-muted);" data-i18n="pass.kicker">AURORA ID · ПРОФИЛЬ 10.40</div>
+                <strong style="font-size: 1.25rem;" id="pass-username">Aurora Player</strong>
               </div>
             </div>
-            <span class="badge badge-accent" id="pass-provider-badge">Pre-Launch</span>
+            <span class="pass-provider" id="pass-provider">Aurora ID</span>
           </div>
 
           <div class="pass-meta-grid">
             <div class="pass-cell">
-              <span class="pass-cell-label" data-i18n="pass.build">Билд</span>
+              <span class="pass-cell-label" data-i18n="pass.build">Версия</span>
               <span class="pass-cell-val">10.40</span>
             </div>
             <div class="pass-cell">
-              <span class="pass-cell-label" data-i18n="pass.tag">Резерв ID</span>
-              <span class="pass-cell-val" id="pass-founder-id">#SX-0042</span>
+              <span class="pass-cell-label" data-i18n="pass.tag">Игровой тег</span>
+              <span class="pass-cell-val" id="pass-founder-id">—</span>
             </div>
             <div class="pass-cell">
               <span class="pass-cell-label" data-i18n="pass.statusLabel">Статус</span>
-              <span class="pass-cell-val" id="pass-status" data-i18n="pass.statusWait">Ожидает входа</span>
+              <span class="pass-cell-val" id="pass-status" data-i18n="pass.statusWait">Не авторизован</span>
             </div>
           </div>
 
           <div class="pass-actions">
             <button type="button" class="btn btn-primary" id="pass-auth-trigger" command="show-modal" commandfor="auth-dialog" data-i18n="pass.openAuth">
-              Протестировать вход
+              Войти в Aurora ID
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="pass-logout-btn" hidden data-i18n="pass.logout">
-              Выйти из демо
+              Выйти
             </button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Roadmap -->
-    <section class="section" id="roadmap">
+    <!-- Highlights -->
+    <section class="section" id="features">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-i18n="road.eyebrow">ПЛАН ЗАПУСКА</span>
-          </span>
-          <h2 class="section-title" data-i18n="road.title">Поэтапная сборка Aurora FN</h2>
-          <p class="section-lead" data-i18n="road.lead">
-            Двигаемся чисто и последовательно: сначала сайт и визуальная система, затем нативный лаунчер и сервер 10.40.
+        <div class="section-header" data-reveal>
+          <span class="section-kicker" data-i18n="feat.kicker">ПОЧЕМУ AURORA</span>
+          <h2 class="section-title" data-i18n="feat.title">Сделано с уважением к Первой главе</h2>
+          <p class="section-lead" data-i18n="feat.lead">
+            Никаких компромиссов в производительности, балансе и визуальной чистоте.
           </p>
         </div>
 
-        <div class="roadmap-grid">
-          <article class="surface-card roadmap-card is-done reveal-card">
-            <div class="roadmap-step">
-              <span class="roadmap-num">01</span>
-              <span class="badge badge-accent" data-i18n="road.done">Готово</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 800;" data-i18n="road.s1Title">Сайт и система стиля</h3>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);" data-i18n="road.s1Desc">
-              Daylight Frost Minimal, токены brand/tokens.json, превью лаунчера и интерактив Season X.
+        <div class="features-grid">
+          <article class="surface-card is-interactive feature-card" data-reveal data-delay="1">
+            <span class="feature-num">01</span>
+            <h3 style="font-size: 1.08rem; font-weight: 800;" data-i18n="feat.s1Title">Оригинальный билд 10.40</h3>
+            <p style="font-size: 0.885rem; color: var(--text-secondary);" data-i18n="feat.s1Desc">
+              Аутентичная физика, стрельба и механики UE 4.23 — именно тот Season X, который помнят игроки.
             </p>
           </article>
 
-          <article class="surface-card roadmap-card reveal-card">
-            <div class="roadmap-step">
-              <span class="roadmap-num">02</span>
-              <span class="badge" data-i18n="road.next">Следующий</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 800;" data-i18n="road.s2Title">Windows-лаунчер (.NET 10)</h3>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);" data-i18n="road.s2Desc">
-              Верификация билда 10.40, выбор флагов UE 4.23 и универсальный слот под Redirect DLL.
+          <article class="surface-card is-interactive feature-card" data-reveal data-delay="2">
+            <span class="feature-num">02</span>
+            <h3 style="font-size: 1.08rem; font-weight: 800;" data-i18n="feat.s2Title">Честная игра без доната</h3>
+            <p style="font-size: 0.885rem; color: var(--text-secondary);" data-i18n="feat.s2Desc">
+              Никакого pay-to-win, платных преимуществ и скрытых подписок — все равны в каждом матче.
             </p>
           </article>
 
-          <article class="surface-card roadmap-card reveal-card">
-            <div class="roadmap-step">
-              <span class="roadmap-num">03</span>
-              <span class="badge" data-i18n="road.plan">В плане</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 800;" data-i18n="road.s3Title">Бэкенд 10.40 &amp; MOTD</h3>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);" data-i18n="road.s3Desc">
-              MCP-профили, XMPP-пати, шкафчик Season X и кастомный экран новостей внутри игры.
+          <article class="surface-card is-interactive feature-card" data-reveal data-delay="3">
+            <span class="feature-num">03</span>
+            <h3 style="font-size: 1.08rem; font-weight: 800;" data-i18n="feat.s3Title">Собственный бэкенд</h3>
+            <p style="font-size: 0.885rem; color: var(--text-secondary);" data-i18n="feat.s3Desc">
+              Быстрое API для профилей, магазина, новостей MOTD и стабильной работы игровых сессий.
             </p>
           </article>
 
-          <article class="surface-card roadmap-card reveal-card">
-            <div class="roadmap-step">
-              <span class="roadmap-num">04</span>
-              <span class="badge" data-i18n="road.release">Релиз</span>
-            </div>
-            <h3 style="font-size: 1.05rem; font-weight: 800;" data-i18n="road.s4Title">Закрытый тест и EU-узлы</h3>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);" data-i18n="road.s4Desc">
-              Выделенный игровой сервер под 10.40, баланс лута и публичное открытие лаунчера.
+          <article class="surface-card is-interactive feature-card" data-reveal data-delay="4">
+            <span class="feature-num">04</span>
+            <h3 style="font-size: 1.08rem; font-weight: 800;" data-i18n="feat.s4Title">Светлая и тёмная тема</h3>
+            <p style="font-size: 0.885rem; color: var(--text-secondary);" data-i18n="feat.s4Desc">
+              Фирменный Daylight Frost по умолчанию и глубокий Polar Night в один клик в шапке сайта.
             </p>
           </article>
         </div>
@@ -625,9 +434,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div style="display: grid; gap: 0.45rem;">
-        <div style="display: flex; align-items: center; gap: 0.55rem;">
-          <strong style="font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase;">Aurora FN</strong>
-          <span class="badge">Build 10.40 · Season X</span>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <strong style="font-family: var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;">Aurora FN</strong>
+          <span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">Build 10.40 · Season X</span>
         </div>
         <p class="footer-legal" data-i18n="footer.legal">
           Не связано с Epic Games, Inc. Aurora FN — независимый некоммерческий проект сообщества для сохранения атмосферы Fortnite Chapter 1 (10.40).
@@ -635,22 +444,22 @@
       </div>
 
       <div class="footer-links">
-        <a href="#ecosystem" data-i18n="nav.ecosystem">Экосистема</a>
-        <a href="#season-x" data-i18n="nav.seasonx">Сезон X</a>
+        <a href="#experience" data-i18n="nav.experience">Атмосфера</a>
+        <a href="#season-x" data-i18n="nav.seasonx">Локации и лут</a>
         <a href="#account" data-i18n="nav.account">Aurora ID</a>
-        <a href="#roadmap" data-i18n="nav.roadmap">Этапы</a>
+        <a href="#features" data-i18n="nav.features">Преимущества</a>
       </div>
     </div>
   </footer>
 
-  <!-- Native Modal Dialog for Aurora ID (No role="dialog" / aria-modal per Modern Web Guidance) -->
+  <!-- Native Modal Dialog for Aurora ID -->
   <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
         <div>
           <h1 id="auth-dialog-title" class="dialog-title" data-i18n="dialog.title">Вход в Aurora ID</h1>
           <p class="dialog-sub" data-i18n="dialog.sub">
-            Pre-Launch Demo: выбери удобный способ, чтобы зарезервировать профиль и увидеть живой Player Pass.
+            Авторизуйся через Discord или Email, чтобы активировать игровой профиль 10.40.
           </p>
         </div>
         <button type="button" class="icon-btn" id="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Закрыть">
@@ -660,16 +469,16 @@
         </button>
       </div>
 
-      <div style="display: grid; gap: 0.65rem;">
+      <div style="display: grid; gap: 0.7rem;">
         <div class="field-group">
-          <label for="discord-nick-input" class="field-label" data-i18n="dialog.nickLabel">Игровой никнейм для 10.40</label>
-          <input id="discord-nick-input" class="input" type="text" maxlength="20" placeholder="AuroraPlayer" value="ZeroFrost" autofocus />
+          <label for="discord-nick-input" class="field-label" data-i18n="dialog.nickLabel">Игровой никнейм</label>
+          <input id="discord-nick-input" class="input" type="text" maxlength="20" placeholder="AuroraPlayer" autofocus />
         </div>
-        <button type="button" class="btn btn-discord" id="discord-demo-btn">
+        <button type="button" class="btn btn-discord" id="discord-auth-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" />
           </svg>
-          <span data-i18n="dialog.discordBtn">Продолжить через Discord (Demo)</span>
+          <span data-i18n="dialog.discordBtn">Продолжить через Discord</span>
         </button>
       </div>
 
@@ -678,22 +487,22 @@
       <form id="email-auth-form" style="display: grid; gap: 0.75rem;" novalidate>
         <div class="field-group">
           <label for="email-input" class="field-label">Email</label>
-          <input id="email-input" class="input" type="email" autocomplete="email" placeholder="player@aurorafn.example" required />
+          <input id="email-input" class="input" type="email" autocomplete="email" placeholder="player@aurorafn.com" required />
         </div>
         <div class="field-group">
           <label for="password-input" class="field-label" data-i18n="dialog.passLabel">Пароль</label>
           <input id="password-input" class="input" type="password" autocomplete="current-password" minlength="6" placeholder="••••••" required />
         </div>
         <p class="form-error" id="auth-error" aria-live="polite"></p>
-        <button type="submit" class="btn btn-secondary" data-i18n="dialog.emailBtn">Войти по Email (Demo)</button>
+        <button type="submit" class="btn btn-secondary" data-i18n="dialog.emailBtn">Войти по Email</button>
       </form>
 
       <p class="form-note" data-i18n="dialog.note">
-        Реальный Discord OAuth2 и база игроков подключатся на Этапе 03 при развёртывании бэкенда 10.40. Сейчас данные демо-профиля хранятся только локально в браузере.
+        Аккаунт Aurora ID используется для синхронизации профиля, шкафчика и входа в лаунчер 10.40.
       </p>
     </div>
   </dialog>
 
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

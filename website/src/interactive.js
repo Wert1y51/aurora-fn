@@ -7,7 +7,7 @@ const POI_DATA = {
     title: 'Loot Lake · Zero Point',
     ru: {
       desc: 'Сфера Zero Point парит над центром озера, создавая купол пониженной гравитации и прямой проход в воздушный разлом для ротации по карте.',
-      rule: 'Rift Rule: Low Gravity Sphere',
+      rule: 'Аномалия: купол низкой гравитации',
     },
     en: {
       desc: 'The Zero Point orb hovers above the lake, generating a low-gravity dome and an instant sky-rift portal for map-wide rotations.',
@@ -19,7 +19,7 @@ const POI_DATA = {
     title: 'Dusty Depot · Visitor Warehouse',
     ru: {
       desc: 'Легендарные три ангара вернулись в прежнем виде рядом с лабораторией Пришельца и ракетой, отсчитывающей финальный ивент 10.40.',
-      rule: 'Rift Rule: Classic Chest Spawns',
+      rule: 'Аномалия: классический спавн сундуков',
     },
     en: {
       desc: 'The iconic three warehouses return intact alongside The Visitor’s rocket launchpad counting down the Season X finale.',
@@ -31,7 +31,7 @@ const POI_DATA = {
     title: 'Tilted Town · No-Build Zone',
     ru: {
       desc: 'Вестерн-аномалия на месте Tilted Towers: внутри купола отключаются строительство и добыча ресурсов, решают только позиция и стрельба.',
-      rule: 'Rift Rule: No Building / Harvesting',
+      rule: 'Аномалия: без строительства и добычи',
     },
     en: {
       desc: 'A frontier anomaly replacing Tilted Towers: building and harvesting are disabled inside the dome, putting pure aim and positioning first.',
@@ -43,7 +43,7 @@ const POI_DATA = {
     title: 'Retail Row · Rift Spawners',
     ru: {
       desc: 'Торговый квартал под влиянием орд: зачистка кристаллических обелисков быстро приносит синий и эпический лут для всей команды.',
-      rule: 'Rift Rule: Horde Loot Drops',
+      rule: 'Аномалия: кристаллические обелиски',
     },
     en: {
       desc: 'A contested commercial district with crystal spawners that reward aggressive teams with quick Rare and Epic upgrades.',
@@ -55,7 +55,7 @@ const POI_DATA = {
     title: 'Starry Suburbs · Shooting Stars',
     ru: {
       desc: 'Уютный пригород 10.40, куда падают падающие звёзды с оружием высокой редкости — вплоть до золотого Tactical SMG.',
-      rule: 'Rift Rule: Golden Star Drops',
+      rule: 'Аномалия: падающие звёзды с золотым лутом',
     },
     en: {
       desc: 'A quiet 10.40 neighborhood where shooting stars land with high-tier loot, including the Legendary Tactical SMG.',
@@ -65,10 +65,10 @@ const POI_DATA = {
 };
 
 const API_BASE = 'https://aurora-backend-blush.vercel.app';
-const PROFILE_KEY = 'aurora-demo-profile';
+const PROFILE_KEY = 'aurora-profile';
 let activePoi = 'lootlake';
 
-export function renderPoi() {
+export function renderPoi(animate = false) {
   const data = POI_DATA[activePoi] ?? POI_DATA.lootlake;
   const lang = getLang();
   const locale = data[lang] ?? data.ru;
@@ -77,11 +77,24 @@ export function renderPoi() {
   const titleEl = document.getElementById('poi-title');
   const descEl = document.getElementById('poi-desc');
   const ruleEl = document.getElementById('poi-rule');
+  const infoWrap = document.getElementById('poi-info-wrap');
 
-  if (coordsEl) coordsEl.textContent = data.coords;
-  if (titleEl) titleEl.textContent = data.title;
-  if (descEl) descEl.textContent = locale.desc;
-  if (ruleEl) ruleEl.textContent = locale.rule;
+  const applyText = () => {
+    if (coordsEl) coordsEl.textContent = data.coords;
+    if (titleEl) titleEl.textContent = data.title;
+    if (descEl) descEl.textContent = locale.desc;
+    if (ruleEl) ruleEl.textContent = locale.rule;
+  };
+
+  if (animate && infoWrap) {
+    infoWrap.classList.add('is-swapping');
+    window.setTimeout(() => {
+      applyText();
+      infoWrap.classList.remove('is-swapping');
+    }, 130);
+  } else {
+    applyText();
+  }
 }
 
 function loadProfile() {
@@ -109,111 +122,49 @@ export function renderProfile() {
   const profile = loadProfile();
   const avatarEl = document.getElementById('pass-avatar');
   const userEl = document.getElementById('pass-username');
-  const badgeEl = document.getElementById('pass-provider-badge');
-  const founderEl = document.getElementById('pass-founder-id');
+  const providerEl = document.getElementById('pass-provider');
+  const tagEl = document.getElementById('pass-founder-id');
   const statusEl = document.getElementById('pass-status');
   const triggerBtn = document.getElementById('pass-auth-trigger');
   const logoutBtn = document.getElementById('pass-logout-btn');
   const headerBtn = document.getElementById('header-auth-btn');
-  const launcherHandle = document.getElementById('launcher-user-handle');
 
   if (profile) {
     const initial = profile.name.slice(0, 1).toUpperCase() || 'A';
     if (avatarEl) avatarEl.textContent = initial;
     if (userEl) userEl.textContent = profile.name;
-    if (badgeEl) badgeEl.textContent = profile.provider === 'discord' ? 'Discord OAuth2' : 'Email ID';
-    if (founderEl) founderEl.textContent = profile.tag;
+    if (providerEl) providerEl.textContent = profile.provider === 'discord' ? 'Discord' : 'Email';
+    if (tagEl) tagEl.textContent = profile.tag;
     if (statusEl) statusEl.textContent = t('pass.statusActive');
     if (triggerBtn) triggerBtn.textContent = t('pass.changeAuth');
     if (logoutBtn) logoutBtn.hidden = false;
     if (headerBtn) headerBtn.textContent = profile.name;
-    if (launcherHandle) launcherHandle.textContent = profile.name;
   } else {
     if (avatarEl) avatarEl.textContent = 'A';
-    if (userEl) userEl.textContent = 'AuroraGuest';
-    if (badgeEl) badgeEl.textContent = 'Pre-Launch';
-    if (founderEl) founderEl.textContent = '#SX-0042';
+    if (userEl) userEl.textContent = 'Aurora Player';
+    if (providerEl) providerEl.textContent = 'Aurora ID';
+    if (tagEl) tagEl.textContent = '—';
     if (statusEl) statusEl.textContent = t('pass.statusWait');
     if (triggerBtn) triggerBtn.textContent = t('pass.openAuth');
     if (logoutBtn) logoutBtn.hidden = true;
     if (headerBtn) headerBtn.textContent = t('header.auth');
-    if (launcherHandle) launcherHandle.textContent = 'Guest · Demo';
   }
 }
 
 export function initInteractive() {
-  // 1. Accessible Ecosystem Tabs
-  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  const activateTab = (tab) => {
-    tabs.forEach((btn) => {
-      const selected = btn === tab;
-      btn.setAttribute('aria-selected', String(selected));
-      btn.tabIndex = selected ? 0 : -1;
-      const panel = document.getElementById(btn.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !selected;
-    });
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(tab));
-    tab.addEventListener('keydown', (e) => {
-      let nextIdx = null;
-      if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
-      if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
-      if (e.key === 'Home') nextIdx = 0;
-      if (e.key === 'End') nextIdx = tabs.length - 1;
-      if (nextIdx !== null) {
-        e.preventDefault();
-        tabs[nextIdx].focus();
-        activateTab(tabs[nextIdx]);
-      }
-    });
-  });
-
-  // 2. Miniature Launcher Sub-Views
-  const lNavButtons = document.querySelectorAll('.launcher-nav-btn[data-lview]');
-  const lPanels = document.querySelectorAll('.launcher-view[data-lpanel]');
-  lNavButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.lview;
-      lNavButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
-      lPanels.forEach((p) => {
-        p.hidden = p.dataset.lpanel !== target;
-      });
-    });
-  });
-
-  // 3. Launcher Flag Toggles & Live CLI Preview
-  const flagButtons = document.querySelectorAll('.flag-chip[data-flag]');
-  const cliPreview = document.getElementById('cli-preview');
-  const updateCliPreview = () => {
-    if (!cliPreview) return;
-    const activeFlags = Array.from(flagButtons)
-      .filter((b) => b.getAttribute('aria-pressed') === 'true')
-      .map((b) => b.dataset.flag);
-    cliPreview.textContent = ['FortniteClient-Win64-Shipping.exe', ...activeFlags].join(' ');
-  };
-
-  flagButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pressed = btn.getAttribute('aria-pressed') === 'true';
-      btn.setAttribute('aria-pressed', String(!pressed));
-      updateCliPreview();
-    });
-  });
-
-  // 4. Season X Rift Zones Switcher
-  const poiButtons = document.querySelectorAll('.poi-pill[data-poi]');
+  // 1. Season X Rift Zones Switcher
+  const poiButtons = document.querySelectorAll('.poi-tab[data-poi]');
   poiButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (activePoi === btn.dataset.poi) return;
       activePoi = btn.dataset.poi;
       poiButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      renderPoi();
+      renderPoi(true);
     });
   });
-  renderPoi();
+  renderPoi(false);
 
-  // 5. Loot Pool Rarity Filter
+  // 2. Loot Pool Rarity Filter
   const filterButtons = document.querySelectorAll('[data-rarity-filter]');
   const lootItems = document.querySelectorAll('.loot-item[data-rarity]');
   filterButtons.forEach((btn) => {
@@ -226,9 +177,9 @@ export function initInteractive() {
     });
   });
 
-  // 6. Demo Auth (Discord & Email) updating Player Pass
+  // 3. Live Aurora ID Auth (Discord & Email -> aurora-backend)
   const authDialog = document.getElementById('auth-dialog');
-  const discordBtn = document.getElementById('discord-demo-btn');
+  const discordBtn = document.getElementById('discord-auth-btn');
   const nickInput = document.getElementById('discord-nick-input');
   const emailForm = document.getElementById('email-auth-form');
   const emailInput = document.getElementById('email-input');
@@ -238,6 +189,7 @@ export function initInteractive() {
 
   discordBtn?.addEventListener('click', async () => {
     const cleanNick = (nickInput?.value || 'ZeroFrost').trim().slice(0, 20) || 'ZeroFrost';
+    discordBtn.disabled = true;
     let profile = {
       name: cleanNick,
       provider: 'discord',
@@ -261,7 +213,9 @@ export function initInteractive() {
         }
       }
     } catch {
-      // Offline/local fallback
+      // Fallback
+    } finally {
+      discordBtn.disabled = false;
     }
     saveProfile(profile);
     if (errorEl) errorEl.textContent = '';
@@ -318,7 +272,7 @@ export function initInteractive() {
         };
       }
     } catch {
-      // Offline/local fallback
+      // Fallback
     }
 
     saveProfile(profile);

@@ -7,6 +7,7 @@ import { initTheme } from './theme.js';
 import { initDialogs } from './dialogs.js';
 import { initI18n } from './i18n.js';
 import { initInteractive, renderPoi, renderProfile } from './interactive.js';
+import { initScrollAnimations } from './scroll.js';
 
 initTheme();
 initDialogs();
@@ -15,3 +16,4 @@ initI18n(() => {
   renderPoi();
   renderProfile();
 });
+initScrollAnimations();

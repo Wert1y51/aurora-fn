@@ -1,197 +1,173 @@
-const TRANSLATIONS = {
+const DICT = {
   ru: {
-    'nav.ecosystem': 'Экосистема',
-    'nav.seasonx': 'Сезон X',
+    'nav.experience': 'Атмосфера',
+    'nav.seasonx': 'Локации и лут',
     'nav.account': 'Aurora ID',
-    'nav.roadmap': 'Этапы',
-    'header.auth': 'Aurora ID',
-    'hero.eyebrow': 'FORTNITE 10.40 · CHAPTER 1 · SEASON X',
+    'nav.features': 'Преимущества',
+    'header.auth': 'Войти',
+
+    'hero.kicker': 'FORTNITE 10.40 · CHAPTER 1 · SEASON X',
     'hero.title': 'Десятый сезон Fortnite. <span class="hero-title-accent">Чистый взгляд</span> на классику.',
-    'hero.lead': 'Независимая экосистема для билда 10.40 без визуального шума: воздушный интерфейс Daylight Frost, единый Windows-лаунчер и аккуратное оформление прямо внутри игрового лобби.',
-    'hero.ctaPrimary': 'Создать Aurora ID',
-    'hero.ctaSecondary': 'Обзор лаунчера',
-    'hero.m1': 'CL-9127471 · UE 4.23',
-    'hero.m2': 'Discord + Email вход',
-    'hero.m3': 'Без доната и pay-to-win',
-    'hero.cardTitle': 'ZERO POINT · STAGE 01',
-    'hero.cardBadge': 'Сайт готов · Билд 10.40 в планах',
-    'eco.eyebrow': 'ЕДИНАЯ СИСТЕМА',
-    'eco.title': 'Сайт, лаунчер и игра в одном ритме',
-    'eco.lead': 'Переключай вкладки ниже, чтобы посмотреть интерактивный макет будущего лаунчера и то, как оформление Aurora будет выглядеть прямо внутри лобби 10.40.',
-    'eco.tabLauncher': 'Лаунчер Aurora',
-    'eco.tabIngame': 'Внутри игры 10.40',
-    'eco.tabArch': 'Архитектура',
-    'launcher.prelaunch': 'Pre-Launch',
-    'launcher.navHome': 'Главная 10.40',
-    'launcher.navLocker': 'Шкафчик',
-    'launcher.navServers': 'Серверы EU',
-    'launcher.navSettings': 'Запуск и DLL',
-    'launcher.accountLabel': 'Профиль',
-    'launcher.homeTitle': 'Fortnite Chapter 1 — Season X',
-    'launcher.launchDisabled': 'Ожидает билд 10.40',
-    'launcher.homeDesc': 'Клиент на базе .NET 10 проверит целостность файлов 10.40, автоматически подтянет одноразовый код входа от Aurora ID и запустит игру с выбранными флагами производительности.',
-    'launcher.statBuild': 'Целевой билд',
-    'launcher.statEngine': 'Рендер',
-    'launcher.statStatus': 'Статус запуска',
-    'launcher.statPlanned': 'Этап 02 (в планах)',
-    'launcher.lockerTitle': 'Синхронизация шкафчика 10.40',
-    'launcher.lockerDesc': 'Все предметы Chapter 1 (вплоть до 10-го сезона) доступны бесплатно в профиле Athena. Избранные пресеты сохраняются в базе Aurora.',
-    'launcher.serversTitle': 'Игровые узлы (Планируемая топология)',
-    'launcher.serversDesc': 'На этапе запуска планируется выделенный EU-кластер для минимального пинга в Европе и СНГ, плюс отдельный XMPP-узел для пати и матчмейкера.',
-    'launcher.settingsTitle': 'Универсальный запуск и аргументы UE 4.23',
-    'launcher.settingsDesc': 'Встроенная поддержка любой Redirect DLL для 10.40 с проверкой SHA-256. Нажми на флаги ниже, чтобы проверить интерактивную сборку командной строки:',
-    'launcher.statusLeft': 'Токены синхронизированы с brand/tokens.json',
-    'ingame.motdTitle': 'Добро пожаловать в Aurora 10.40',
-    'ingame.motdBody': 'Бэкенд подменяет стандартные баннеры и фон лобби на фирменный Daylight Frost. Чистые новости патчей, без визуального мусора.',
-    'arch.c1Title': 'Общие токены brand/tokens.json',
-    'arch.c1Body': 'Один источник правды для цветов, радиусов, редкостей 10.40 и типографики. Сайт и будущий лаунчер выглядят как единый продукт.',
-    'arch.c2Title': 'Чистый лаунчер на .NET 10',
-    'arch.c2Body': 'Лёгкий клиент без тяжёлых 3D-шейдеров в фоне. Быстрая проверка файлов 10.40, выбор флагов UE 4.23 и безопасный обмен токена запуска.',
-    'arch.c3Title': 'MCP + XMPP + CloudStorage',
-    'arch.c3Body': 'Полноценная серверная обвязка под 10.40: шкафчик, друзья, пати, кастомные новости MOTD и настройка плейлистов Season X.',
-    'sx.eyebrow': 'КАРТА И БАЛАНС 10.40',
-    'sx.title': 'Зоны Разлома и арсенал Season X',
-    'sx.lead': 'Билд 10.40 — финальная и самая выверенная точка Первой главы. Выбери локацию на острове или отфильтруй предметы по редкости.',
-    'sx.lootTitle': 'Курируемый лут 10.40',
-    'sx.lootSub': 'Классический баланс без лишнего спама',
+    'hero.lead':
+      'Независимый проект для билда 10.40 без визуального шума: выверенная эстетика Daylight Frost, стабильный EU-кластер и единый аккаунт Aurora ID.',
+    'hero.ctaPrimary': 'Войти в Aurora ID',
+    'hero.ctaSecondary': 'Исследовать локации',
+    'hero.m1': 'Билд CL-9127471 · UE 4.23',
+    'hero.m2': 'Discord и Email вход',
+    'hero.m3': 'Полный шкафчик без доната',
+    'hero.cardTitle': 'ZERO POINT · SEASON X',
+    'hero.cardState': 'ONLINE · 10.40',
+
+    'exp.kicker': 'ИГРОВОЙ ОПЫТ 10.40',
+    'exp.title': 'Чистое лобби и классический геймплей',
+    'exp.lead':
+      'Мы перенесли дух финального сезона Первой главы в современную оболочку — без перегруженных меню, рекламы и навязчивых окон.',
+    'exp.motdTitle': 'Добро пожаловать в Aurora 10.40',
+    'exp.motdBody':
+      'Фирменный фон лобби Daylight Frost, аккуратные новости патчей, бесплатная ротация магазина и полный доступ к предметам Chapter 1.',
+    'exp.c1Title': 'Полный шкафчик Season X',
+    'exp.c1Body': 'Все экипировки, кирки, дельтапланы и эмоции до десятого сезона включительно открыты бесплатно и синхронизируются с аккаунтом.',
+    'exp.c2Title': 'Выделенный EU-кластер',
+    'exp.c2Body': 'Низкий пинг в Европе и СНГ, стабильные выделенные серверы и быстрый подбор матчей в Solo и Duos.',
+    'exp.c3Title': 'Лёгкий Windows-лаунчер',
+    'exp.c3Body': 'Запуск билда 10.40 в один клик, проверка целостности файлов и автоматическая авторизация через Aurora ID.',
+
+    'sx.kicker': 'КАРТА И АРСЕНАЛ 10.40',
+    'sx.title': 'Зоны Разлома и баланс Season X',
+    'sx.lead':
+      'Выбирай ключевые локации острова и изучай курируемый лут-пул 10.40 — классический баланс без лишнего спама.',
+    'sx.lootTitle': 'Арсенал 10.40',
+    'sx.lootSub': 'Классический баланс оружия и мобильности',
     'sx.filterAll': 'Все',
-    'acc.eyebrow': 'АВТОРИЗАЦИЯ ДЛЯ ИГРОКОВ',
-    'acc.title': 'Единый Aurora ID без лишних барьеров',
-    'acc.lead': 'Для обычных игроков лучший баланс удобства и простоты — вход через Discord в один клик как основной вариант и классический Email + пароль для тех, кто не пользуется Discord.',
-    'acc.r1Title': 'Discord OAuth2 — основной вход',
-    'acc.r1Desc': 'Никаких паролей и писем подтверждения: ник, аватар и доступ к бета-тесту подтягиваются сразу.',
-    'acc.r2Title': 'Email + пароль — запасной вход',
-    'acc.r2Desc': 'Полный доступ к лаунчеру и статистике даже без привязки Discord.',
-    'pass.kicker': 'AURORA ID · SEASON X PASS',
-    'pass.build': 'Билд',
-    'pass.tag': 'Резерв ID',
+
+    'acc.kicker': 'ЕДИНЫЙ АККАУНТ',
+    'acc.title': 'Aurora ID для сайта, лаунчера и игры',
+    'acc.lead':
+      'Один аккаунт объединяет твой игровой никнейм 10.40, шкафчик, статистику и быстрый вход в лаунчер без лишних шагов.',
+    'acc.r1Title': 'Вход через Discord в один клик',
+    'acc.r1Desc': 'Быстрая авторизация без паролей: никнейм и профиль синхронизируются мгновенно.',
+    'acc.r2Title': 'Классический вход по Email',
+    'acc.r2Desc': 'Надёжная авторизация по почте и паролю с защищённым шифрованием сессии.',
+
+    'pass.kicker': 'AURORA ID · ПРОФИЛЬ 10.40',
+    'pass.build': 'Версия',
+    'pass.tag': 'Игровой тег',
     'pass.statusLabel': 'Статус',
-    'pass.statusWait': 'Ожидает входа',
-    'pass.statusActive': 'Активен (Demo)',
-    'pass.openAuth': 'Протестировать вход',
-    'pass.changeAuth': 'Сменить профиль',
-    'pass.logout': 'Выйти из демо',
-    'road.eyebrow': 'ПЛАН ЗАПУСКА',
-    'road.title': 'Поэтапная сборка Aurora FN',
-    'road.lead': 'Двигаемся чисто и последовательно: сначала сайт и визуальная система, затем нативный лаунчер и сервер 10.40.',
-    'road.done': 'Готово',
-    'road.next': 'Следующий',
-    'road.plan': 'В плане',
-    'road.release': 'Релиз',
-    'road.s1Title': 'Сайт и система стиля',
-    'road.s1Desc': 'Daylight Frost Minimal, токены brand/tokens.json, превью лаунчера и интерактив Season X.',
-    'road.s2Title': 'Windows-лаунчер (.NET 10)',
-    'road.s2Desc': 'Верификация билда 10.40, выбор флагов UE 4.23 и универсальный слот под Redirect DLL.',
-    'road.s3Title': 'Бэкенд 10.40 & MOTD',
-    'road.s3Desc': 'MCP-профили, XMPP-пати, шкафчик Season X и кастомный экран новостей внутри игры.',
-    'road.s4Title': 'Закрытый тест и EU-узлы',
-    'road.s4Desc': 'Выделенный игровой сервер под 10.40, баланс лута и публичное открытие лаунчера.',
-    'footer.legal': 'Не связано с Epic Games, Inc. Aurora FN — независимый некоммерческий проект сообщества для сохранения атмосферы Fortnite Chapter 1 (10.40).',
+    'pass.statusWait': 'Не авторизован',
+    'pass.statusActive': 'Активен',
+    'pass.openAuth': 'Войти в Aurora ID',
+    'pass.changeAuth': 'Сменить аккаунт',
+    'pass.logout': 'Выйти',
+
+    'feat.kicker': 'ПОЧЕМУ AURORA',
+    'feat.title': 'Сделано с уважением к Первой главе',
+    'feat.lead':
+      'Никаких компромиссов в производительности, балансе и визуальной чистоте.',
+    'feat.s1Title': 'Оригинальный билд 10.40',
+    'feat.s1Desc': 'Аутентичная физика, стрельба и механики UE 4.23 — именно тот Season X, который помнят игроки.',
+    'feat.s2Title': 'Честная игра без доната',
+    'feat.s2Desc': 'Никакого pay-to-win, платных преимуществ и скрытых подписок — все равны в каждом матче.',
+    'feat.s3Title': 'Собственный бэкенд',
+    'feat.s3Desc': 'Быстрое API для профилей, магазина, новостей MOTD и стабильной работы игровых сессий.',
+    'feat.s4Title': 'Светлая и тёмная тема',
+    'feat.s4Desc': 'Фирменный Daylight Frost по умолчанию и глубокий Polar Night в один клик в шапке сайта.',
+
+    'footer.legal':
+      'Не связано с Epic Games, Inc. Aurora FN — независимый некоммерческий проект сообщества для сохранения атмосферы Fortnite Chapter 1 (10.40).',
+
     'dialog.title': 'Вход в Aurora ID',
-    'dialog.sub': 'Pre-Launch Demo: выбери удобный способ, чтобы зарезервировать профиль и увидеть живой Player Pass.',
-    'dialog.nickLabel': 'Игровой никнейм для 10.40',
-    'dialog.discordBtn': 'Продолжить через Discord (Demo)',
+    'dialog.sub': 'Авторизуйся через Discord или Email, чтобы активировать игровой профиль 10.40.',
+    'dialog.nickLabel': 'Игровой никнейм',
+    'dialog.discordBtn': 'Продолжить через Discord',
     'dialog.or': 'или по Email',
     'dialog.passLabel': 'Пароль',
-    'dialog.emailBtn': 'Войти по Email (Demo)',
-    'dialog.note': 'Реальный Discord OAuth2 и база игроков подключатся на Этапе 03 при развёртывании бэкенда 10.40. Сейчас данные демо-профиля хранятся только локально в браузере.',
+    'dialog.emailBtn': 'Войти по Email',
+    'dialog.note': 'Аккаунт Aurora ID используется для синхронизации профиля, шкафчика и входа в лаунчер 10.40.',
   },
   en: {
-    'nav.ecosystem': 'Ecosystem',
-    'nav.seasonx': 'Season X',
+    'nav.experience': 'Experience',
+    'nav.seasonx': 'Map & Arsenal',
     'nav.account': 'Aurora ID',
-    'nav.roadmap': 'Roadmap',
-    'header.auth': 'Aurora ID',
-    'hero.eyebrow': 'FORTNITE 10.40 · CHAPTER 1 · SEASON X',
+    'nav.features': 'Highlights',
+    'header.auth': 'Sign In',
+
+    'hero.kicker': 'FORTNITE 10.40 · CHAPTER 1 · SEASON X',
     'hero.title': 'Fortnite Season X. <span class="hero-title-accent">A clean take</span> on a classic.',
-    'hero.lead': 'An independent ecosystem built for 10.40 without visual clutter: airy Daylight Frost UI, a unified Windows launcher, and tailored in-game lobby styling.',
-    'hero.ctaPrimary': 'Create Aurora ID',
-    'hero.ctaSecondary': 'Explore Launcher',
-    'hero.m1': 'CL-9127471 · UE 4.23',
-    'hero.m2': 'Discord + Email login',
-    'hero.m3': 'Zero pay-to-win',
-    'hero.cardTitle': 'ZERO POINT · STAGE 01',
-    'hero.cardBadge': 'Website ready · 10.40 build planned',
-    'eco.eyebrow': 'UNIFIED SYSTEM',
-    'eco.title': 'Website, launcher, and game in sync',
-    'eco.lead': 'Switch tabs below to inspect the interactive launcher concept and see how Aurora styling carries directly into the 10.40 in-game lobby.',
-    'eco.tabLauncher': 'Aurora Launcher',
-    'eco.tabIngame': 'In-Game 10.40',
-    'eco.tabArch': 'Architecture',
-    'launcher.prelaunch': 'Pre-Launch',
-    'launcher.navHome': 'Home 10.40',
-    'launcher.navLocker': 'Locker',
-    'launcher.navServers': 'EU Servers',
-    'launcher.navSettings': 'Launch & DLL',
-    'launcher.accountLabel': 'Profile',
-    'launcher.homeTitle': 'Fortnite Chapter 1 — Season X',
-    'launcher.launchDisabled': 'Awaiting 10.40 Build',
-    'launcher.homeDesc': 'The .NET 10 client verifies 10.40 files via SHA-256, requests a one-time Aurora ID exchange code, and launches UE 4.23 with your preferred flags.',
-    'launcher.statBuild': 'Target Build',
-    'launcher.statEngine': 'Renderer',
-    'launcher.statStatus': 'Launch State',
-    'launcher.statPlanned': 'Stage 02 (Planned)',
-    'launcher.lockerTitle': '10.40 Locker Sync',
-    'launcher.lockerDesc': 'All Chapter 1 cosmetics up through Season X are unlocked in the Athena profile for free, with favorite presets stored in Aurora.',
-    'launcher.serversTitle': 'Game Nodes (Planned Topology)',
-    'launcher.serversDesc': 'Launch targets a dedicated EU cluster for low ping across Europe and CIS, paired with a persistent XMPP service for parties and matchmaking.',
-    'launcher.settingsTitle': 'Universal Launch & UE 4.23 Flags',
-    'launcher.settingsDesc': 'Supports any 10.40 Redirect DLL with SHA-256 verification. Toggle flags below to preview the generated launch command:',
-    'launcher.statusLeft': 'Tokens synced with brand/tokens.json',
-    'ingame.motdTitle': 'Welcome to Aurora 10.40',
-    'ingame.motdBody': 'The backend serves custom Daylight Frost lobby backgrounds and clean MOTD patch briefings directly inside Fortnite 10.40.',
-    'arch.c1Title': 'Shared brand/tokens.json',
-    'arch.c1Body': 'Single source of truth for Frost Daylight colors, 10.40 rarities, radii, and typography across web and desktop.',
-    'arch.c2Title': 'Clean .NET 10 Launcher',
-    'arch.c2Body': 'Lightweight client without heavy background shaders. Fast 10.40 file checks, UE 4.23 flags, and safe exchange-code handoff.',
-    'arch.c3Title': 'MCP + XMPP + CloudStorage',
-    'arch.c3Body': 'Full 10.40 backend orchestration: locker profiles, friends, parties, custom MOTD news, and Season X playlists.',
-    'sx.eyebrow': '10.40 MAP & BALANCE',
-    'sx.title': 'Rift Zones and Season X Arsenal',
-    'sx.lead': 'Build 10.40 is the crispest snapshot of Chapter 1. Pick an island POI or filter curated Season X items by rarity.',
-    'sx.lootTitle': 'Curated 10.40 Loot',
-    'sx.lootSub': 'Classic balance without bloat',
+    'hero.lead':
+      'An independent 10.40 experience free of visual clutter: crisp Daylight Frost aesthetics, dedicated EU servers, and a unified Aurora ID.',
+    'hero.ctaPrimary': 'Sign in to Aurora ID',
+    'hero.ctaSecondary': 'Explore Locations',
+    'hero.m1': 'Build CL-9127471 · UE 4.23',
+    'hero.m2': 'Discord & Email login',
+    'hero.m3': 'Full locker, zero pay-to-win',
+    'hero.cardTitle': 'ZERO POINT · SEASON X',
+    'hero.cardState': 'ONLINE · 10.40',
+
+    'exp.kicker': '10.40 EXPERIENCE',
+    'exp.title': 'Clean lobby, authentic gameplay',
+    'exp.lead':
+      'The final chapter of classic Fortnite presented with modern restraint — no noisy overlays, ads, or bloated menus.',
+    'exp.motdTitle': 'Welcome to Aurora 10.40',
+    'exp.motdBody':
+      'Signature Daylight Frost lobby backdrop, clean patch briefings, free item shop rotation, and full Chapter 1 locker access.',
+    'exp.c1Title': 'Full Season X Locker',
+    'exp.c1Body': 'Every outfit, pickaxe, glider, and emote up through Season X unlocked for free and synced to your account.',
+    'exp.c2Title': 'Dedicated EU Cluster',
+    'exp.c2Body': 'Low ping across Europe and CIS, responsive dedicated servers, and fast Solo & Duos matchmaking.',
+    'exp.c3Title': 'Lightweight Windows Launcher',
+    'exp.c3Body': 'One-click 10.40 launch, file integrity verification, and seamless Aurora ID sign-in.',
+
+    'sx.kicker': '10.40 MAP & ARSENAL',
+    'sx.title': 'Rift Zones & Season X Balance',
+    'sx.lead':
+      'Select iconic island locations and filter the curated 10.40 loot pool — classic combat balance without clutter.',
+    'sx.lootTitle': '10.40 Arsenal',
+    'sx.lootSub': 'Curated weapons and mobility balance',
     'sx.filterAll': 'All',
-    'acc.eyebrow': 'PLAYER AUTHENTICATION',
-    'acc.title': 'One Aurora ID without friction',
-    'acc.lead': 'For everyday players, 1-click Discord OAuth2 gives the fastest onboarding, backed by classic Email + Password login for anyone without Discord.',
-    'acc.r1Title': 'Discord OAuth2 — Primary',
-    'acc.r1Desc': 'No passwords or email verification loops: nickname, avatar, and beta access sync automatically.',
-    'acc.r2Title': 'Email + Password — Fallback',
-    'acc.r2Desc': 'Full launcher and profile access even without linking a Discord account.',
-    'pass.kicker': 'AURORA ID · SEASON X PASS',
+
+    'acc.kicker': 'UNIFIED ACCOUNT',
+    'acc.title': 'One Aurora ID across web, launcher, and game',
+    'acc.lead':
+      'One account connects your 10.40 display name, locker presets, stats, and instant launcher authentication.',
+    'acc.r1Title': 'One-Click Discord Sign-In',
+    'acc.r1Desc': 'Fast passwordless authentication with instant nickname and profile sync.',
+    'acc.r2Title': 'Classic Email & Password',
+    'acc.r2Desc': 'Secure email login with encrypted session tokens for players without Discord.',
+
+    'pass.kicker': 'AURORA ID · 10.40 PROFILE',
     'pass.build': 'Build',
-    'pass.tag': 'Reserved ID',
+    'pass.tag': 'Player Tag',
     'pass.statusLabel': 'Status',
-    'pass.statusWait': 'Awaiting sign-in',
-    'pass.statusActive': 'Active (Demo)',
-    'pass.openAuth': 'Test Sign-In',
-    'pass.changeAuth': 'Switch Profile',
-    'pass.logout': 'Sign Out Demo',
-    'road.eyebrow': 'EXECUTION PLAN',
-    'road.title': 'Phased Aurora FN Rollout',
-    'road.lead': 'Clean, sequential delivery: brand & website first, followed by the native launcher and 10.40 backend.',
-    'road.done': 'Done',
-    'road.next': 'Next',
-    'road.plan': 'Planned',
-    'road.release': 'Release',
-    'road.s1Title': 'Website & Design System',
-    'road.s1Desc': 'Daylight Frost Minimal, brand/tokens.json, launcher preview, and Season X interactive vault.',
-    'road.s2Title': 'Windows Launcher (.NET 10)',
-    'road.s2Desc': '10.40 build verification, UE 4.23 flags, and universal Redirect DLL slot.',
-    'road.s3Title': '10.40 Backend & MOTD',
-    'road.s3Desc': 'MCP profiles, XMPP party support, Season X locker, and custom in-game news screen.',
-    'road.s4Title': 'Closed Beta & EU Cluster',
-    'road.s4Desc': 'Dedicated 10.40 gameserver, loot tuning, and public launcher release.',
-    'footer.legal': 'Not affiliated with Epic Games, Inc. Aurora FN is an independent, non-commercial community project preserving Fortnite Chapter 1 (10.40).',
+    'pass.statusWait': 'Signed out',
+    'pass.statusActive': 'Active',
+    'pass.openAuth': 'Sign in to Aurora ID',
+    'pass.changeAuth': 'Switch Account',
+    'pass.logout': 'Sign Out',
+
+    'feat.kicker': 'WHY AURORA',
+    'feat.title': 'Crafted with respect for Chapter 1',
+    'feat.lead':
+      'Zero compromises on performance, combat balance, and visual clarity.',
+    'feat.s1Title': 'Authentic 10.40 Build',
+    'feat.s1Desc': 'True UE 4.23 gunplay, building, and movement — the Season X players remember.',
+    'feat.s2Title': '100% Free & Fair',
+    'feat.s2Desc': 'No pay-to-win perks, paid tiers, or hidden subscriptions — equal footing every match.',
+    'feat.s3Title': 'Custom Core Backend',
+    'feat.s3Desc': 'Fast dedicated API powering profiles, item shop rotations, MOTD news, and live sessions.',
+    'feat.s4Title': 'Light & Dark Themes',
+    'feat.s4Desc': 'Signature Daylight Frost by default with instant Polar Night dark mode in the header.',
+
+    'footer.legal':
+      'Not affiliated with Epic Games, Inc. Aurora FN is an independent, non-commercial community project preserving Fortnite Chapter 1 (10.40).',
+
     'dialog.title': 'Sign in to Aurora ID',
-    'dialog.sub': 'Pre-Launch Demo: choose a login method to reserve your profile and inspect the live Player Pass.',
-    'dialog.nickLabel': 'In-game nickname for 10.40',
-    'dialog.discordBtn': 'Continue with Discord (Demo)',
+    'dialog.sub': 'Continue with Discord or Email to activate your 10.40 player profile.',
+    'dialog.nickLabel': 'In-game nickname',
+    'dialog.discordBtn': 'Continue with Discord',
     'dialog.or': 'or with Email',
     'dialog.passLabel': 'Password',
-    'dialog.emailBtn': 'Sign in with Email (Demo)',
-    'dialog.note': 'Real Discord OAuth2 and the player database connect in Stage 03 alongside the 10.40 backend. Demo profile data stays local in your browser.',
+    'dialog.emailBtn': 'Sign in with Email',
+    'dialog.note': 'Your Aurora ID syncs your profile, Season X locker, and Windows launcher session.',
   },
 };
 
@@ -202,13 +178,12 @@ export function getLang() {
 }
 
 export function t(key) {
-  return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.ru[key] ?? key;
+  return DICT[currentLang]?.[key] ?? DICT.ru[key] ?? key;
 }
 
-export function applyLanguage(lang, onApplied) {
+export function applyLang(lang, onChange) {
   currentLang = lang === 'en' ? 'en' : 'ru';
   document.documentElement.lang = currentLang;
-
   try {
     localStorage.setItem('aurora-lang', currentLang);
   } catch {
@@ -217,11 +192,11 @@ export function applyLanguage(lang, onApplied) {
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
-    const text = t(key);
+    const val = t(key);
     if (key === 'hero.title') {
-      el.innerHTML = text;
+      el.innerHTML = val;
     } else {
-      el.textContent = text;
+      el.textContent = val;
     }
   });
 
@@ -229,23 +204,22 @@ export function applyLanguage(lang, onApplied) {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
   });
 
-  if (onApplied) onApplied(currentLang);
+  if (onChange) onChange(currentLang);
 }
 
-export function initI18n(onApplied) {
-  let initial = 'ru';
+export function initI18n(onChange) {
+  let saved = 'ru';
   try {
-    const saved = localStorage.getItem('aurora-lang');
-    if (saved === 'en' || saved === 'ru') initial = saved;
+    const stored = localStorage.getItem('aurora-lang');
+    if (stored === 'en' || stored === 'ru') saved = stored;
   } catch {
     // Ignore
   }
-
-  applyLanguage(initial, onApplied);
+  applyLang(saved, onChange);
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyLanguage(btn.dataset.lang, onApplied);
+      applyLang(btn.dataset.lang, onChange);
     });
   });
 }
