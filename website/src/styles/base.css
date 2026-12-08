@@ -10,7 +10,6 @@ html {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  /* Kept auto so custom inertial smooth scroll handles wheel & anchors with zero conflict */
   scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -28,8 +27,7 @@ body {
 
 img,
 picture,
-svg,
-canvas {
+svg {
   display: block;
   max-width: 100%;
 }
@@ -46,46 +44,19 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 1.5px solid rgba(255, 255, 255, 0.5);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(56, 232, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-}
-
-/* Fixed radial Zero Point waves canvas — blends luminously across pure black */
-.zp-waves {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  z-index: 1;
-}
-
-/* Top scroll progress hairline */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--accent-gradient);
-  transform-origin: left center;
-  transform: scaleX(0);
-  z-index: 120;
-  pointer-events: none;
-  box-shadow: 0 0 12px rgba(56, 232, 255, 0.65);
 }
 
 main,
 .site-header,
 .site-footer {
   position: relative;
-  z-index: 2;
 }
 
 .container {
@@ -95,29 +66,26 @@ main,
   padding-inline: clamp(20px, 4.5vw, 48px);
 }
 
-/* Smooth cinematic bidirectional block reveal (scroll DOWN & scroll UP) */
+/* Understated bidirectional scroll reveal (scroll DOWN & scroll UP) */
 [data-reveal] {
   opacity: 0;
-  filter: blur(8px);
-  transform: translate3d(0, 72px, 0) scale(0.95);
+  transform: translate3d(0, 38px, 0);
   transition:
-    opacity 860ms var(--ease-smooth),
-    transform 920ms var(--ease-smooth),
-    filter 820ms var(--ease-smooth);
+    opacity 760ms var(--ease-smooth),
+    transform 760ms var(--ease-smooth);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 [data-reveal][data-exit='top'] {
-  transform: translate3d(0, -72px, 0) scale(0.95);
+  transform: translate3d(0, -38px, 0);
 }
 
 [data-reveal][data-exit='bottom'] {
-  transform: translate3d(0, 72px, 0) scale(0.95);
+  transform: translate3d(0, 38px, 0);
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  filter: blur(0);
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }

@@ -1,12 +1,12 @@
 /**
- * Always-Active Inertial Smooth Scroll (Lenis-style) + Bidirectional Scroll Up/Down Animations
- * Provides weighted, silky mouse-wheel scrolling, scroll-driven hero depth transitions,
- * and smooth staggered block reveals in BOTH scroll directions (down and back up).
+ * Silky Inertial Smooth Scroll + Bidirectional Minimalist Reveal
+ * Weighted wheel/anchor scrolling paired with clean pointer & scroll polish
+ * on the Zero Point centerpiece and smooth bidirectional section reveals.
  */
 export function initScrollAnimations() {
   const header = document.querySelector('.site-header');
-  const progressBar = document.getElementById('scroll-progress');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
+  const heroOrb = document.getElementById('zp-hero-img');
   const heroContent = document.querySelector('.hero-content');
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
   const navLinks = Array.from(document.querySelectorAll('.header-nav .nav-link'));
@@ -18,13 +18,49 @@ export function initScrollAnimations() {
     .filter(Boolean);
 
   // =========================================================
-  // 1. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
+  // 1. Subtle Living Pointer Parallax on Zero Point Orb
   // =========================================================
+  let mouseX = 0;
+  let mouseY = 0;
+  let smoothX = 0;
+  let smoothY = 0;
   let currentY = window.scrollY;
   let targetY = window.scrollY;
   let isAnimating = false;
   let lastTime = 0;
 
+  const applyOrbTransform = (y) => {
+    if (!heroOrb) return;
+    const vh = Math.max(1, window.innerHeight);
+    const heroRatio = Math.min(1, Math.max(0, y / vh));
+    const tx = smoothX * 8;
+    const ty = smoothY * 6 - heroRatio * 70;
+    const scale = 1 + heroRatio * 0.06;
+    heroOrb.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+  };
+
+  if (heroOrb) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      },
+      { passive: true },
+    );
+
+    const orbLoop = () => {
+      smoothX += (mouseX - smoothX) * 0.06;
+      smoothY += (mouseY - smoothY) * 0.06;
+      applyOrbTransform(window.scrollY);
+      window.requestAnimationFrame(orbLoop);
+    };
+    window.requestAnimationFrame(orbLoop);
+  }
+
+  // =========================================================
+  // 2. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
+  // =========================================================
   const getMaxScroll = () =>
     Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
@@ -34,20 +70,12 @@ export function initScrollAnimations() {
     header?.classList.toggle('is-scrolled', y > 20);
     scrollTopBtn?.classList.toggle('is-shown', y > 280);
 
-    if (progressBar) {
-      const maxScroll = Math.max(1, getMaxScroll());
-      const progress = Math.min(1, Math.max(0, y / maxScroll));
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
-
-    // Continuous smooth hero glide on scroll down & smooth return on scroll up
     if (heroContent) {
       const vh = Math.max(1, window.innerHeight);
       const ratio = Math.min(1, Math.max(0, y / (vh * 0.72)));
-      const liftY = -ratio * 78;
-      const fade = 1 - ratio * 0.88;
-      const scale = 1 - ratio * 0.05;
-      heroContent.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+      const liftY = -ratio * 56;
+      const fade = 1 - ratio * 0.85;
+      heroContent.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0)`;
       heroContent.style.opacity = fade.toFixed(3);
     }
 
@@ -67,8 +95,7 @@ export function initScrollAnimations() {
     const dt = lastTime ? Math.min(0.05, (now - lastTime) * 0.001) : 0.016;
     lastTime = now;
 
-    // Silky weighted exponential easing (consistent across 60Hz–240Hz monitors)
-    const ease = 1 - Math.exp(-6.8 * dt);
+    const ease = 1 - Math.exp(-7.2 * dt);
     const diff = targetY - currentY;
 
     if (Math.abs(diff) < 0.4) {
@@ -98,7 +125,6 @@ export function initScrollAnimations() {
     }
   };
 
-  // Smooth inertial mouse wheel & trackpad scrolling (skip inside open dialogs or Ctrl+zoom)
   window.addEventListener(
     'wheel',
     (e) => {
@@ -110,12 +136,11 @@ export function initScrollAnimations() {
       else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
 
       const base = isAnimating ? targetY : window.scrollY;
-      smoothScrollTo(base + delta * 1.15);
+      smoothScrollTo(base + delta * 1.1);
     },
     { passive: false },
   );
 
-  // Sync engine cleanly if user drags scrollbar, uses touch swipe, or presses PageDown/Up
   window.addEventListener(
     'scroll',
     () => {
@@ -137,7 +162,6 @@ export function initScrollAnimations() {
     { passive: true },
   );
 
-  // Smooth scrolling for navigation & anchor links
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
@@ -161,7 +185,7 @@ export function initScrollAnimations() {
   });
 
   // =========================================================
-  // 2. Bidirectional Staggered Block Reveal (Scroll Down & Up)
+  // 3. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
   // =========================================================
   const observer = new IntersectionObserver(
     (entries) => {
@@ -178,7 +202,7 @@ export function initScrollAnimations() {
       });
     },
     {
-      threshold: 0.1,
+      threshold: 0.12,
       rootMargin: '0px 0px -6% 0px',
     },
   );

@@ -1,25 +1,18 @@
 :root {
   color-scheme: dark;
 
-  /* Pure black Void palette */
+  /* Minimalist monochrome obsidian palette */
   --bg: #000000;
-  --surface: #07090f;
-  --surface-elevated: #0d111c;
+  --surface: #0a0a0c;
 
-  /* Crisp luminous typography on black */
+  /* Typography colors */
   --ink: #ffffff;
-  --ink-secondary: #a8b6cc;
-  --ink-muted: #6e7c94;
+  --ink-secondary: #8a8f98;
+  --ink-muted: #555b66;
 
   /* Hairlines */
-  --line: rgba(255, 255, 255, 0.11);
-  --line-strong: rgba(255, 255, 255, 0.24);
-
-  /* Zero Point energy accents */
-  --accent-cyan: #38e8ff;
-  --accent-blue: #3b82f6;
-  --accent-violet: #a855f7;
-  --accent-gradient: linear-gradient(120deg, #7ef4ff 0%, #38e8ff 36%, #a855f7 100%);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
 
   /* Typography */
   --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;
@@ -30,10 +23,9 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 180ms;
-  --duration-med: 420ms;
-  --duration-slow: 820ms;
+  --duration-med: 380ms;
 
   /* Layout */
-  --container-max: 1180px;
-  --header-h: 76px;
+  --container-max: 1040px;
+  --header-h: 64px;
 }

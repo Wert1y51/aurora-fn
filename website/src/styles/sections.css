@@ -1,5 +1,5 @@
 /* =========================================================
-   HEADER — Ultra-minimal pure black chrome
+   HEADER — Ultra-clean minimalist navigation
    ========================================================= */
 .site-header {
   position: fixed;
@@ -8,15 +8,15 @@
   width: 100%;
   height: var(--header-h);
   z-index: 100;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0) 100%);
+  background: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background-color 320ms var(--ease-out),
-    border-color 320ms var(--ease-out);
+    background-color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(0, 0, 0, 0.92);
   border-bottom-color: var(--line);
 }
 
@@ -31,36 +31,35 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 600;
+  font-size: 0.92rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 .brand-logo {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(56, 232, 255, 0.55));
-  transition: transform 360ms var(--ease-out);
+  transition: transform 320ms var(--ease-out);
 }
 
 .brand:hover .brand-logo {
-  transform: scale(1.08) rotate(8deg);
+  transform: scale(1.06);
 }
 
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink-secondary);
   padding: 6px 0;
@@ -74,10 +73,10 @@
   bottom: 0;
   width: 100%;
   height: 1px;
-  background: var(--accent-gradient);
+  background: #ffffff;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 320ms var(--ease-smooth);
+  transition: transform 280ms var(--ease-smooth);
 }
 
 .nav-link:hover,
@@ -91,160 +90,129 @@
 }
 
 /* =========================================================
-   HERO — Pure Black + Huge Zero Point + Continuing Waves
+   HERO — Clean Minimalist Pure Black + Zero Point Centerpiece
    ========================================================= */
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: calc(var(--header-h) + 12px) 0 48px;
+  padding: calc(var(--header-h) + 28px) 0 64px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background: #000000;
   overflow: hidden;
 }
 
 .hero-stage {
-  position: relative;
   width: 100%;
-  min-height: calc(100svh - var(--header-h) - 60px);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Huge Zero Point centerpiece whose concentric rings seamlessly continue into the canvas waves */
 .hero-orb-wrap {
-  position: relative;
-  grid-area: 1 / 1;
-  width: min(760px, 94vw);
+  width: min(460px, 78vw);
   aspect-ratio: 1 / 1;
+  margin: 0 auto -36px;
   display: grid;
   place-items: center;
   pointer-events: none;
   user-select: none;
-  margin-top: -24px;
 }
 
 .hero-orb-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000000 48%,
-    rgba(0, 0, 0, 0.78) 60%,
-    transparent 74%
+    #000000 50%,
+    rgba(0, 0, 0, 0.82) 60%,
+    transparent 73%
   );
   mask-image: radial-gradient(
     circle at center,
-    #000000 48%,
-    rgba(0, 0, 0, 0.78) 60%,
-    transparent 74%
+    #000000 50%,
+    rgba(0, 0, 0, 0.82) 60%,
+    transparent 73%
   );
-  filter: contrast(1.06) saturate(1.16);
   will-change: transform;
 }
 
-/* Monumental Aurora · Сезон X Overlay — pure matching white */
 .hero-content {
   position: relative;
-  grid-area: 1 / 1;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 24px 16px;
-  margin-top: clamp(185px, 28vh, 275px);
   will-change: transform, opacity;
-}
-
-/* Soft dark radial readability aura behind the title so text stays razor-sharp */
-.hero-content::before {
-  content: '';
-  position: absolute;
-  inset: -44px -96px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.84) 0%,
-    rgba(0, 0, 0, 0.44) 48%,
-    rgba(0, 0, 0, 0) 76%
-  );
-  z-index: -1;
-  pointer-events: none;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 8.4vw, 6.4rem);
-  font-weight: 800;
-  line-height: 0.98;
+  font-size: clamp(2.6rem, 6.2vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
   letter-spacing: -0.04em;
   color: #ffffff;
-  text-shadow:
-    0 6px 34px rgba(0, 0, 0, 0.96),
-    0 0 42px rgba(56, 232, 255, 0.28);
 }
 
-/* Matching crisp pure white for Season X */
 .hero-subtitle {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2.5vw, 1.9rem);
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow:
-    0 6px 30px rgba(0, 0, 0, 0.96),
-    0 0 32px rgba(56, 232, 255, 0.24);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .hero-actions {
-  margin-top: 34px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* =========================================================
-   SECTIONS — Pure Black Architectural Editorial Layout
+   SECTIONS — Quiet Editorial Minimalism on Pure Black
    ========================================================= */
 .section {
   position: relative;
-  padding: clamp(96px, 13vw, 160px) 0;
+  padding: clamp(96px, 13vw, 164px) 0;
   border-top: 1px solid var(--line);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.78));
+  background: #000000;
 }
 
 .section-kicker {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--ink-muted);
 }
 
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.08;
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.12;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 .section-lead {
-  margin: 20px 0 0;
-  max-width: 640px;
-  font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+  margin: 18px 0 0;
+  max-width: 580px;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
   color: var(--ink-secondary);
   line-height: 1.7;
 }
@@ -252,20 +220,20 @@
 /* ABOUT PROJECT */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(40px, 7vw, 96px);
   align-items: start;
 }
 
 .about-copy {
   display: grid;
-  gap: 20px;
-  margin-top: 28px;
+  gap: 18px;
+  margin-top: 24px;
 }
 
 .about-copy p {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 0.98rem;
   line-height: 1.75;
   color: var(--ink-secondary);
 }
@@ -273,14 +241,14 @@
 .about-specs {
   display: grid;
   gap: 0;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .spec-row {
-  padding: 24px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 6px;
+  gap: 5px;
   transition: border-color var(--duration-med) var(--ease-out);
 }
 
@@ -289,37 +257,37 @@
 }
 
 .spec-row:hover {
-  border-top-color: var(--accent-cyan);
+  border-top-color: rgba(255, 255, 255, 0.32);
 }
 
 .spec-value {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-  font-weight: 700;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .spec-label {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
 }
 
 /* GAME FEATURES */
 .game-grid {
-  margin-top: clamp(44px, 6vw, 72px);
+  margin-top: clamp(40px, 5vw, 64px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 4vw, 48px);
 }
 
 /* =========================================================
-   FOOTER — Minimal Black Brand Bar
+   FOOTER — Quiet Minimal Brand Bar
    ========================================================= */
 .site-footer {
   border-top: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.92);
-  padding: 44px 0 52px;
+  background: #000000;
+  padding: 36px 0 44px;
 }
 
 .footer-inner {
@@ -327,30 +295,30 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .footer-logo {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
 .footer-legal {
   margin: 0;
-  max-width: 560px;
-  font-size: 0.84rem;
+  max-width: 540px;
+  font-size: 0.82rem;
   line-height: 1.55;
   color: var(--ink-muted);
 }
@@ -366,10 +334,6 @@
   .game-grid {
     grid-template-columns: 1fr;
   }
-
-  .hero-orb-wrap {
-    width: min(640px, 98vw);
-  }
 }
 
 @media (max-width: 640px) {
@@ -377,8 +341,9 @@
     display: none;
   }
 
-  .hero-content {
-    margin-top: clamp(130px, 24vh, 210px);
+  .hero-orb-wrap {
+    width: min(360px, 84vw);
+    margin-bottom: -24px;
   }
 
   .hero-actions {
