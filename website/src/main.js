@@ -7,14 +7,12 @@ import { initDialogs } from './dialogs.js';
 import { initI18n } from './i18n.js';
 import { initInteractive, renderProfile } from './interactive.js';
 import { initScrollAnimations } from './scroll.js';
-import { initWaveBackground } from './bgwaves.js';
-import { initZeroPoint3D } from './zeropoint3d.js';
+import { initZeroPointWaves } from './bgwaves.js';
 
 initDialogs();
 initInteractive();
 initI18n(() => {
   renderProfile();
 });
-initWaveBackground();
+initZeroPointWaves();
 initScrollAnimations();
-initZeroPoint3D();

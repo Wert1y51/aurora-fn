@@ -1,54 +1,34 @@
 const DICT = {
   ru: {
     'nav.about': 'О проекте',
-    'nav.launcher': 'Лаунчер',
     'nav.game': 'Об игре',
     'header.auth': 'Войти',
 
-    'hero.title': 'Aurora FN.<br><span class="hero-title-accent">Нулевая Точка</span> возвращается.',
-    'hero.lead':
-      'Независимый проект, созданный чтобы вернуть атмосферу десятого сезона в чистом, современном исполнении — быстрый запуск в один клик, стабильные европейские серверы и единый аккаунт Aurora ID.',
+    'hero.title': 'Аврора',
+    'hero.subtitle': 'Сезон X',
     'hero.download': 'Скачать лаунчер',
     'hero.auth': 'Войти в Aurora ID',
-    'hero.m1': 'Оригинальный билд',
-    'hero.m2': 'Европейские серверы',
-    'hero.m3': 'Единый аккаунт',
-    'hero.zpHint': 'Покрути Нулевую Точку мышкой',
     'hero.scrollDown': 'Листай вниз',
 
-    'about.kicker': 'О ПРОЕКТЕ AURORA',
-    'about.title': 'Классика десятого сезона в чистом исполнении',
+    'about.title': 'О проекте',
     'about.p1':
-      'Aurora FN — независимый проект сообщества для игроков, которым важен аутентичный темп, честная механика и дух финала Первой главы. Никакого визуального шума, рекламы и лишних экранов.',
+      'Aurora FN — независимый проект сообщества, созданный чтобы вернуть атмосферу и динамику финала Первой главы Fortnite (билд 10.40) в современном, чистом исполнении без визуального шума и лишних элементов.',
     'about.p2':
-      'В основе проекта — быстрый собственный бэкенд, аккуратный лаунчер для Windows и единый Aurora ID, объединяющий профиль, шкафчик и вход в игру в одну плавную систему.',
-    'about.s1Label': 'Финальный патч Первой главы (CL-9127471)',
+      'В основе проекта — собственный быстрый бэкенд, лёгкий Windows-лаунчер и единый аккаунт Aurora ID, объединяющий профиль, шкафчик и вход в игру в одну плавную систему.',
+    'about.s1Label': 'Оригинальный билд Первой главы (CL-9127471)',
     'about.s2Label': 'Полная коллекция шкафчика Season X',
-    'about.s3Label': 'Мгновенный вход через Discord или Email',
-
-    'launcher.kicker': 'AURORA LAUNCHER',
-    'launcher.title': 'Запуск игры в один клик',
-    'launcher.lead':
-      'Лёгкий и быстрый Windows-лаунчер без нагрузки на систему. Войди в Aurora ID, укажи папку с клиентом 10.40 и нажми «Играть».',
-    'launcher.f1': 'Автоматическая проверка целостности файлов клиента 10.40',
-    'launcher.f2': 'Мгновенная авторизация через Discord или Email без ручных настроек',
-    'launcher.f3': 'Минимальное потребление ресурсов — максимум FPS в матче',
-    'launcher.f4': 'Прямое подключение к выделенным серверам Aurora',
-    'launcher.boxTitle': 'Aurora Launcher',
-    'launcher.boxMeta': 'Windows 10 / 11 · 64-bit · v1.0',
-    'launcher.boxBtn': 'Скачать для Windows',
-    'launcher.boxNote': 'Чистый установщик · Без стороннего ПО',
+    'about.s3Label': 'Единый вход через Discord или Email',
 
     'game.kicker': 'ОБ ИГРЕ',
-    'game.title': 'Тот самый десятый сезон',
+    'game.title': 'Десятый сезон без компромиссов',
     'game.lead':
-      'Оригинальная стрельба, строительство и энергетика Нулевой Точки на движке UE 4.23.',
+      'Аутентичная стрельба, строительство и энергетика Нулевой Точки на оригинальном движке UE 4.23.',
     'game.c1Title': 'Оригинальная механика 10.40',
-    'game.c1Body': 'Привычная баллистика, скорость строительства и физика Первой главы без чужеродных правок.',
+    'game.c1Body': 'Классическая баллистика, скорость строительства и физика Первой главы без чужеродных правок.',
     'game.c2Title': 'Шкафчик Season X',
-    'game.c2Body': 'Все экипировки, кирки, дельтапланы и эмоции с первого по десятый сезон доступны прямо в профиле.',
+    'game.c2Body': 'Экипировки, кирки, дельтапланы и эмоции с первого по десятый сезон синхронизируются с твоим профилем.',
     'game.c3Title': 'Стабильный EU-кластер',
-    'game.c3Body': 'Комфортный пинг для Европы и СНГ, быстрый подбор матчей в Solo и Duos.',
+    'game.c3Body': 'Комфортный пинг для Европы и СНГ и быстрый подбор матчей в Solo и Duos.',
 
     'footer.legal':
       'Не связано с Epic Games, Inc. Aurora FN — независимый проект сообщества для сохранения атмосферы Fortnite Chapter 1 (10.40).',
@@ -72,48 +52,28 @@ const DICT = {
   },
   en: {
     'nav.about': 'About',
-    'nav.launcher': 'Launcher',
     'nav.game': 'The Game',
     'header.auth': 'Sign In',
 
-    'hero.title': 'Aurora FN.<br><span class="hero-title-accent">The Zero Point</span> returns.',
-    'hero.lead':
-      'An independent community project crafted to bring back Season X in a clean, refined form — one-click launch, responsive European servers, and a unified Aurora ID.',
+    'hero.title': 'Aurora',
+    'hero.subtitle': 'Season X',
     'hero.download': 'Download Launcher',
     'hero.auth': 'Sign in to Aurora ID',
-    'hero.m1': 'Authentic Build',
-    'hero.m2': 'European Servers',
-    'hero.m3': 'Unified Account',
-    'hero.zpHint': 'Move or drag to spin the Zero Point',
     'hero.scrollDown': 'Scroll down',
 
-    'about.kicker': 'ABOUT AURORA',
-    'about.title': 'Season X classic, presented cleanly',
+    'about.title': 'About the Project',
     'about.p1':
-      'Aurora FN is an independent community project built for players who value authentic pacing, crisp gunplay, and the spirit of Chapter 1’s finale — without visual clutter or bloated menus.',
+      'Aurora FN is an independent community project built to bring back the atmosphere and pacing of Fortnite Chapter 1’s finale (Build 10.40) in a clean, focused form without visual clutter.',
     'about.p2':
       'Powered by a fast dedicated backend, a lightweight Windows launcher, and a unified Aurora ID connecting your profile, locker, and game client seamlessly.',
-    'about.s1Label': 'Final Chapter 1 patch (CL-9127471)',
+    'about.s1Label': 'Authentic Chapter 1 final build (CL-9127471)',
     'about.s2Label': 'Complete Season X locker collection',
     'about.s3Label': 'Instant Discord or Email sign-in',
 
-    'launcher.kicker': 'AURORA LAUNCHER',
-    'launcher.title': 'Launch 10.40 in one click',
-    'launcher.lead':
-      'A lightweight, fast Windows launcher with zero background bloat. Sign in with Aurora ID, select your 10.40 folder, and press Play.',
-    'launcher.f1': 'Automatic integrity verification for 10.40 game files',
-    'launcher.f2': 'Instant Discord or Email authentication with zero manual setup',
-    'launcher.f3': 'Minimal system footprint — keeps your FPS focused on gameplay',
-    'launcher.f4': 'Direct connection to dedicated Aurora EU servers',
-    'launcher.boxTitle': 'Aurora Launcher',
-    'launcher.boxMeta': 'Windows 10 / 11 · 64-bit · v1.0',
-    'launcher.boxBtn': 'Download for Windows',
-    'launcher.boxNote': 'Clean installer · No third-party bloat',
-
     'game.kicker': 'THE GAME',
-    'game.title': 'Season X as you remember it',
+    'game.title': 'Season X without compromise',
     'game.lead':
-      'Authentic gunplay, building, and the energy of the Zero Point on UE 4.23.',
+      'Authentic gunplay, building, and the energy of the Zero Point on original UE 4.23.',
     'game.c1Title': 'True 10.40 Mechanics',
     'game.c1Body': 'Classic Chapter 1 ballistics, responsive building, and original movement physics.',
     'game.c2Title': 'Season X Locker',
@@ -173,12 +133,7 @@ export function initI18n(onChange) {
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
-    const val = t(key);
-    if (key === 'hero.title') {
-      el.innerHTML = val;
-    } else {
-      el.textContent = val;
-    }
+    el.textContent = t(key);
   });
 
   if (onChange) onChange(currentLang);

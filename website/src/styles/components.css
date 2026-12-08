@@ -1,315 +1,395 @@
-@layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 50px;
-    padding: 0.8rem 1.65rem;
-    border-radius: var(--radius-md);
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.2;
-    white-space: nowrap;
-    transition:
-      background-color 0.22s ease,
-      border-color 0.22s ease,
-      color 0.22s ease,
-      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s ease;
-  }
+/* Primary & Secondary CTA Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-    .btn:active {
-      transform: translateY(0);
-    }
-  }
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
 
-  .btn-download {
-    background: var(--text);
-    color: #ffffff;
-    box-shadow: 0 12px 26px -10px rgba(11, 18, 36, 0.36);
-  }
-  .btn-download:hover {
-    background: var(--accent);
-    box-shadow: 0 16px 32px -10px rgba(22, 100, 255, 0.45);
-  }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
-  .btn-primary {
-    background: var(--accent);
-    color: #ffffff;
-    box-shadow: 0 10px 22px -10px rgba(22, 100, 255, 0.45);
-  }
-  .btn-primary:hover {
-    background: var(--accent-hover);
-  }
+/* Main Download CTA — luminous crisp white with subtle Zero Point glow */
+.btn-download {
+  background: #ffffff;
+  color: #000000;
+  box-shadow:
+    0 0 28px rgba(56, 232, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.65);
+}
 
-  .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line-strong);
-  }
-  .btn-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
+.btn-download:hover {
+  background: #eefcff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 38px rgba(56, 232, 255, 0.42),
+    0 16px 36px rgba(0, 0, 0, 0.72);
+}
 
-  .btn-discord {
-    width: 100%;
-    min-height: 48px;
-    background: var(--discord);
-    color: #ffffff;
-    font-weight: 700;
-  }
-  .btn-discord:hover {
-    background: var(--discord-hover);
-  }
-  .btn-discord:disabled {
-    opacity: 0.7;
-    cursor: wait;
-  }
+/* Secondary Ghost Outline — pure dark architectural border, no matte glass */
+.btn-secondary {
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
 
-  .btn-sm {
-    min-height: 38px;
-    padding: 0.45rem 1.05rem;
-    font-size: 0.85rem;
-    border-radius: var(--radius-sm);
-  }
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
 
-  .icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-    color: var(--text-secondary);
-    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-  }
-  .icon-btn:hover {
-    border-color: var(--line-strong);
-    color: var(--text);
-    background: var(--accent-soft);
-  }
+/* Compact header button */
+.btn-header {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 0.875rem;
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
 
-  /* Open Architectural Block — synchronized with white animated background, zero matte glass */
-  .editorial-block {
-    position: relative;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+.btn-header:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
 
-  .editorial-block::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+/* Accent Submit Button in Modals */
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #02040a;
+  font-weight: 700;
+  width: 100%;
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    .editorial-block:hover {
-      transform: translateY(-4px);
-    }
-    .editorial-block:hover::before {
-      transform: scaleX(1);
-    }
-  }
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(56, 232, 255, 0.35);
+}
 
-  /* Floating Scroll-to-Top Button */
-  .scroll-top-btn {
-    position: fixed;
-    right: 1.75rem;
-    bottom: 1.75rem;
-    z-index: 50;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: #ffffff;
-    border: 1px solid var(--line-strong);
-    color: var(--text);
-    box-shadow: var(--shadow-soft);
-    display: grid;
-    place-items: center;
+/* Discord Button in Auth Modal */
+.btn-discord {
+  background: #5865f2;
+  color: #ffffff;
+  width: 100%;
+}
+
+.btn-discord:hover {
+  background: #6773f7;
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(88, 101, 242, 0.4);
+}
+
+/* Open Editorial Hairline Feature Block (no matte boxes) */
+.editorial-block {
+  position: relative;
+  padding: 28px 0 12px;
+  border-top: 1px solid var(--line);
+  transition: border-color var(--duration-med) var(--ease-out);
+}
+
+.editorial-block::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-smooth);
+}
+
+.editorial-block:hover::before {
+  transform: scaleX(1);
+}
+
+.editorial-index {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-cyan);
+  margin-bottom: 16px;
+}
+
+.editorial-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.editorial-body {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* Floating Scroll-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  right: clamp(18px, 3vw, 32px);
+  bottom: clamp(18px, 3vw, 32px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: #000000;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 16px, 0) scale(0.9);
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.scroll-top-btn.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 24px rgba(56, 232, 255, 0.28);
+  transform: translate3d(0, -3px, 0) scale(1.04);
+}
+
+/* Native Modal Dialogs — solid deep obsidian, zero matte blur */
+dialog.aurora-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.92),
+    0 0 60px rgba(56, 232, 255, 0.08);
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
+
+dialog.aurora-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.aurora-dialog[open] {
     opacity: 0;
-    pointer-events: none;
-    transform: translateY(14px);
-    transition:
-      opacity 0.28s ease,
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.2s ease,
-      color 0.2s ease;
+    transform: translateY(16px) scale(0.97);
   }
+}
 
-  .scroll-top-btn.is-shown {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
+dialog.aurora-dialog[data-closing] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+}
 
-  .scroll-top-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-3px);
-  }
+dialog.aurora-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  transition:
+    opacity 260ms var(--ease-out),
+    overlay 260ms allow-discrete,
+    display 260ms allow-discrete;
+}
 
-  /* Clean Solid White Modal Dialog */
-  dialog {
-    margin: auto;
-    width: min(460px, calc(100vw - 1.5rem));
-    max-height: calc(100dvh - 2rem);
-    padding: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-xl);
-    background: #ffffff;
-    color: var(--text);
-    box-shadow: 0 32px 72px -18px rgba(11, 18, 36, 0.24);
-    overflow-y: auto;
+dialog.aurora-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.aurora-dialog[open]::backdrop {
     opacity: 0;
-    transition-property: opacity, transform, display, overlay;
-    transition-duration: 0.24s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    transition-behavior: allow-discrete;
   }
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    dialog {
-      transform: scale(0.96) translateY(8px);
-    }
-  }
+dialog.aurora-dialog[data-closing]::backdrop {
+  opacity: 0;
+}
 
-  dialog:modal {
-    overscroll-behavior: contain;
-  }
+.dialog-inner {
+  padding: 28px 28px 26px;
+}
 
-  dialog::backdrop {
-    background-color: rgba(11, 18, 36, 0);
-    overflow: hidden;
-    overscroll-behavior: contain;
-    transition-property: background-color, display, overlay;
-    transition-duration: 0.24s;
-    transition-timing-function: ease-out;
-    transition-behavior: allow-discrete;
-  }
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
 
-  :is(dialog[open]):where(:not([data-closing])) {
-    opacity: 1;
-    @starting-style {
-      opacity: 0;
-    }
-  }
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 
-  @media (prefers-reduced-motion: no-preference) {
-    :is(dialog[open]):where(:not([data-closing])) {
-      transform: scale(1) translateY(0);
-      @starting-style {
-        transform: scale(0.96) translateY(8px);
-      }
-    }
-  }
+.dialog-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
 
-  :is(dialog[open]):where(:not([data-closing]))::backdrop {
-    background-color: rgba(11, 18, 36, 0.36);
-    @starting-style {
-      background-color: rgba(11, 18, 36, 0);
-    }
-  }
+.dialog-close:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
 
-  .dialog-inner {
-    padding: 1.85rem;
-    display: grid;
-    gap: 1.25rem;
-  }
+.dialog-sub {
+  margin: 0 0 22px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
 
-  .dialog-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-  }
+/* Download Steps List inside Modal */
+.dl-steps {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
 
-  .dialog-title {
-    font-size: 1.32rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
+.dl-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+  color: var(--ink-secondary);
+}
 
-  .dialog-sub {
-    font-size: 0.89rem;
-    color: var(--text-secondary);
-    margin-top: 0.3rem;
-  }
+.dl-steps li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
 
-  .form-divider {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
+.dl-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+  padding-top: 2px;
+}
 
-  .form-divider::before,
-  .form-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
+/* Auth Form inside Modal */
+.field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
 
-  .field-group {
-    display: grid;
-    gap: 0.4rem;
-  }
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
 
-  .field-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-  }
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #000000;
+  color: var(--ink);
+  font-size: 0.94rem;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
 
-  .input {
-    width: 100%;
-    min-height: 44px;
-    padding: 0.6rem 0.9rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line-strong);
-    background: #f8fafd;
-    color: var(--text);
-    font-size: 0.925rem;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-  }
+.field input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
 
-  .input:focus {
-    border-color: var(--accent);
-    background: #ffffff;
-    box-shadow: 0 0 0 3px var(--accent-soft);
-    outline: none;
-  }
+.dialog-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
 
-  .form-note {
-    font-size: 0.79rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
+.dialog-divider::before,
+.dialog-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
 
-  .form-error {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #dc2626;
-    min-height: 1.1em;
-  }
+.auth-error {
+  min-height: 20px;
+  margin: 6px 0 12px;
+  font-size: 0.84rem;
+  color: #ff6b81;
+}
+
+.dialog-note {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }

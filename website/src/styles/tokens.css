@@ -1,46 +1,39 @@
-@layer reset, tokens, base, components, sections, utilities;
+:root {
+  color-scheme: dark;
 
-@layer tokens {
-  :root {
-    color-scheme: light;
+  /* Pure black Void palette */
+  --bg: #000000;
+  --surface: #07090f;
+  --surface-elevated: #0d111c;
 
-    /* Typography */
-    --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-display: "Oswald", "Manrope", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  /* Crisp luminous typography on black */
+  --ink: #ffffff;
+  --ink-secondary: #a8b6cc;
+  --ink-muted: #6e7c94;
 
-    /* Crisp White Theme Synchronized with Animated Silk Waves */
-    --bg: #fbfdff;
-    --bg-pure: #ffffff;
+  /* Hairlines */
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.24);
 
-    /* Text */
-    --text: #0b1224;
-    --text-secondary: #435069;
-    --text-muted: #72809b;
+  /* Zero Point energy accents */
+  --accent-cyan: #38e8ff;
+  --accent-blue: #3b82f6;
+  --accent-violet: #a855f7;
+  --accent-gradient: linear-gradient(120deg, #7ef4ff 0%, #38e8ff 36%, #a855f7 100%);
 
-    /* Architectural Hairlines (No matte panels) */
-    --line: rgba(11, 18, 36, 0.1);
-    --line-strong: rgba(11, 18, 36, 0.22);
+  /* Typography */
+  --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Zero Point Sapphire & Sky Accents */
-    --accent: #1664ff;
-    --accent-hover: #0e4fd4;
-    --accent-cyan: #0ea5e9;
-    --accent-soft: rgba(22, 100, 255, 0.08);
-    --discord: #5865f2;
-    --discord-hover: #4752c4;
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-med: 420ms;
+  --duration-slow: 820ms;
 
-    /* Shadows */
-    --shadow-soft: 0 14px 36px -14px rgba(14, 34, 84, 0.14);
-    --shadow-photo: 0 26px 56px -22px rgba(11, 24, 64, 0.22);
-
-    /* Radii & Layout */
-    --radius-sm: 10px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 26px;
-    --container-max: 1220px;
-    --container-wide: 1340px;
-    --header-height: 76px;
-  }
+  /* Layout */
+  --container-max: 1180px;
+  --header-h: 76px;
 }
