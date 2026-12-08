@@ -91,12 +91,12 @@
 }
 
 /* =========================================================
-   HERO — Pure Black + Huge Zero Point + Radial Energy Waves
+   HERO — Pure Black + Huge Zero Point + Continuing Waves
    ========================================================= */
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: calc(var(--header-h) + 20px) 0 44px;
+  padding: calc(var(--header-h) + 12px) 0 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -107,22 +107,22 @@
 .hero-stage {
   position: relative;
   width: 100%;
-  min-height: calc(100svh - var(--header-h) - 80px);
+  min-height: calc(100svh - var(--header-h) - 60px);
   display: grid;
   place-items: center;
 }
 
-/* Huge Zero Point centerpiece seamlessly melted into pure black */
+/* Huge Zero Point centerpiece whose concentric rings seamlessly continue into the canvas waves */
 .hero-orb-wrap {
   position: relative;
   grid-area: 1 / 1;
-  width: min(760px, 94vw);
+  width: min(780px, 95vw);
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   pointer-events: none;
   user-select: none;
-  margin-top: -28px;
+  margin-top: -24px;
 }
 
 .hero-orb-img {
@@ -132,21 +132,21 @@
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000000 50%,
-    rgba(0, 0, 0, 0.85) 60%,
-    transparent 74%
+    #000000 56%,
+    rgba(0, 0, 0, 0.84) 65%,
+    transparent 76%
   );
   mask-image: radial-gradient(
     circle at center,
-    #000000 50%,
-    rgba(0, 0, 0, 0.85) 60%,
-    transparent 74%
+    #000000 56%,
+    rgba(0, 0, 0, 0.84) 65%,
+    transparent 76%
   );
-  filter: contrast(1.06) saturate(1.12);
+  filter: contrast(1.06) saturate(1.14);
   will-change: transform;
 }
 
-/* Monumental Aurora · Season X Overlay */
+/* Monumental Aurora · Сезон X Overlay — pure matching white */
 .hero-content {
   position: relative;
   grid-area: 1 / 1;
@@ -156,18 +156,18 @@
   align-items: center;
   text-align: center;
   padding: 24px 16px;
-  margin-top: clamp(180px, 28vh, 270px);
+  margin-top: clamp(185px, 28vh, 275px);
 }
 
 /* Soft dark radial readability aura behind the title so text stays razor-sharp */
 .hero-content::before {
   content: '';
   position: absolute;
-  inset: -42px -84px;
+  inset: -44px -96px;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
+    rgba(0, 0, 0, 0.84) 0%,
+    rgba(0, 0, 0, 0.46) 48%,
     rgba(0, 0, 0, 0) 76%
   );
   z-index: -1;
@@ -177,80 +177,36 @@
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8.2vw, 6.2rem);
+  font-size: clamp(3.1rem, 8.4vw, 6.4rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.04em;
   color: #ffffff;
   text-shadow:
-    0 6px 34px rgba(0, 0, 0, 0.95),
-    0 0 42px rgba(56, 232, 255, 0.32);
+    0 6px 34px rgba(0, 0, 0, 0.96),
+    0 0 42px rgba(56, 232, 255, 0.28);
 }
 
+/* Matching crisp pure white for Season X */
 .hero-subtitle {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.9rem);
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.95));
+  color: #ffffff;
+  text-shadow:
+    0 6px 30px rgba(0, 0, 0, 0.96),
+    0 0 32px rgba(56, 232, 255, 0.24);
 }
 
 .hero-actions {
-  margin-top: 32px;
+  margin-top: 34px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 14px;
-}
-
-/* Delicate bottom scroll-down cue */
-.scroll-cue {
-  margin-top: auto;
-  padding-top: 22px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink-muted);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.scroll-cue:hover {
-  color: var(--accent-cyan);
-}
-
-.scroll-cue-line {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(to bottom, var(--accent-cyan), transparent);
-  animation: scrollCuePulse 2.2s var(--ease-smooth) infinite;
-}
-
-@keyframes scrollCuePulse {
-  0% {
-    transform: scaleY(0.35);
-    transform-origin: top;
-    opacity: 0.25;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.35);
-    transform-origin: bottom;
-    opacity: 0.25;
-  }
 }
 
 /* =========================================================
@@ -258,9 +214,9 @@
    ========================================================= */
 .section {
   position: relative;
-  padding: clamp(88px, 12vw, 148px) 0;
+  padding: clamp(96px, 13vw, 160px) 0;
   border-top: 1px solid var(--line);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.94));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.88));
 }
 
 .section-kicker {
@@ -411,7 +367,7 @@
   }
 
   .hero-orb-wrap {
-    width: min(620px, 98vw);
+    width: min(640px, 98vw);
   }
 }
 

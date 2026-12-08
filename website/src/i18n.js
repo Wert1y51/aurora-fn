@@ -4,11 +4,9 @@ const DICT = {
     'nav.game': 'Об игре',
     'header.auth': 'Войти',
 
-    'hero.title': 'Аврора',
     'hero.subtitle': 'Сезон X',
     'hero.download': 'Скачать лаунчер',
     'hero.auth': 'Войти в Aurora ID',
-    'hero.scrollDown': 'Листай вниз',
 
     'about.title': 'О проекте',
     'about.p1':
@@ -24,9 +22,11 @@ const DICT = {
     'game.lead':
       'Аутентичная стрельба, строительство и энергетика Нулевой Точки на оригинальном движке UE 4.23.',
     'game.c1Title': 'Оригинальная механика 10.40',
-    'game.c1Body': 'Классическая баллистика, скорость строительства и физика Первой главы без чужеродных правок.',
+    'game.c1Body':
+      'Классическая баллистика, скорость строительства и физика Первой главы без чужеродных правок.',
     'game.c2Title': 'Шкафчик Season X',
-    'game.c2Body': 'Экипировки, кирки, дельтапланы и эмоции с первого по десятый сезон синхронизируются с твоим профилем.',
+    'game.c2Body':
+      'Экипировки, кирки, дельтапланы и эмоции с первого по десятый сезон синхронизируются с твоим профилем.',
     'game.c3Title': 'Стабильный EU-кластер',
     'game.c3Body': 'Комфортный пинг для Европы и СНГ и быстрый подбор матчей в Solo и Duos.',
 
@@ -48,18 +48,17 @@ const DICT = {
     'dialog.or': 'или по Email',
     'dialog.passLabel': 'Пароль',
     'dialog.emailBtn': 'Войти по Email',
-    'dialog.note': 'Аккаунт Aurora ID синхронизирует твой профиль, шкафчик и вход в Windows-лаунчер.',
+    'dialog.note':
+      'Аккаунт Aurora ID синхронизирует твой профиль, шкафчик и вход в Windows-лаунчер.',
   },
   en: {
     'nav.about': 'About',
     'nav.game': 'The Game',
     'header.auth': 'Sign In',
 
-    'hero.title': 'Aurora',
     'hero.subtitle': 'Season X',
     'hero.download': 'Download Launcher',
     'hero.auth': 'Sign in to Aurora ID',
-    'hero.scrollDown': 'Scroll down',
 
     'about.title': 'About the Project',
     'about.p1':
@@ -77,7 +76,8 @@ const DICT = {
     'game.c1Title': 'True 10.40 Mechanics',
     'game.c1Body': 'Classic Chapter 1 ballistics, responsive building, and original movement physics.',
     'game.c2Title': 'Season X Locker',
-    'game.c2Body': 'Outfits, pickaxes, gliders, and emotes from Seasons 1 through X synced right to your profile.',
+    'game.c2Body':
+      'Outfits, pickaxes, gliders, and emotes from Seasons 1 through X synced right to your profile.',
     'game.c3Title': 'Dedicated EU Cluster',
     'game.c3Body': 'Low latency across Europe and CIS with fast Solo & Duos matchmaking.',
 
@@ -99,16 +99,18 @@ const DICT = {
     'dialog.or': 'or with Email',
     'dialog.passLabel': 'Password',
     'dialog.emailBtn': 'Sign in with Email',
-    'dialog.note': 'Your Aurora ID syncs your profile, Season X locker, and Windows launcher session.',
+    'dialog.note':
+      'Your Aurora ID syncs your profile, Season X locker, and Windows launcher session.',
   },
 };
 
 const RU_LANGS = new Set(['ru', 'uk', 'be', 'kk']);
 
 function detectBrowserLang() {
-  const langs = Array.isArray(navigator.languages) && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language || 'en'];
+  const langs =
+    Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || 'en'];
   for (const raw of langs) {
     const code = String(raw || '').toLowerCase().split('-')[0];
     if (RU_LANGS.has(code)) return 'ru';
