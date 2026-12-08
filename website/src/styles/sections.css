@@ -132,15 +132,15 @@
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000000 54%,
-    rgba(0, 0, 0, 0.8) 64%,
-    transparent 76%
+    #000000 48%,
+    rgba(0, 0, 0, 0.78) 60%,
+    transparent 74%
   );
   mask-image: radial-gradient(
     circle at center,
-    #000000 54%,
-    rgba(0, 0, 0, 0.8) 64%,
-    transparent 76%
+    #000000 48%,
+    rgba(0, 0, 0, 0.78) 60%,
+    transparent 74%
   );
   filter: contrast(1.06) saturate(1.16);
   will-change: transform;
