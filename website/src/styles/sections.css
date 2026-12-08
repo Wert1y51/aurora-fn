@@ -1,0 +1,758 @@
+@layer sections {
+  /* Sticky Frost Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-height);
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .lang-btn {
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.725rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--bg-muted);
+    color: var(--text);
+  }
+
+  /* Theme Icon Switching via CSS color-scheme state */
+  .theme-icon-sun {
+    display: none;
+  }
+  .theme-icon-moon {
+    display: block;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+    display: block;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+    display: none;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+    color: var(--text);
+  }
+
+  .hero-title-accent {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: clamp(1rem, 1.45vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 54ch;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .metric-box {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-frame {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .hero-frame-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    font-size: 0.825rem;
+  }
+
+  /* Ecosystem Section */
+  .ecosystem-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .ecosystem-header .section-header {
+    margin-bottom: 0;
+  }
+
+  .launcher-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mini-stat {
+    padding: 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .mini-stat-label {
+    font-size: 0.725rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .mini-stat-val {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* In-Game 10.40 Showcase */
+  .ingame-frame {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    min-height: 410px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: #dbeafe;
+  }
+
+  .ingame-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ingame-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(12, 18, 32, 0.74) 0%,
+      rgba(12, 18, 32, 0.38) 52%,
+      rgba(12, 18, 32, 0.62) 100%
+    );
+  }
+
+  .ingame-topbar,
+  .ingame-content,
+  .ingame-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .ingame-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  .ingame-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  .ingame-tab {
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .ingame-tab.is-active {
+    background: #ffffff;
+    color: #0c1220;
+  }
+
+  .ingame-content {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1.25rem;
+    align-items: end;
+  }
+
+  .motd-card {
+    background: rgba(255, 255, 255, 0.92);
+    color: #0c1220;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    border-left: 4px solid #1664ff;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    gap: 0.5rem;
+    max-width: 440px;
+  }
+
+  .motd-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1664ff;
+  }
+
+  .shop-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .shop-mini-card {
+    background: rgba(12, 18, 32, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    padding: 0.9rem;
+    color: #ffffff;
+    border-top: 3px solid var(--rarity-epic);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .shop-mini-card.is-legendary {
+    border-top-color: var(--rarity-legendary);
+  }
+
+  .ingame-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.35rem;
+    background: rgba(12, 18, 32, 0.68);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  /* Architecture 3-Column Grid */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .arch-card {
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .arch-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* Season X 10.40 Vault Bento Grid */
+  .season-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .poi-card {
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .poi-image-wrap {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .poi-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .poi-coords {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    background: rgba(12, 18, 32, 0.82);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .poi-body {
+    padding: 1.35rem;
+    display: grid;
+    gap: 1rem;
+    align-content: space-between;
+  }
+
+  .poi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .poi-pill {
+    padding: 0.42rem 0.8rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .poi-pill[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .loot-panel {
+    padding: 1.35rem;
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .loot-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .loot-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .loot-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .loot-item {
+    padding: 0.9rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--rarity-rare);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .loot-item[hidden] {
+    display: none;
+  }
+
+  .loot-item[data-rarity="legendary"] {
+    border-left-color: var(--rarity-legendary);
+  }
+  .loot-item[data-rarity="epic"] {
+    border-left-color: var(--rarity-epic);
+  }
+  .loot-item[data-rarity="rare"] {
+    border-left-color: var(--rarity-rare);
+  }
+
+  .loot-rarity {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .loot-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .loot-stat {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  /* Aurora ID Section */
+  .account-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .auth-reasons {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .auth-reason-card {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .auth-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Player Pass Card */
+  .player-pass {
+    padding: 1.6rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .pass-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pass-user {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .pass-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1664ff 0%, #0ea5e9 100%);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pass-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pass-cell {
+    padding: 0.8rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .pass-cell-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .pass-cell-val {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .pass-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  /* Roadmap Section */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .roadmap-card {
+    padding: 1.35rem;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .roadmap-card.is-done {
+    border-color: var(--accent);
+  }
+
+  .roadmap-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .roadmap-num {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-muted);
+  }
+
+  .roadmap-card.is-done .roadmap-num {
+    color: var(--accent);
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding-block: 2.25rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .footer-legal {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1024px) {
+    .hero-grid,
+    .season-bento,
+    .account-grid,
+    .ingame-content {
+      grid-template-columns: 1fr;
+    }
+
+    .roadmap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arch-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .header-nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .hero-metrics,
+    .launcher-stats-row,
+    .loot-list,
+    .shop-mini-grid,
+    .pass-meta-grid,
+    .roadmap-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .brand-badge {
+      display: none;
+    }
+  }
+}

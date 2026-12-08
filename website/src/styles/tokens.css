@@ -1,0 +1,77 @@
+@layer reset, tokens, base, components, sections, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /* Typography */
+    --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Oswald', 'Manrope', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+    /* Daylight Frost (Light) ↔ Polar Night (Dark) via light-dark() */
+    --bg: light-dark(#f4f7fb, #0d1117);
+    --bg-elevated: light-dark(#ffffff, #151b24);
+    --bg-muted: light-dark(#eaf0f8, #1c2430);
+    --bg-subtle: light-dark(#f9fbff, #11161e);
+    --header-bg: light-dark(rgba(244, 247, 251, 0.84), rgba(13, 17, 23, 0.84));
+    --grid-line: light-dark(rgba(12, 18, 32, 0.045), rgba(248, 250, 252, 0.04));
+
+    --text: light-dark(#0c1220, #f1f5f9);
+    --text-secondary: light-dark(#475569, #cbd5e1);
+    --text-muted: light-dark(#64748b, #94a3b8);
+    --text-on-accent: #ffffff;
+
+    --border: light-dark(rgba(12, 18, 32, 0.09), rgba(248, 250, 252, 0.1));
+    --border-strong: light-dark(rgba(12, 18, 32, 0.18), rgba(248, 250, 252, 0.2));
+
+    --accent: light-dark(#1664ff, #3b82f6);
+    --accent-hover: light-dark(#0f52db, #2563eb);
+    --accent-soft: light-dark(rgba(22, 100, 255, 0.1), rgba(59, 130, 246, 0.16));
+    --accent-cyan: light-dark(#0284c7, #38bdf8);
+    --accent-cyan-soft: light-dark(rgba(14, 165, 233, 0.11), rgba(56, 189, 248, 0.14));
+    --victory-gold: light-dark(#d97706, #facc15);
+    --victory-gold-soft: light-dark(rgba(234, 179, 8, 0.14), rgba(250, 204, 21, 0.15));
+
+    --discord: #5865f2;
+    --discord-hover: #4752c4;
+
+    /* Fortnite 10.40 Rarity Accents */
+    --rarity-legendary: #e58e17;
+    --rarity-epic: #8b5cf6;
+    --rarity-rare: #0284c7;
+    --rarity-uncommon: #16a34a;
+    --rarity-rift: #0ea5e9;
+
+    /* Surfaces & Shadows (crisp architectural elevation, no neon blur) */
+    --shadow-sm: light-dark(
+      0 1px 2px rgba(12, 18, 32, 0.04),
+      0 1px 2px rgba(0, 0, 0, 0.28)
+    );
+    --shadow-md: light-dark(
+      0 12px 32px -12px rgba(12, 18, 32, 0.12),
+      0 16px 36px -14px rgba(0, 0, 0, 0.52)
+    );
+    --shadow-lg: light-dark(
+      0 24px 56px -18px rgba(12, 18, 32, 0.16),
+      0 28px 60px -18px rgba(0, 0, 0, 0.65)
+    );
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-pill: 999px;
+
+    --container-max: 1200px;
+    --header-height: 70px;
+  }
+}

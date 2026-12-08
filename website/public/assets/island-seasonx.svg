@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDF4FC"/>
+      <stop offset="100%" stop-color="#DCEAF9"/>
+    </linearGradient>
+    <linearGradient id="riftBeam" x1="810" y1="60" x2="810" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.75"/>
+      <stop offset="75%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <!-- Isometric frost-meadow base -->
+  <polygon points="640,145 1090,380 640,615 190,380" fill="#86C543"/>
+  <polygon points="190,380 640,615 640,655 190,420" fill="#BDD7EE"/>
+  <polygon points="1090,380 640,615 640,655 1090,420" fill="#9BBCE0"/>
+  <!-- Frost snow patches -->
+  <polygon points="360,395 640,545 920,395 640,255" fill="#E6F2FC" opacity="0.62"/>
+  <!-- Red Warehouse (left) -->
+  <polygon points="315,310 475,225 585,285 425,370" fill="#C9414A"/>
+  <polygon points="315,310 425,370 425,445 315,385" fill="#9AA5B4"/>
+  <polygon points="425,370 585,285 585,360 425,445" fill="#7D8999"/>
+  <polygon points="348,365 392,388 392,427 348,404" fill="#475569"/>
+  <!-- Blue Warehouse (center) -->
+  <polygon points="485,380 645,295 755,355 595,440" fill="#1D6BFF"/>
+  <polygon points="485,380 595,440 595,515 485,455" fill="#A5B0BE"/>
+  <polygon points="595,440 755,355 755,430 595,515" fill="#8490A0"/>
+  <polygon points="518,435 562,458 562,497 518,474" fill="#334155"/>
+  <!-- Grey Warehouse (right) -->
+  <polygon points="735,305 895,220 1005,280 845,365" fill="#64748B"/>
+  <polygon points="735,305 845,365 845,440 735,380" fill="#94A3B8"/>
+  <polygon points="845,365 1005,280 1005,355 845,440" fill="#64748B"/>
+  <!-- Vertical Rift Zone Beacon -->
+  <ellipse cx="805" cy="445" rx="68" ry="26" fill="#38BDF8" opacity="0.38"/>
+  <rect x="765" y="75" width="80" height="370" rx="40" fill="url(#riftBeam)"/>
+  <path d="M805 110 L822 250 L794 315 L814 445 L792 340 L812 260 Z" fill="#FFFFFF"/>
+  <!-- Stylized trees -->
+  <circle cx="265" cy="365" r="28" fill="#4D8B31"/>
+  <circle cx="285" cy="355" r="22" fill="#65A30D"/>
+  <circle cx="620" cy="215" r="26" fill="#4D8B31"/>
+  <circle cx="1015" cy="375" r="24" fill="#65A30D"/>
+</svg>
