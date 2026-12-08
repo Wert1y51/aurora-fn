@@ -16,7 +16,7 @@
 }
 
 .site-header.is-scrolled {
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(0, 0, 0, 0.88);
   border-bottom-color: var(--line);
 }
 
@@ -90,7 +90,7 @@
 }
 
 /* =========================================================
-   HERO — Clean Minimalist Pure Black + Zero Point Centerpiece
+   HERO — Clean Minimalist Pure Black + Rock-Steady Zero Point
    ========================================================= */
 .hero {
   position: relative;
@@ -100,7 +100,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: #000000;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -125,6 +125,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
     #000000 50%,
@@ -137,7 +138,6 @@
     rgba(0, 0, 0, 0.82) 60%,
     transparent 73%
   );
-  will-change: transform;
 }
 
 .hero-content {
@@ -179,13 +179,13 @@
 }
 
 /* =========================================================
-   SECTIONS — Quiet Editorial Minimalism on Pure Black
+   SECTIONS — Quiet Editorial Minimalism over Deep Space
    ========================================================= */
 .section {
   position: relative;
   padding: clamp(96px, 13vw, 164px) 0;
   border-top: 1px solid var(--line);
-  background: #000000;
+  background: transparent;
 }
 
 .section-kicker {
@@ -286,7 +286,7 @@
    ========================================================= */
 .site-footer {
   border-top: 1px solid var(--line);
-  background: #000000;
+  background: transparent;
   padding: 36px 0 44px;
 }
 

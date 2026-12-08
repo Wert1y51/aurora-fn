@@ -7,7 +7,7 @@
     <title>Aurora — Сезон X</title>
     <meta
       name="description"
-      content="Aurora FN — независимый проект сообщества Fortnite Chapter 1 Season X (10.40)."
+      content="Aurora FN — независимый проект сообщества Fortnite Chapter 1 Season X."
     />
     <link rel="icon" type="image/png" href="./assets/aurora-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +18,8 @@
     />
   </head>
   <body>
+    <canvas class="bg-space" id="bg-space" aria-hidden="true"></canvas>
+
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand notranslate" translate="no" aria-label="Aurora FN">
@@ -50,7 +52,7 @@
     </header>
 
     <main id="top">
-      <!-- HERO: Clean Minimalist Pure Black + Zero Point Centerpiece -->
+      <!-- HERO: Clean Minimalist Pure Black + Rock-Steady Zero Point Centerpiece -->
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-stage">
           <div class="hero-orb-wrap" aria-hidden="true">
@@ -133,8 +135,8 @@
             <div class="about-copy">
               <p data-i18n="about.p1" data-reveal style="--reveal-delay: 80ms">
                 Aurora FN — независимый проект сообщества, созданный чтобы вернуть атмосферу и
-                динамику финала Первой главы Fortnite (билд 10.40) в современном, чистом исполнении
-                без визуального шума и лишних элементов.
+                динамику финала Первой главы Fortnite в чистом, современном исполнении без
+                визуального шума.
               </p>
               <p data-i18n="about.p2" data-reveal style="--reveal-delay: 160ms">
                 В основе проекта — собственный быстрый бэкенд, лёгкий Windows-лаунчер и единый
@@ -148,7 +150,7 @@
             <div class="spec-row" data-reveal style="--reveal-delay: 60ms">
               <span class="spec-value">10.40</span>
               <span class="spec-label" data-i18n="about.s1Label">
-                Оригинальный билд Первой главы (CL-9127471)
+                Оригинальный билд финала Первой главы
               </span>
             </div>
             <div class="spec-row" data-reveal style="--reveal-delay: 140ms">
@@ -182,15 +184,15 @@
               Десятый сезон без компромиссов
             </h2>
             <p class="section-lead" data-i18n="game.lead" data-reveal style="--reveal-delay: 140ms">
-              Аутентичная стрельба, строительство и энергетика Нулевой Точки на оригинальном движке
-              UE 4.23.
+              Аутентичная стрельба, строительство и атмосфера Нулевой Точки в том самом темпе Первой
+              главы.
             </p>
           </div>
 
           <div class="game-grid">
             <article class="editorial-block" data-reveal style="--reveal-delay: 60ms">
               <span class="editorial-index">01</span>
-              <h3 class="editorial-title" data-i18n="game.c1Title">Оригинальная механика 10.40</h3>
+              <h3 class="editorial-title" data-i18n="game.c1Title">Оригинальная механика</h3>
               <p class="editorial-body" data-i18n="game.c1Body">
                 Классическая баллистика, скорость строительства и физика Первой главы без чужеродных
                 правок.
@@ -232,7 +234,7 @@
         </a>
         <p class="footer-legal" data-i18n="footer.legal">
           Не связано с Epic Games, Inc. Aurora FN — независимый проект сообщества для сохранения
-          атмосферы Fortnite Chapter 1 (10.40).
+          атмосферы Первой главы Fortnite.
         </p>
       </div>
     </footer>
@@ -293,7 +295,7 @@
           </li>
           <li>
             <span class="dl-step-num">03</span>
-            <span data-i18n="dl.s3">Выбери папку с клиентом 10.40 и нажми «Играть».</span>
+            <span data-i18n="dl.s3">Укажи папку с игрой в лаунчере и нажми «Играть».</span>
           </li>
         </ol>
 
@@ -307,7 +309,7 @@
         </button>
 
         <p class="dialog-note" data-i18n="dl.note">
-          Системные требования: Windows 10/11 (x64), клиент 10.40 (CL-9127471), DirectX 11.
+          Системные требования: Windows 10/11 (64-bit), DirectX 11.
         </p>
       </div>
     </dialog>
@@ -329,7 +331,7 @@
         </div>
 
         <p class="dialog-sub" data-i18n="dialog.sub">
-          Авторизуйся через Discord или Email, чтобы активировать игровой профиль 10.40.
+          Авторизуйся через Discord или Email, чтобы активировать свой игровой профиль.
         </p>
 
         <div class="field">

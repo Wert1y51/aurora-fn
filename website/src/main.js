@@ -7,10 +7,12 @@ import { initDialogs } from './dialogs.js';
 import { initI18n } from './i18n.js';
 import { initInteractive, renderProfile } from './interactive.js';
 import { initScrollAnimations } from './scroll.js';
+import { initStarfield } from './starfield.js';
 
 initDialogs();
 initInteractive();
 initI18n(() => {
   renderProfile();
 });
+initStarfield();
 initScrollAnimations();

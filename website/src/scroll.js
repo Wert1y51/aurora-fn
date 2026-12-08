@@ -1,12 +1,11 @@
 /**
  * Silky Inertial Smooth Scroll + Bidirectional Minimalist Reveal
- * Weighted wheel/anchor scrolling paired with clean pointer & scroll polish
- * on the Zero Point centerpiece and smooth bidirectional section reveals.
+ * Weighted wheel/anchor scrolling paired with rock-steady Zero Point centerpiece
+ * and smooth bidirectional section reveals (scroll DOWN & scroll UP).
  */
 export function initScrollAnimations() {
   const header = document.querySelector('.site-header');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
-  const heroOrb = document.getElementById('zp-hero-img');
   const heroContent = document.querySelector('.hero-content');
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
   const navLinks = Array.from(document.querySelectorAll('.header-nav .nav-link'));
@@ -18,49 +17,13 @@ export function initScrollAnimations() {
     .filter(Boolean);
 
   // =========================================================
-  // 1. Subtle Living Pointer Parallax on Zero Point Orb
+  // 1. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
   // =========================================================
-  let mouseX = 0;
-  let mouseY = 0;
-  let smoothX = 0;
-  let smoothY = 0;
   let currentY = window.scrollY;
   let targetY = window.scrollY;
   let isAnimating = false;
   let lastTime = 0;
 
-  const applyOrbTransform = (y) => {
-    if (!heroOrb) return;
-    const vh = Math.max(1, window.innerHeight);
-    const heroRatio = Math.min(1, Math.max(0, y / vh));
-    const tx = smoothX * 8;
-    const ty = smoothY * 6 - heroRatio * 70;
-    const scale = 1 + heroRatio * 0.06;
-    heroOrb.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-  };
-
-  if (heroOrb) {
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-        mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      },
-      { passive: true },
-    );
-
-    const orbLoop = () => {
-      smoothX += (mouseX - smoothX) * 0.06;
-      smoothY += (mouseY - smoothY) * 0.06;
-      applyOrbTransform(window.scrollY);
-      window.requestAnimationFrame(orbLoop);
-    };
-    window.requestAnimationFrame(orbLoop);
-  }
-
-  // =========================================================
-  // 2. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
-  // =========================================================
   const getMaxScroll = () =>
     Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
@@ -185,7 +148,7 @@ export function initScrollAnimations() {
   });
 
   // =========================================================
-  // 3. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
+  // 2. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
   // =========================================================
   const observer = new IntersectionObserver(
     (entries) => {
