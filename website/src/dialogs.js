@@ -1,28 +1,28 @@
-let supportsDisplayTransition;
+let allowDiscreteSupported;
 
-function canTransitionDisplay() {
-  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+function supportsAllowDiscrete() {
+  if (allowDiscreteSupported !== undefined) return allowDiscreteSupported;
   if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
     return false;
   }
-  const probe = document.createElement('div');
-  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-  document.body.appendChild(probe);
-  getComputedStyle(probe).display;
-  probe.style.display = 'none';
-  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-  probe.remove();
-  return supportsDisplayTransition;
+  const el = document.createElement('div');
+  el.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(el);
+  getComputedStyle(el).display;
+  el.style.display = 'none';
+  allowDiscreteSupported = getComputedStyle(el).display === 'block';
+  el.remove();
+  return allowDiscreteSupported;
 }
 
-function supportsTopLayerExit() {
-  return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
+function supportsNativeExitTransitions() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto')) && supportsAllowDiscrete();
 }
 
 export async function closeTopLayer(dialog) {
   if (!dialog || !dialog.open) return;
 
-  if (!supportsTopLayerExit()) {
+  if (!supportsNativeExitTransitions()) {
     dialog.setAttribute('data-closing', '');
     const animations = dialog.getAnimations({ subtree: true });
     if (animations.length > 0) {
@@ -39,10 +39,9 @@ export async function closeTopLayer(dialog) {
 }
 
 export function initDialogs() {
-  const authDialog = document.getElementById('auth-dialog');
-  if (!authDialog) return;
+  const dialogs = Array.from(document.querySelectorAll('dialog'));
+  if (!dialogs.length) return;
 
-  // Polyfill/fallback for browsers without Invoker Commands (`commandfor`)
   if (!('commandForElement' in HTMLButtonElement.prototype)) {
     document.querySelectorAll('[command="show-modal"][commandfor]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -57,44 +56,42 @@ export function initDialogs() {
         if (target) closeTopLayer(target);
       });
     });
-  }
-
-  // Ensure close button animates cleanly even when Invoker Commands are native
-  const closeBtn = document.getElementById('auth-close-btn');
-  if (closeBtn && 'commandForElement' in HTMLButtonElement.prototype) {
-    closeBtn.addEventListener('click', (event) => {
-      event.preventDefault();
-      closeTopLayer(authDialog);
+  } else {
+    document.querySelectorAll('[command="close"][commandfor]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const target = document.getElementById(btn.getAttribute('commandfor'));
+        if (target) {
+          e.preventDefault();
+          closeTopLayer(target);
+        }
+      });
     });
   }
 
-  // Route Esc cancel through animated close helper
-  authDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeTopLayer(authDialog);
+  dialogs.forEach((dialog) => {
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeTopLayer(dialog);
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+      dialog.removeAttribute('data-closing');
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e, el) => {
+        const r = el.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        downOutside = isOutside(e, dialog);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (downOutside && isOutside(e, dialog)) closeTopLayer(dialog);
+        downOutside = false;
+      });
+    }
   });
-
-  // Reset returnValue on close
-  authDialog.addEventListener('close', () => {
-    authDialog.returnValue = '';
-    authDialog.removeAttribute('data-closing');
-  });
-
-  // Fallback click-outside light dismiss where closedBy is absent
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const isOutside = (e, dialog) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    authDialog.addEventListener('pointerdown', (e) => {
-      pressedOutside = isOutside(e, authDialog);
-    });
-    authDialog.addEventListener('pointerup', (e) => {
-      if (pressedOutside && isOutside(e, authDialog)) {
-        closeTopLayer(authDialog);
-      }
-      pressedOutside = false;
-    });
-  }
 }
