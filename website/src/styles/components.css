@@ -5,18 +5,18 @@
     justify-content: center;
     gap: 0.6rem;
     min-height: 50px;
-    padding: 0.8rem 1.55rem;
+    padding: 0.8rem 1.65rem;
     border-radius: var(--radius-md);
-    font-size: 0.96rem;
-    font-weight: 800;
+    font-size: 0.95rem;
+    font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     transition:
       background-color 0.22s ease,
       border-color 0.22s ease,
       color 0.22s ease,
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.24s ease;
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -28,36 +28,34 @@
     }
   }
 
-  /* Primary Download Button — Iconic Season X Gold */
   .btn-download {
-    background: linear-gradient(135deg, var(--season-gold) 0%, #ffb72b 100%);
-    color: var(--text-on-gold);
-    box-shadow: 0 12px 28px -8px rgba(255, 212, 71, 0.45);
+    background: var(--text);
+    color: #ffffff;
+    box-shadow: 0 12px 26px -10px rgba(11, 18, 36, 0.36);
   }
   .btn-download:hover {
-    background: linear-gradient(135deg, var(--season-gold-hover) 0%, #ffc44d 100%);
-    box-shadow: 0 16px 34px -8px rgba(255, 212, 71, 0.62);
+    background: var(--accent);
+    box-shadow: 0 16px 32px -10px rgba(22, 100, 255, 0.45);
   }
 
   .btn-primary {
     background: var(--accent);
-    color: #0b1437;
-    box-shadow: 0 10px 26px -8px rgba(56, 232, 255, 0.48);
+    color: #ffffff;
+    box-shadow: 0 10px 22px -10px rgba(22, 100, 255, 0.45);
   }
   .btn-primary:hover {
     background: var(--accent-hover);
-    box-shadow: 0 14px 32px -8px rgba(56, 232, 255, 0.65);
   }
 
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.08);
+    background: transparent;
     color: var(--text);
-    border: 1px solid var(--border-strong);
-    backdrop-filter: blur(12px);
+    border: 1px solid var(--line-strong);
   }
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
     border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .btn-discord {
@@ -77,7 +75,7 @@
 
   .btn-sm {
     min-height: 38px;
-    padding: 0.45rem 1rem;
+    padding: 0.45rem 1.05rem;
     font-size: 0.85rem;
     border-radius: var(--radius-sm);
   }
@@ -89,52 +87,59 @@
     width: 38px;
     height: 38px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
     color: var(--text-secondary);
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
   }
   .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--line-strong);
     color: var(--text);
-    border-color: var(--border-strong);
+    background: var(--accent-soft);
   }
 
-  .surface-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(18px);
-    box-shadow: var(--shadow-sm);
-    transition:
-      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.32s ease,
-      border-color 0.32s ease,
-      box-shadow 0.32s ease;
+  /* Open Architectural Block — synchronized with white animated background, zero matte glass */
+  .editorial-block {
+    position: relative;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-block::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .surface-card.is-interactive:hover {
-      transform: translateY(-5px);
-      background: var(--bg-surface-hover);
-      border-color: rgba(56, 232, 255, 0.45);
-      box-shadow: var(--shadow-md);
+    .editorial-block:hover {
+      transform: translateY(-4px);
+    }
+    .editorial-block:hover::before {
+      transform: scaleX(1);
     }
   }
 
-  /* Scroll-to-Top Floating Button */
+  /* Floating Scroll-to-Top Button */
   .scroll-top-btn {
     position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
+    right: 1.75rem;
+    bottom: 1.75rem;
     z-index: 50;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-md);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
-    color: var(--accent);
-    box-shadow: var(--shadow-md);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    box-shadow: var(--shadow-soft);
     display: grid;
     place-items: center;
     opacity: 0;
@@ -143,8 +148,8 @@
     transition:
       opacity 0.28s ease,
       transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.2s ease,
-      border-color 0.2s ease;
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
 
   .scroll-top-btn.is-shown {
@@ -154,22 +159,22 @@
   }
 
   .scroll-top-btn:hover {
-    background: rgba(56, 232, 255, 0.18);
     border-color: var(--accent);
+    color: var(--accent);
     transform: translateY(-3px);
   }
 
-  /* Native Modal Dialog */
+  /* Clean Solid White Modal Dialog */
   dialog {
     margin: auto;
-    width: min(470px, calc(100vw - 1.5rem));
+    width: min(460px, calc(100vw - 1.5rem));
     max-height: calc(100dvh - 2rem);
     padding: 0;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-xl);
-    background: linear-gradient(165deg, #1e2678 0%, #161b59 100%);
+    background: #ffffff;
     color: var(--text);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 32px 72px -18px rgba(11, 18, 36, 0.24);
     overflow-y: auto;
     opacity: 0;
     transition-property: opacity, transform, display, overlay;
@@ -180,7 +185,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     dialog {
-      transform: scale(0.95) translateY(8px);
+      transform: scale(0.96) translateY(8px);
     }
   }
 
@@ -189,8 +194,7 @@
   }
 
   dialog::backdrop {
-    background-color: rgba(10, 12, 42, 0);
-    backdrop-filter: blur(8px);
+    background-color: rgba(11, 18, 36, 0);
     overflow: hidden;
     overscroll-behavior: contain;
     transition-property: background-color, display, overlay;
@@ -210,20 +214,20 @@
     :is(dialog[open]):where(:not([data-closing])) {
       transform: scale(1) translateY(0);
       @starting-style {
-        transform: scale(0.95) translateY(8px);
+        transform: scale(0.96) translateY(8px);
       }
     }
   }
 
   :is(dialog[open]):where(:not([data-closing]))::backdrop {
-    background-color: rgba(10, 12, 42, 0.62);
+    background-color: rgba(11, 18, 36, 0.36);
     @starting-style {
-      background-color: rgba(10, 12, 42, 0);
+      background-color: rgba(11, 18, 36, 0);
     }
   }
 
   .dialog-inner {
-    padding: 1.75rem;
+    padding: 1.85rem;
     display: grid;
     gap: 1.25rem;
   }
@@ -251,7 +255,7 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
@@ -263,7 +267,7 @@
     content: "";
     flex: 1;
     height: 1px;
-    background: var(--border);
+    background: var(--line);
   }
 
   .field-group {
@@ -282,15 +286,16 @@
     min-height: 44px;
     padding: 0.6rem 0.9rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
-    background: rgba(12, 16, 56, 0.55);
+    border: 1px solid var(--line-strong);
+    background: #f8fafd;
     color: var(--text);
     font-size: 0.925rem;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
 
   .input:focus {
     border-color: var(--accent);
+    background: #ffffff;
     box-shadow: 0 0 0 3px var(--accent-soft);
     outline: none;
   }
@@ -304,7 +309,7 @@
   .form-error {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #fda4af;
+    color: #dc2626;
     min-height: 1.1em;
   }
 }

@@ -2,53 +2,45 @@
 
 @layer tokens {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
 
     /* Typography */
     --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-display: "Oswald", "Manrope", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 
-    /* Custom Season X Rift Theme (Royal Cobalt-Indigo × Electric Violet × Zero Point Cyan) */
-    --bg: #171d5c;
-    --bg-deep: #11154a;
-    --bg-surface: rgba(33, 43, 126, 0.56);
-    --bg-surface-hover: rgba(45, 58, 158, 0.72);
-    --bg-elevated: #1e2673;
-    --header-bg: rgba(20, 26, 84, 0.76);
+    /* Crisp White Theme Synchronized with Animated Silk Waves */
+    --bg: #fbfdff;
+    --bg-pure: #ffffff;
 
     /* Text */
-    --text: #f3f7ff;
-    --text-secondary: #c7d6ff;
-    --text-muted: #93aaf2;
-    --text-on-gold: #12163b;
+    --text: #0b1224;
+    --text-secondary: #435069;
+    --text-muted: #72809b;
 
-    /* Borders & Glows */
-    --border: rgba(147, 197, 253, 0.2);
-    --border-strong: rgba(147, 197, 253, 0.36);
+    /* Architectural Hairlines (No matte panels) */
+    --line: rgba(11, 18, 36, 0.1);
+    --line-strong: rgba(11, 18, 36, 0.22);
 
-    /* Season X Signature Accents */
-    --accent: #38e8ff;
-    --accent-hover: #6cf0ff;
-    --accent-soft: rgba(56, 232, 255, 0.16);
-    --rift-violet: #a855f7;
-    --rift-violet-soft: rgba(168, 85, 247, 0.22);
-    --season-gold: #ffd447;
-    --season-gold-hover: #ffe070;
+    /* Zero Point Sapphire & Sky Accents */
+    --accent: #1664ff;
+    --accent-hover: #0e4fd4;
+    --accent-cyan: #0ea5e9;
+    --accent-soft: rgba(22, 100, 255, 0.08);
     --discord: #5865f2;
     --discord-hover: #4752c4;
 
     /* Shadows */
-    --shadow-sm: 0 4px 18px rgba(10, 14, 58, 0.28);
-    --shadow-md: 0 18px 44px -12px rgba(8, 11, 48, 0.52);
-    --shadow-lg: 0 28px 64px -16px rgba(6, 9, 40, 0.68);
+    --shadow-soft: 0 14px 36px -14px rgba(14, 34, 84, 0.14);
+    --shadow-photo: 0 26px 56px -22px rgba(11, 24, 64, 0.22);
 
     /* Radii & Layout */
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 20px;
     --radius-xl: 26px;
-    --container-max: 1180px;
-    --header-height: 74px;
+    --container-max: 1220px;
+    --container-wide: 1340px;
+    --header-height: 76px;
   }
 }
