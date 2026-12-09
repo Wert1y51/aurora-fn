@@ -276,20 +276,12 @@
   color: var(--ink-secondary);
 }
 
-/* GAME FEATURES */
-.game-grid {
-  margin-top: clamp(40px, 5vw, 64px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 48px);
-}
-
 /* SEASON X DECORATIVE BACKGROUND ASSETS */
-#game {
+#about {
   overflow: hidden;
 }
 
-#game .container {
+#about .container {
   position: relative;
   z-index: 2;
 }
@@ -396,10 +388,6 @@
    ========================================================= */
 @media (max-width: 920px) {
   .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .game-grid {
     grid-template-columns: 1fr;
   }
 }

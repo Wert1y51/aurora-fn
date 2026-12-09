@@ -2,7 +2,6 @@ const DICT = {
   ru: {
     'meta.title': 'Aurora — Сезон X',
     'nav.about': 'О проекте',
-    'nav.game': 'Об игре',
     'header.auth': 'Войти',
 
     'hero.subtitle': 'Сезон X',
@@ -17,19 +16,6 @@ const DICT = {
     'about.s1Label': 'Оригинальный билд финала Первой главы',
     'about.s2Label': 'Полная коллекция шкафчика Season X',
     'about.s3Label': 'Единый вход через Discord или Email',
-
-    'game.kicker': 'ОБ ИГРЕ',
-    'game.title': 'Десятый сезон без компромиссов',
-    'game.lead':
-      'Аутентичная стрельба, строительство и атмосфера Нулевой Точки в том самом темпе Первой главы.',
-    'game.c1Title': 'Оригинальная механика',
-    'game.c1Body':
-      'Классическая баллистика, скорость строительства и физика Первой главы без чужеродных правок.',
-    'game.c2Title': 'Шкафчик Season X',
-    'game.c2Body':
-      'Экипировки, кирки, дельтапланы и эмоции с первого по десятый сезон синхронизируются с твоим профилем.',
-    'game.c3Title': 'Стабильный EU-кластер',
-    'game.c3Body': 'Комфортный пинг для Европы и СНГ и быстрый подбор матчей в Solo и Duos.',
 
     'footer.legal':
       'Не связано с Epic Games, Inc. Aurora FN — независимый проект сообщества для сохранения атмосферы Первой главы Fortnite.',
@@ -55,7 +41,6 @@ const DICT = {
   en: {
     'meta.title': 'Aurora — Season X',
     'nav.about': 'About',
-    'nav.game': 'The Game',
     'header.auth': 'Sign In',
 
     'hero.subtitle': 'Season X',
@@ -70,18 +55,6 @@ const DICT = {
     'about.s1Label': 'Authentic Chapter 1 final build',
     'about.s2Label': 'Complete Season X locker collection',
     'about.s3Label': 'Instant Discord or Email sign-in',
-
-    'game.kicker': 'THE GAME',
-    'game.title': 'Season X without compromise',
-    'game.lead':
-      'Authentic gunplay, building, and the atmosphere of the Zero Point at classic Chapter 1 pacing.',
-    'game.c1Title': 'Authentic Mechanics',
-    'game.c1Body': 'Classic Chapter 1 ballistics, responsive building, and original movement physics.',
-    'game.c2Title': 'Season X Locker',
-    'game.c2Body':
-      'Outfits, pickaxes, gliders, and emotes from Seasons 1 through X synced right to your profile.',
-    'game.c3Title': 'Dedicated EU Cluster',
-    'game.c3Body': 'Low latency across Europe and CIS with fast Solo & Duos matchmaking.',
 
     'footer.legal':
       'Not affiliated with Epic Games, Inc. Aurora FN is an independent community project preserving Fortnite Chapter 1.',
