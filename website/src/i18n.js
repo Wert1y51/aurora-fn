@@ -3,7 +3,6 @@ const DICT = {
     'meta.title': 'Aurora — Сезон X',
     'nav.about': 'О проекте',
     'nav.game': 'Об игре',
-    'nav.seasonx': 'Сезон X',
     'header.auth': 'Войти',
 
     'hero.subtitle': 'Сезон X',
@@ -32,31 +31,6 @@ const DICT = {
     'game.c3Title': 'Стабильный EU-кластер',
     'game.c3Body': 'Комфортный пинг для Европы и СНГ и быстрый подбор матчей в Solo и Duos.',
 
-    'sx.kicker': 'СЕЗОН X',
-    'sx.title': 'Мир, застывший во времени',
-    'sx.lead': 'Семь ключевых явлений, определивших финал Первой главы.',
-    'sx.i1Title': 'Нулевая точка (Эпицентр)',
-    'sx.i1Body':
-      'Нестабильная сфера чистой энергии в центре Подлого пруда, чей взрыв заморозил время и исказил пространство на острове.',
-    'sx.i2Title': 'Застывший метеорит',
-    'sx.i2Body':
-      'Огромный космический объект из четвёртого сезона, который вернулся из-за временного сбоя и завис в воздухе над Пыльным складом прямо перед падением.',
-    'sx.i3Title': 'Капсула внутри метеорита',
-    'sx.i3Body':
-      'Таинственный металлический кокон, спрятанный внутри застывшего метеорита, из которого в течение сезона извлекали детали для создания технологий.',
-    'sx.i4Title': 'Маяки Разлома',
-    'sx.i4Body':
-      'Специальные устройства с энергетическими лучами, которые появлялись в разных точках острова и создавали аномальные зоны с изменёнными правилами и локациями из прошлого.',
-    'sx.i5Title': 'Зоны Разлома',
-    'sx.i5Body':
-      'Пространственные аномалии вокруг маяков, меняющие внешний вид целых районов и накладывающие на них особые эффекты, например низкую гравитацию или превращение в предметы.',
-    'sx.i6Title': 'Боевые роботы Б.Р.У.Т.',
-    'sx.i6Body':
-      'Тяжёлые двухместные мехи, падающие с неба в течение матча и оснащённые мощной ракетницей и дробовиком.',
-    'sx.i7Title': 'Семь ракет и Чёрная дыра',
-    'sx.i7Body':
-      'Семь космических ракет, которые в финале сезона с помощью разломов направили размороженный метеорит прямо в Нулевую точку, вызвав коллапс и превратив весь мир в чёрную дыру.',
-
     'footer.legal':
       'Не связано с Epic Games, Inc. Aurora FN — независимый проект сообщества для сохранения атмосферы Первой главы Fortnite.',
 
@@ -82,7 +56,6 @@ const DICT = {
     'meta.title': 'Aurora — Season X',
     'nav.about': 'About',
     'nav.game': 'The Game',
-    'nav.seasonx': 'Season X',
     'header.auth': 'Sign In',
 
     'hero.subtitle': 'Season X',
@@ -109,31 +82,6 @@ const DICT = {
       'Outfits, pickaxes, gliders, and emotes from Seasons 1 through X synced right to your profile.',
     'game.c3Title': 'Dedicated EU Cluster',
     'game.c3Body': 'Low latency across Europe and CIS with fast Solo & Duos matchmaking.',
-
-    'sx.kicker': 'SEASON X',
-    'sx.title': 'A World Frozen in Time',
-    'sx.lead': 'Seven defining phenomena that shaped the finale of Chapter 1.',
-    'sx.i1Title': 'The Zero Point',
-    'sx.i1Body':
-      'An unstable sphere of pure energy at the heart of Loot Lake whose detonation froze time and warped space across the island.',
-    'sx.i2Title': 'The Frozen Meteor',
-    'sx.i2Body':
-      'A massive cosmic rock from Season 4 pulled back by a temporal anomaly, suspended in mid-air above Dusty Depot moments before impact.',
-    'sx.i3Title': 'The Capsule Inside the Meteor',
-    'sx.i3Body':
-      'A mysterious metallic pod hidden within the suspended meteor, stripped for components throughout the season to build rift technology.',
-    'sx.i4Title': 'Rift Beacons',
-    'sx.i4Body':
-      'Energy-beam devices deployed across the island to tear open anomalies, restoring classic locations with altered rules.',
-    'sx.i5Title': 'Rift Zones',
-    'sx.i5Body':
-      'Spatial anomalies surrounding each beacon that transformed entire POIs with unique twists like low gravity or prop disguises.',
-    'sx.i6Title': 'B.R.U.T.E. Mechs',
-    'sx.i6Body':
-      'Heavy two-player mechs dropping from the sky mid-match, armed with a missile barrage and heavy shotgun.',
-    'sx.i7Title': 'The Seven Rockets & The Black Hole',
-    'sx.i7Body':
-      'Seven rockets guided the unfrozen meteor through rifts straight into the Zero Point in the finale, triggering a collapse that pulled the entire world into a black hole.',
 
     'footer.legal':
       'Not affiliated with Epic Games, Inc. Aurora FN is an independent community project preserving Fortnite Chapter 1.',
