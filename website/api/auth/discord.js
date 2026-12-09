@@ -11,5 +11,16 @@ export default function handler(req, res) {
     scope: 'identify',
   });
 
+  const { target, port } = req.query || {};
+  const portNum = Number(port);
+  if (
+    target === 'launcher' &&
+    /^\d{4,5}$/.test(String(port || '')) &&
+    portNum >= 1024 &&
+    portNum <= 65535
+  ) {
+    params.set('state', `launcher:${portNum}`);
+  }
+
   res.redirect(302, `https://discord.com/api/oauth2/authorize?${params.toString()}`);
 }

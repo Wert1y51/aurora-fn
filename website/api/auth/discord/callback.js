@@ -1,7 +1,27 @@
 export default async function handler(req, res) {
-  const { code } = req.query;
+  const { code, state, error } = req.query || {};
+  const launcherMatch =
+    typeof state === 'string' ? state.match(/^launcher:(\d{4,5})$/) : null;
+  const launcherPort = launcherMatch ? Number(launcherMatch[1]) : null;
+  const validPort =
+    launcherPort !== null && launcherPort >= 1024 && launcherPort <= 65535;
+
+  const failRedirect = (reason) => {
+    if (validPort) {
+      return res.redirect(
+        302,
+        `http://127.0.0.1:${launcherPort}/auth/callback?error=${encodeURIComponent(reason)}`
+      );
+    }
+    return res.redirect(302, `/?auth_error=${encodeURIComponent(reason)}`);
+  };
+
+  if (error) {
+    return failRedirect(String(error));
+  }
+
   if (!code || typeof code !== 'string') {
-    return res.redirect(302, '/?auth_error=missing_code');
+    return failRedirect('missing_code');
   }
 
   const clientId = process.env.DISCORD_CLIENT_ID || '1580194927521038439';
@@ -11,7 +31,7 @@ export default async function handler(req, res) {
     'https://aurora-fn-bice.vercel.app/api/auth/discord/callback';
 
   if (!clientSecret) {
-    return res.redirect(302, '/?auth_error=missing_secret');
+    return failRedirect('missing_secret');
   }
 
   try {
@@ -28,7 +48,7 @@ export default async function handler(req, res) {
     });
 
     if (!tokenRes.ok) {
-      return res.redirect(302, '/?auth_error=token_exchange_failed');
+      return failRedirect('token_exchange_failed');
     }
 
     const tokenData = await tokenRes.json();
@@ -37,7 +57,7 @@ export default async function handler(req, res) {
     });
 
     if (!userRes.ok) {
-      return res.redirect(302, '/?auth_error=user_fetch_failed');
+      return failRedirect('user_fetch_failed');
     }
 
     const user = await userRes.json();
@@ -52,8 +72,14 @@ export default async function handler(req, res) {
     };
 
     const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+    if (validPort) {
+      return res.redirect(
+        302,
+        `http://127.0.0.1:${launcherPort}/auth/callback?discord_user=${encoded}`
+      );
+    }
     return res.redirect(302, `/?discord_user=${encoded}`);
   } catch {
-    return res.redirect(302, '/?auth_error=oauth_error');
+    return failRedirect('oauth_error');
   }
 }

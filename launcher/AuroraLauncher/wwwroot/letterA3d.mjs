@@ -146,14 +146,37 @@ export function initLauncherLetterA() {
   }
   window.addEventListener('resize', resize, { passive: true });
 
+  let enabled = true;
+  let rafId = 0;
+
   const start = performance.now();
   const render = (now) => {
-    window.requestAnimationFrame(render);
+    if (!enabled) {
+      rafId = 0;
+      return;
+    }
+    rafId = window.requestAnimationFrame(render);
     const t = (now - start) * 0.001;
     letterMesh.rotation.y = t * 0.42;
     letterMesh.rotation.x = Math.sin(t * 0.55) * 0.14;
     letterMesh.position.y = Math.sin(t * 0.85) * 0.05;
     renderer.render(scene, camera);
   };
-  window.requestAnimationFrame(render);
+  rafId = window.requestAnimationFrame(render);
+
+  return {
+    setEnabled(next) {
+      enabled = !!next;
+      canvas.style.opacity = enabled ? '1' : '0.18';
+      if (!enabled) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        renderer.render(scene, camera);
+      } else if (!rafId) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    },
+  };
 }

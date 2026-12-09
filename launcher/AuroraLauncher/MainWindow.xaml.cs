@@ -1,7 +1,10 @@
 using System.Diagnostics;
 using System.IO;
+using System.Net;
+using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Interop;
@@ -14,6 +17,7 @@ public partial class MainWindow : Window
 {
     private const int WmNclButtonDown = 0x00A1;
     private const int HtCaption = 0x0002;
+    private const string SiteBaseUrl = "https://aurora-fn-bice.vercel.app";
 
     [DllImport("user32.dll")]
     private static extern bool ReleaseCapture();
@@ -37,6 +41,8 @@ public partial class MainWindow : Window
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         WriteIndented = true,
     };
+
+    private CancellationTokenSource? _authCts;
 
     public MainWindow()
     {
@@ -154,6 +160,14 @@ public partial class MainWindow : Window
                     HandleLaunchGame(root.TryGetProperty("payload", out var launchPayload) ? launchPayload : default);
                     break;
 
+                case "auth:login":
+                    _ = StartDiscordLoginAsync();
+                    break;
+
+                case "shortcut:create":
+                    HandleCreateDesktopShortcut();
+                    break;
+
                 case "external:open":
                     if (root.TryGetProperty("url", out var urlProp))
                     {
@@ -171,6 +185,132 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             SendToWeb(new { type = "error", message = ex.Message });
+        }
+    }
+
+    private async Task StartDiscordLoginAsync()
+    {
+        _authCts?.Cancel();
+        _authCts?.Dispose();
+        _authCts = new CancellationTokenSource(TimeSpan.FromMinutes(3));
+        CancellationToken ct = _authCts.Token;
+
+        int port;
+        using (var probe = new TcpListener(IPAddress.Loopback, 0))
+        {
+            probe.Start();
+            port = ((IPEndPoint)probe.LocalEndpoint).Port;
+        }
+
+        using var listener = new HttpListener();
+        listener.Prefixes.Add($"http://127.0.0.1:{port}/auth/callback/");
+        listener.Start();
+
+        using var reg = ct.Register(() =>
+        {
+            try { listener.Stop(); } catch { }
+        });
+
+        try
+        {
+            string authUrl = $"{SiteBaseUrl}/api/auth/discord?target=launcher&port={port}";
+            Process.Start(new ProcessStartInfo(authUrl) { UseShellExecute = true });
+
+            while (!ct.IsCancellationRequested)
+            {
+                HttpListenerContext ctx = await listener.GetContextAsync().WaitAsync(ct);
+                string? encoded = ctx.Request.QueryString["discord_user"];
+                string? error = ctx.Request.QueryString["error"];
+
+                bool ok = !string.IsNullOrWhiteSpace(encoded) && string.IsNullOrWhiteSpace(error);
+                string html = ok
+                    ? "<!doctype html><html lang='ru'><head><meta charset='utf-8'><title>Aurora Launcher</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#000;color:#fff;font-family:'Segoe UI',sans-serif}div{padding:28px 34px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);text-align:center}h1{margin:0 0 8px;font-size:20px}p{margin:0;color:#98a2b3;font-size:14px}</style></head><body><div><h1>Вход выполнен</h1><p>Можете закрыть эту вкладку и вернуться в Aurora Launcher.</p></div></body></html>"
+                    : "<!doctype html><html lang='ru'><head><meta charset='utf-8'><title>Aurora Launcher</title><style>body{margin:0;height:100vh;display:grid;place-items:center;background:#000;color:#fff;font-family:'Segoe UI',sans-serif}div{padding:28px 34px;border-radius:18px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.06);text-align:center}h1{margin:0 0 8px;font-size:20px}p{margin:0;color:#fca5a5;font-size:14px}</style></head><body><div><h1>Ошибка входа</h1><p>Вернитесь в Aurora Launcher и попробуйте ещё раз.</p></div></body></html>";
+
+                byte[] buf = Encoding.UTF8.GetBytes(html);
+                ctx.Response.StatusCode = 200;
+                ctx.Response.ContentType = "text/html; charset=utf-8";
+                ctx.Response.ContentLength64 = buf.Length;
+                await ctx.Response.OutputStream.WriteAsync(buf, ct);
+                ctx.Response.Close();
+
+                if (ok && encoded is not null)
+                {
+                    string pad = encoded.Replace('-', '+').Replace('_', '/');
+                    switch (pad.Length % 4)
+                    {
+                        case 2: pad += "=="; break;
+                        case 3: pad += "="; break;
+                    }
+                    string jsonStr = Encoding.UTF8.GetString(Convert.FromBase64String(pad));
+                    var userObj = JsonSerializer.Deserialize<JsonElement>(jsonStr);
+                    SendToWeb(new { type = "auth:success", payload = userObj });
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+                        Activate();
+                    });
+                    return;
+                }
+
+                SendToWeb(new { type = "auth:error", payload = new { message = error ?? "auth_failed" } });
+                return;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Cancelled or timed out
+        }
+        catch (Exception ex)
+        {
+            SendToWeb(new { type = "auth:error", payload = new { message = ex.Message } });
+        }
+    }
+
+    private void HandleCreateDesktopShortcut()
+    {
+        try
+        {
+            string? exePath = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exePath))
+            {
+                SendToWeb(new { type = "shortcut:created", payload = new { ok = false, code = "error" } });
+                return;
+            }
+
+            string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string lnkPath = Path.Combine(desktop, "Aurora Launcher.lnk");
+            string workDir = Path.GetDirectoryName(exePath) ?? desktop;
+
+            string escapedLnk = lnkPath.Replace("'", "''");
+            string escapedExe = exePath.Replace("'", "''");
+            string escapedDir = workDir.Replace("'", "''");
+
+            string script =
+                $"$ws = New-Object -ComObject WScript.Shell; " +
+                $"$s = $ws.CreateShortcut('{escapedLnk}'); " +
+                $"$s.TargetPath = '{escapedExe}'; " +
+                $"$s.WorkingDirectory = '{escapedDir}'; " +
+                $"$s.IconLocation = '{escapedExe},0'; " +
+                $"$s.Description = 'Aurora Launcher — Season X'; " +
+                $"$s.Save()";
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = "powershell.exe",
+                Arguments = $"-NoProfile -NonInteractive -WindowStyle Hidden -Command \"{script}\"",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            using var proc = Process.Start(psi);
+            proc?.WaitForExit(8000);
+
+            bool created = File.Exists(lnkPath);
+            SendToWeb(new { type = "shortcut:created", payload = new { ok = created, path = lnkPath } });
+        }
+        catch (Exception ex)
+        {
+            SendToWeb(new { type = "shortcut:created", payload = new { ok = false, detail = ex.Message } });
         }
     }
 
@@ -201,7 +341,13 @@ public partial class MainWindow : Window
                 pakCount = 0,
                 theme = "oled",
                 compactSidebar = false,
-                lang = "auto"
+                lang = "auto",
+                anim3d = true,
+                animStars = true,
+                animUi = true,
+                animBlur = true,
+                profile = (object?)null,
+                profileMeta = new { }
             }
         });
     }

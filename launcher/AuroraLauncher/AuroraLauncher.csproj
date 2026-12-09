@@ -9,6 +9,7 @@
     <AssemblyName>AuroraLauncher</AssemblyName>
     <RootNamespace>AuroraLauncher</RootNamespace>
     <ApplicationTitle>Aurora Launcher</ApplicationTitle>
+    <ApplicationIcon>Assets\aurora.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\aurora.ico" />
     <EmbeddedResource Include="wwwroot\index.html" />
     <EmbeddedResource Include="wwwroot\letterA3d.bundle.js" />
   </ItemGroup>
