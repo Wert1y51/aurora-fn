@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="wwwroot\index.html" />
+    <EmbeddedResource Include="wwwroot\letterA3d.bundle.js" />
   </ItemGroup>
 
 </Project>

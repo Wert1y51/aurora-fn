@@ -1,20 +1,113 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr" data-theme="oled">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aurora Launcher</title>
   <style>
     :root {
-      --bg: #000000;
+      --sidebar-w: 232px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+      --font-mono: 'Cascadia Mono', 'Consolas', monospace;
+    }
+
+    /* ==================== 4 AURORA MONOCHROME THEMES (Hana Structure) ==================== */
+    html[data-theme="oled"] {
+      color-scheme: dark;
+      --bg-app: #000000;
+      --bg-ambient-a: rgba(255, 255, 255, 0.045);
+      --bg-ambient-b: rgba(148, 163, 184, 0.03);
+      --bg-sidebar: rgba(8, 8, 10, 0.92);
+      --bg-titlebar: rgba(0, 0, 0, 0.72);
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --bg-card-hover: rgba(255, 255, 255, 0.065);
+      --bg-inset: rgba(255, 255, 255, 0.05);
+      --bg-nav-hover: rgba(255, 255, 255, 0.065);
+
       --ink: #ffffff;
       --ink-secondary: #98a2b3;
       --ink-muted: #5e6675;
-      --line: rgba(255, 255, 255, 0.11);
+      --line: rgba(255, 255, 255, 0.1);
       --line-strong: rgba(255, 255, 255, 0.24);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Cascadia Mono', 'Consolas', monospace;
+      --btn-primary-bg: #ffffff;
+      --btn-primary-ink: #000000;
+      --btn-primary-hover: #e8eaed;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.72);
+    }
+
+    html[data-theme="graphite"] {
+      color-scheme: dark;
+      --bg-app: #141518;
+      --bg-ambient-a: rgba(255, 255, 255, 0.05);
+      --bg-ambient-b: rgba(148, 163, 184, 0.04);
+      --bg-sidebar: rgba(28, 29, 33, 0.94);
+      --bg-titlebar: rgba(20, 21, 24, 0.8);
+      --bg-card: rgba(32, 34, 39, 0.9);
+      --bg-card-hover: rgba(40, 42, 48, 0.96);
+      --bg-inset: rgba(255, 255, 255, 0.055);
+      --bg-nav-hover: rgba(255, 255, 255, 0.075);
+
+      --ink: #fafafa;
+      --ink-secondary: #d4d4d8;
+      --ink-muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --btn-primary-bg: #fafafa;
+      --btn-primary-ink: #141518;
+      --btn-primary-hover: #e4e4e7;
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="snow"] {
+      color-scheme: light;
+      --bg-app: #ffffff;
+      --bg-ambient-a: rgba(15, 23, 42, 0.03);
+      --bg-ambient-b: rgba(100, 116, 139, 0.025);
+      --bg-sidebar: #f7f7f8;
+      --bg-titlebar: rgba(255, 255, 255, 0.88);
+      --bg-card: #ffffff;
+      --bg-card-hover: #fafafa;
+      --bg-inset: rgba(9, 9, 11, 0.04);
+      --bg-nav-hover: rgba(9, 9, 11, 0.055);
+
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --line: #e4e4e7;
+      --line-strong: #d4d4d8;
+      --btn-primary-bg: #09090b;
+      --btn-primary-ink: #ffffff;
+      --btn-primary-hover: #27272a;
+      --shadow-card: 0 12px 28px rgba(9, 9, 11, 0.06);
+    }
+
+    html[data-theme="arctic"] {
+      color-scheme: light;
+      --bg-app: #eef4fa;
+      --bg-ambient-a: rgba(15, 23, 42, 0.05);
+      --bg-ambient-b: rgba(100, 116, 139, 0.045);
+      --bg-sidebar: rgba(229, 237, 246, 0.94);
+      --bg-titlebar: rgba(238, 244, 250, 0.85);
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-hover: #ffffff;
+      --bg-inset: rgba(15, 23, 42, 0.05);
+      --bg-nav-hover: rgba(15, 23, 42, 0.06);
+
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-strong: rgba(15, 23, 42, 0.18);
+      --btn-primary-bg: #0f172a;
+      --btn-primary-ink: #ffffff;
+      --btn-primary-hover: #1e293b;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-sidebar="compact"] {
+      --sidebar-w: 76px;
     }
 
     *, *::before, *::after {
@@ -28,13 +121,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #000000;
+      background: var(--bg-app);
       color: var(--ink);
       font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
+      transition: background 280ms var(--ease-smooth), color 280ms var(--ease-smooth);
     }
 
-    /* Pinpoint Starfield Backdrop */
     #starfield {
       position: fixed;
       inset: 0;
@@ -44,300 +137,450 @@
       z-index: 0;
     }
 
+    /* ==================== SMOOTH BOOT VEIL ==================== */
+    .boot-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 45%, var(--bg-ambient-a), transparent 72%),
+        var(--bg-app);
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.42s var(--ease-smooth), transform 0.5s var(--ease-spring);
+      pointer-events: auto;
+    }
+
+    .boot-veil.is-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .boot-veil-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: bootPulse 1.2s ease-in-out infinite alternate;
+    }
+
+    .boot-veil-logo {
+      width: 46px;
+      height: 46px;
+    }
+
+    .boot-veil-brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      color: var(--ink);
+    }
+
+    @keyframes bootPulse {
+      from { opacity: 0.7; transform: translate3d(0, 2px, 0) scale(0.98); }
+      to { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.02); }
+    }
+
+    /* ==================== APP SHELL ==================== */
     .app-shell {
       position: relative;
       z-index: 1;
-      height: 100%;
       display: grid;
-      grid-template-rows: 64px minmax(0, 1fr);
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      transition: grid-template-columns 0.32s var(--ease-spring);
+      background:
+        radial-gradient(ellipse 68% 48% at 18% 8%, var(--bg-ambient-a), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 88% 88%, var(--bg-ambient-b), transparent 70%),
+        transparent;
     }
 
-    /* Frameless Top Header matching website */
-    .topbar {
+    .app-shell:not(.is-booted) .sidebar {
+      opacity: 0;
+      transform: translate3d(-16px, 0, 0);
+    }
+
+    .app-shell:not(.is-booted) .titlebar {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+    }
+
+    .app-shell:not(.is-booted) .views-stage {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.988);
+    }
+
+    .app-shell.is-booted .sidebar {
+      transition: opacity 0.42s var(--ease-smooth), transform 0.5s var(--ease-spring);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .app-shell.is-booted .titlebar {
+      transition: opacity 0.38s var(--ease-smooth) 0.05s, transform 0.46s var(--ease-spring) 0.05s;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .app-shell.is-booted .views-stage {
+      transition: opacity 0.44s var(--ease-smooth) 0.08s, transform 0.52s var(--ease-spring) 0.08s;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ==================== LEFT macOS SIDEBAR ==================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px 16px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(24px);
+      overflow: hidden;
+    }
+
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 4px;
+      margin-bottom: 12px;
+    }
+
+    .traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tl-btn {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-spring), filter 160ms;
+    }
+
+    .tl-btn svg {
+      width: 8px;
+      height: 8px;
+      stroke: rgba(0, 0, 0, 0.7);
+      stroke-width: 1.8;
+      fill: none;
+      opacity: 0;
+      transition: opacity 140ms;
+    }
+
+    .traffic-lights:hover .tl-btn svg {
+      opacity: 1;
+    }
+
+    .tl-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .tl-close { background: #ff5f57; }
+    .tl-min { background: #febc2e; }
+    .tl-max { background: #28c840; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 18px;
+    }
+
+    .brand-logo-svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    html[data-sidebar="compact"] .brand-row {
+      justify-content: center;
+      padding: 6px 0 18px;
+    }
+    html[data-sidebar="compact"] .brand-meta {
+      display: none;
+    }
+
+    .sidebar-nav {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-active-pill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--line);
+      pointer-events: none;
+      transition: transform 0.34s var(--ease-spring), height 0.25s var(--ease-spring), opacity 0.2s;
+    }
+
+    .nav-group {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav-divider {
+      height: 1px;
+      margin: 8px 6px;
+      background: var(--line);
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: color 200ms var(--ease-smooth), background 200ms var(--ease-smooth);
+    }
+
+    .nav-item:hover {
+      color: var(--ink);
+      background: var(--bg-nav-hover);
+    }
+
+    .nav-item.is-active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-item.is-active:hover {
+      background: transparent;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    html[data-sidebar="compact"] .nav-item {
+      justify-content: center;
+      padding: 0;
+    }
+    html[data-sidebar="compact"] .nav-label {
+      display: none;
+    }
+
+    .sidebar-foot {
+      padding: 12px 8px 0;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    html[data-sidebar="compact"] .sidebar-foot {
+      text-align: center;
+      font-size: 0.64rem;
+    }
+
+    /* ==================== WORKSPACE & TITLEBAR ==================== */
+    .workspace {
+      display: grid;
+      grid-template-rows: 60px minmax(0, 1fr);
+      min-width: 0;
+      height: 100%;
+    }
+
+    .titlebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(0, 0, 0, 0.55);
+      padding: 0 28px;
+      background: var(--bg-titlebar);
+      border-bottom: 1px solid var(--line);
       backdrop-filter: blur(20px);
     }
 
-    .topbar-drag {
+    .titlebar-left {
       flex: 1;
       height: 100%;
       display: flex;
       align-items: center;
-      gap: 28px;
-      cursor: default;
+      gap: 12px;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #ffffff;
+    .view-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .brand-icon {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
-    .nav-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-tab {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition:
-        color 220ms var(--ease-out),
-        background 220ms var(--ease-out),
-        border-color 220ms var(--ease-out);
-    }
-
-    .nav-tab:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-tab.is-active {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .topbar-right {
+    .titlebar-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .btn-site-pill {
-      height: 34px;
-      padding: 0 14px;
+    /* Discord Profile Pill on Top-Right */
+    .discord-pill {
+      height: 36px;
+      padding: 0 15px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-      color: #ffffff;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      cursor: pointer;
-      transition: border-color 200ms var(--ease-out), background 200ms var(--ease-out);
-    }
-
-    .btn-site-pill:hover {
-      border-color: rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .win-controls {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-left: 6px;
-    }
-
-    .win-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 0.85rem;
-      display: grid;
-      place-items: center;
+      gap: 9px;
       cursor: pointer;
-      transition: color 180ms, background 180ms, border-color 180ms;
+      transition: border-color 200ms var(--ease-smooth), background 200ms var(--ease-smooth), transform 200ms var(--ease-spring);
     }
 
-    .win-btn:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.12);
+    .discord-pill:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
     }
 
-    .win-btn.close:hover {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+    .discord-pill svg {
+      width: 15px;
+      height: 15px;
+      color: #5865f2;
+      flex-shrink: 0;
     }
 
-    /* Main Content Stage */
-    .stage {
-      position: relative;
-      height: 100%;
-      padding: 36px 52px;
+    /* ==================== VIEWS STAGE ==================== */
+    .views-stage {
+      padding: 24px 44px 36px;
       overflow-y: auto;
+      height: 100%;
     }
 
-    .stage::-webkit-scrollbar {
+    .views-stage::-webkit-scrollbar {
       width: 6px;
     }
-    .stage::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
+    .views-stage::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
       border-radius: 999px;
     }
 
     .tab-panel {
       display: none;
       height: 100%;
-      animation: panelFade 320ms var(--ease-out);
+      animation: fadeUp 320ms var(--ease-spring);
     }
 
     .tab-panel.is-active {
       display: block;
     }
 
-    @keyframes panelFade {
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Home Split Hero (1:1 Website Match) */
-    .hero-grid {
+    /* HOME TAB — Clean Aurora + Season X + Play + 1:1 Three.js 3D Letter A */
+    .home-hero {
       height: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.95fr);
       align-items: center;
-      gap: 32px;
+      gap: 24px;
     }
 
-    .hero-copy {
+    .home-copy {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .hero-title {
+    .home-title {
       margin: 0;
-      font-size: clamp(3.2rem, 6.2vw, 4.7rem);
+      font-size: clamp(3.4rem, 6.4vw, 5rem);
       font-weight: 800;
       letter-spacing: -0.045em;
-      line-height: 0.96;
-      color: #ffffff;
+      line-height: 0.95;
+      color: var(--ink);
     }
 
-    .hero-sub {
-      margin: 0;
+    .home-sub {
+      margin: 0 0 10px;
       font-family: var(--font-mono);
-      font-size: 0.86rem;
-      letter-spacing: 0.28em;
+      font-size: 0.92rem;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--ink-secondary);
     }
 
-    /* Glossy Translucent Glass Mode Selector Cards */
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      width: 100%;
-      max-width: 560px;
-      margin-top: 6px;
-    }
-
-    .mode-card {
-      position: relative;
-      overflow: hidden;
-      padding: 20px 22px;
-      border-radius: 16px;
-      text-align: left;
-      cursor: pointer;
-      color: #ffffff;
-      background: linear-gradient(
-        150deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.02) 55%,
-        rgba(255, 255, 255, 0.01) 100%
-      );
-      backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 16px 36px rgba(0, 0, 0, 0.55);
-      transition:
-        transform 280ms var(--ease-out),
-        border-color 280ms var(--ease-out),
-        box-shadow 280ms var(--ease-out);
-    }
-
-    .mode-card::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -120%;
-      width: 65%;
-      height: 200%;
-      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
-      transform: skewX(-18deg);
-      transition: left 620ms var(--ease-out);
-      pointer-events: none;
-    }
-
-    .mode-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.34);
-    }
-
-    .mode-card:hover::after {
-      left: 140%;
-    }
-
-    .mode-card.is-selected {
-      border-color: rgba(255, 255, 255, 0.68);
-      background: linear-gradient(
-        150deg,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(255, 255, 255, 0.04) 60%,
-        rgba(255, 255, 255, 0.02) 100%
-      );
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        0 0 0 1px rgba(255, 255, 255, 0.18),
-        0 20px 44px rgba(0, 0, 0, 0.68);
-    }
-
-    .mode-name {
-      position: relative;
-      z-index: 1;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
     .btn {
-      height: 46px;
-      padding: 0 26px;
+      height: 48px;
+      padding: 0 32px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -345,39 +588,27 @@
       justify-content: center;
       gap: 10px;
       border: 1px solid transparent;
-      transition: transform 220ms var(--ease-out), background 220ms var(--ease-out), border-color 220ms var(--ease-out);
+      transition: transform 220ms var(--ease-spring), background 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth);
     }
 
     .btn-primary {
-      background: #ffffff;
-      color: #000000;
-      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.14);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
     }
 
     .btn-primary:hover {
-      background: #e9ecf1;
+      background: var(--btn-primary-hover);
       transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.03);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+      background: var(--bg-card);
       font-size: 0.8rem;
       color: var(--ink-secondary);
     }
@@ -387,26 +618,24 @@
       height: 7px;
       border-radius: 50%;
       background: #f59e0b;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
     }
 
     .status-dot.is-ready {
-      background: #4ade80;
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.75);
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
     }
 
     .launch-feedback {
       min-height: 20px;
       margin: 0;
       font-size: 0.84rem;
-      color: #cbd5e1;
+      color: var(--ink-secondary);
     }
 
     .launch-feedback.is-error {
-      color: #f87171;
+      color: #ef4444;
     }
 
-    /* 3D Metallic Letter A Canvas */
     .hero-canvas-wrap {
       width: 100%;
       height: 460px;
@@ -420,27 +649,19 @@
       display: block;
     }
 
-    /* Transparent Glass Settings / Build Panels */
+    /* LIBRARY & LAUNCHER SETTINGS PANELS */
     .panel-wrap {
-      max-width: 760px;
+      max-width: 740px;
       display: grid;
-      gap: 20px;
-    }
-
-    .panel-title {
-      margin: 0;
-      font-size: 1.9rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
+      gap: 18px;
     }
 
     .glass-card {
-      padding: 24px 26px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.025);
-      backdrop-filter: blur(36px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
       display: grid;
       gap: 14px;
     }
@@ -454,25 +675,26 @@
 
     .card-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
+      color: var(--ink);
     }
 
     .card-sub {
-      margin: 0;
-      font-size: 0.86rem;
+      margin: 4px 0 0;
+      font-size: 0.85rem;
       color: var(--ink-secondary);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .path-box {
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: #e2e8f0;
+      color: var(--ink);
       word-break: break-all;
     }
 
@@ -483,229 +705,681 @@
     }
 
     .chip {
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
       font-family: var(--font-mono);
       font-size: 0.74rem;
       color: var(--ink-secondary);
     }
 
     .chip.ok {
-      border-color: rgba(74, 222, 128, 0.35);
-      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #22c55e;
     }
 
-    .flags-list {
+    /* 4 Theme Swatches (Hana-style 2x2 grid in Aurora Monochrome) */
+    .themes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .flag-toggle {
+    .theme-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg-inset);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: border-color 200ms var(--ease-smooth), background 200ms var(--ease-smooth), transform 180ms var(--ease-spring);
+    }
+
+    .theme-card:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .theme-card.is-selected {
+      border-color: var(--ink);
+      background: var(--bg-card-hover);
+    }
+
+    .theme-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--line-strong);
+    }
+
+    .theme-swatch.oled { background: #000000; }
+    .theme-swatch.graphite { background: #1c1d21; }
+    .theme-swatch.snow { background: #ffffff; }
+    .theme-swatch.arctic { background: #e3ecf6; }
+
+    .theme-meta {
+      display: grid;
+      gap: 2px;
+    }
+
+    .theme-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .theme-desc {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
+      gap: 16px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--line-strong);
       cursor: pointer;
+      transition: background 200ms, border-color 200ms;
     }
 
-    .flag-toggle span {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: #ffffff;
-    }
-
-    .flag-toggle input {
-      accent-color: #ffffff;
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
       width: 16px;
       height: 16px;
-      cursor: pointer;
+      border-radius: 50%;
+      background: var(--ink);
+      transition: transform 220ms var(--ease-spring);
     }
 
-    .legal-note {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
+    .switch input:checked + .switch-track {
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+    }
+
+    .switch input:checked + .switch-track::after {
+      background: var(--btn-primary-ink);
+      transform: translateX(20px);
+    }
+
+    .lang-select {
+      width: 240px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-app);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="topbar-drag" id="drag-region">
-        <div class="brand">
-          <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="obsFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#14161e" />
-                <stop offset="55%" stop-color="#08090d" />
-                <stop offset="100%" stop-color="#040507" />
-              </linearGradient>
-              <linearGradient id="bevStroke" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="50%" stop-color="#7c879c" />
-                <stop offset="100%" stop-color="#ffffff" />
-              </linearGradient>
-            </defs>
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z"
-              fill="url(#obsFill)"
-              stroke="url(#bevStroke)"
-              stroke-width="2.2"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>AURORA</span>
-        </div>
-
-        <nav class="nav-tabs" aria-label="Навигация">
-          <button type="button" class="nav-tab is-active" data-tab="home">Главная</button>
-          <button type="button" class="nav-tab" data-tab="build">Билд 10.40</button>
-          <button type="button" class="nav-tab" data-tab="settings">Настройки</button>
-        </nav>
-      </div>
-
-      <div class="topbar-right">
-        <button type="button" class="btn-site-pill" id="open-site-btn">Сайт Aurora</button>
-        <div class="win-controls">
-          <button type="button" class="win-btn" id="win-min" aria-label="Свернуть">—</button>
-          <button type="button" class="win-btn" id="win-max" aria-label="Развернуть">▢</button>
-          <button type="button" class="win-btn close" id="win-close" aria-label="Закрыть">✕</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="stage">
-      <!-- TAB 1: HOME -->
-      <section class="tab-panel is-active" id="tab-home">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1 class="hero-title">Aurora</h1>
-            <p class="hero-sub">СЕЗОН X · 10.40</p>
-
-            <div class="modes-grid" role="radiogroup" aria-label="Выбор режима">
-              <button type="button" class="mode-card is-selected" data-mode="Solo Late Game Arena">
-                <div class="mode-name">Solo Late Game Arena</div>
-              </button>
-              <button type="button" class="mode-card" data-mode="Duo Late Game Arena">
-                <div class="mode-name">Duo Late Game Arena</div>
-              </button>
-            </div>
-
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary" id="play-btn">Играть</button>
-              <button type="button" class="btn btn-secondary" id="discord-btn">Discord профиль</button>
-            </div>
-
-            <div class="status-pill">
-              <span class="status-dot" id="home-build-dot"></span>
-              <span id="home-build-label">Билд 10.40 не выбран</span>
-            </div>
-
-            <p class="launch-feedback" id="launch-feedback"></p>
-          </div>
-
-          <div class="hero-canvas-wrap" aria-hidden="true">
-            <canvas id="letter-a-canvas"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: BUILD 10.40 -->
-      <section class="tab-panel" id="tab-build">
-        <div class="panel-wrap">
-          <h2 class="panel-title">Билд Fortnite 10.40</h2>
-
-          <div class="glass-card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">Папка с игрой</h3>
-                <p class="card-sub">Укажите корневую папку с установленным клиентом 10.40.</p>
-              </div>
-              <button type="button" class="btn btn-primary" id="pick-build-btn">Выбрать папку</button>
-            </div>
-
-            <div class="path-box" id="build-path-text">Папка не выбрана</div>
-
-            <div class="meta-chips">
-              <span class="chip" id="chip-exe">FortniteClient-Win64-Shipping.exe: не найден</span>
-              <span class="chip" id="chip-paks">.pak файлов: 0</span>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="card-head">
-              <div>
-                <h3 class="card-title">Redirect DLL (опционально)</h3>
-                <p class="card-sub">Поддерживается любая 10.40 DLL (Cobalt / Sinum) с проверкой SHA-256.</p>
-              </div>
-              <button type="button" class="btn btn-secondary" id="pick-dll-btn">Выбрать DLL</button>
-            </div>
-
-            <div class="path-box" id="dll-path-text">DLL не выбрана</div>
-            <div class="meta-chips">
-              <span class="chip" id="chip-sha">SHA-256: —</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: SETTINGS -->
-      <section class="tab-panel" id="tab-settings">
-        <div class="panel-wrap">
-          <h2 class="panel-title">Настройки запуска</h2>
-
-          <div class="glass-card">
-            <h3 class="card-title">Флаги Unreal Engine 4.23</h3>
-            <p class="card-sub">Выберите параметры запуска для максимальной стабильности и FPS.</p>
-
-            <div class="flags-list">
-              <label class="flag-toggle">
-                <span>-dx11</span>
-                <input type="checkbox" class="flag-cb" value="-dx11" checked />
-              </label>
-              <label class="flag-toggle">
-                <span>-nosplash</span>
-                <input type="checkbox" class="flag-cb" value="-nosplash" checked />
-              </label>
-              <label class="flag-toggle">
-                <span>-high</span>
-                <input type="checkbox" class="flag-cb" value="-high" checked />
-              </label>
-              <label class="flag-toggle">
-                <span>-USEALLAVAILABLECORES</span>
-                <input type="checkbox" class="flag-cb" value="-USEALLAVAILABLECORES" checked />
-              </label>
-              <label class="flag-toggle">
-                <span>-noeac</span>
-                <input type="checkbox" class="flag-cb" value="-noeac" checked />
-              </label>
-              <label class="flag-toggle">
-                <span>-fromfl=be</span>
-                <input type="checkbox" class="flag-cb" value="-fromfl=be" />
-              </label>
-            </div>
-          </div>
-
-          <p class="legal-note">
-            Aurora FN является независимым некоммерческим проектом сообщества и не связан с Epic Games, Inc. или Fortnite.
-          </p>
-        </div>
-      </section>
-    </main>
+  <div class="boot-veil" id="boot-veil" aria-hidden="true">
+    <div class="boot-veil-inner">
+      <svg class="boot-veil-logo" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="bootObs" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#14161e" />
+            <stop offset="100%" stop-color="#040507" />
+          </linearGradient>
+          <linearGradient id="bootBev" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="50%" stop-color="#7c879c" />
+            <stop offset="100%" stop-color="#ffffff" />
+          </linearGradient>
+        </defs>
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z"
+          fill="url(#bootObs)"
+          stroke="url(#bootBev)"
+          stroke-width="2.2"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="boot-veil-brand">AURORA</span>
+    </div>
   </div>
 
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell" id="app-shell">
+    <!-- ==================== LEFT macOS SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-top" data-drag-region>
+        <div class="traffic-lights" role="group" aria-label="Window Controls">
+          <button type="button" class="tl-btn tl-close" id="win-close" aria-label="Close">
+            <svg viewBox="0 0 12 12"><path d="M3.2 3.2l5.6 5.6M8.8 3.2L3.2 8.8" /></svg>
+          </button>
+          <button type="button" class="tl-btn tl-min" id="win-min" aria-label="Minimize">
+            <svg viewBox="0 0 12 12"><path d="M2.5 6h7" /></svg>
+          </button>
+          <button type="button" class="tl-btn tl-max" id="win-max" aria-label="Maximize">
+            <svg viewBox="0 0 12 12"><path d="M3.2 8.8V3.2h5.6v5.6H3.2z" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="brand-row" data-drag-region>
+        <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="obsFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#14161e" />
+              <stop offset="55%" stop-color="#08090d" />
+              <stop offset="100%" stop-color="#040507" />
+            </linearGradient>
+            <linearGradient id="bevStroke" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#7c879c" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+          </defs>
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z"
+            fill="url(#obsFill)"
+            stroke="url(#bevStroke)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="brand-meta">
+          <div class="brand-title">AURORA</div>
+          <div class="brand-sub">Season X · 10.40</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-item is-active" data-tab="home">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+              <path d="M3.2 11.2L11.1 4.6a1.4 1.4 0 0 1 1.8 0l7.9 6.6" />
+              <path d="M5.4 9.9v8.8a2 2 0 0 0 2 2h9.2a2 2 0 0 0 2-2V9.9" />
+            </svg>
+            <span class="nav-label" data-i18n="nav.home">Главная</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="library">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+              <rect x="3.8" y="3.8" width="7.2" height="7.2" rx="2.2" />
+              <rect x="13" y="3.8" width="7.2" height="7.2" rx="2.2" />
+              <rect x="3.8" y="13" width="7.2" height="7.2" rx="2.2" />
+              <rect x="13" y="13" width="7.2" height="7.2" rx="2.2" />
+            </svg>
+            <span class="nav-label" data-i18n="nav.library">Библиотека</span>
+          </button>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-group">
+          <button type="button" class="nav-item" data-tab="settings">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.1 13.7l1.5 1.1a.9.9 0 0 1 .2 1.2l-1.4 2.4a.9.9 0 0 1-1.1.4l-1.8-.7a6.6 6.6 0 0 1-1.5.9l-.3 1.9a.9.9 0 0 1-.9.8h-2.8a.9.9 0 0 1-.9-.8l-.3-1.9a6.6 6.6 0 0 1-1.5-.9l-1.8.7a.9.9 0 0 1-1.1-.4L2.9 16a.9.9 0 0 1 .2-1.2l1.5-1.1a6.4 6.4 0 0 1 0-1.8l-1.5-1.1a.9.9 0 0 1-.2-1.2l1.4-2.4a.9.9 0 0 1 1.1-.4l1.8.7a6.6 6.6 0 0 1 1.5-.9l.3-1.9a.9.9 0 0 1 .9-.8h2.8a.9.9 0 0 1 .9.8l.3 1.9a6.6 6.6 0 0 1 1.5.9l1.8-.7a.9.9 0 0 1 1.1.4l1.4 2.4a.9.9 0 0 1-.2 1.2l-1.5 1.1a6.4 6.4 0 0 1 0 1.8z" />
+            </svg>
+            <span class="nav-label" data-i18n="nav.settings">Настройки</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">AURORA · 10.40</div>
+    </aside>
+
+    <!-- ==================== RIGHT WORKSPACE ==================== -->
+    <div class="workspace">
+      <header class="titlebar" data-drag-region>
+        <div class="titlebar-left" data-drag-region>
+          <h1 class="view-heading" id="header-view-title" data-i18n="nav.home">Главная</h1>
+        </div>
+        <div class="titlebar-right">
+          <button type="button" class="discord-pill" id="discord-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.1.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028z"/>
+            </svg>
+            <span data-i18n="top.discord">Discord профиль</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="views-stage">
+        <!-- HOME TAB: Only Aurora + Season X + Play + 3D Letter A -->
+        <section class="tab-panel is-active" id="tab-home">
+          <div class="home-hero">
+            <div class="home-copy">
+              <h2 class="home-title">Aurora</h2>
+              <p class="home-sub" data-i18n="home.season">СЕЗОН X</p>
+
+              <button type="button" class="btn btn-primary" id="play-btn" data-i18n="home.play">
+                Играть
+              </button>
+
+              <div class="status-pill">
+                <span class="status-dot" id="home-build-dot"></span>
+                <span id="home-build-label"></span>
+              </div>
+
+              <p class="launch-feedback" id="launch-feedback"></p>
+            </div>
+
+            <div class="hero-canvas-wrap" aria-hidden="true">
+              <canvas id="letter-a-canvas"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- LIBRARY TAB -->
+        <section class="tab-panel" id="tab-library">
+          <div class="panel-wrap">
+            <div class="glass-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Fortnite 10.40</h3>
+                  <p class="card-sub" data-i18n="lib.sub">
+                    Укажите папку с установленным клиентом Сезона X.
+                  </p>
+                </div>
+                <button type="button" class="btn btn-primary" id="pick-build-btn" data-i18n="lib.pick">
+                  Выбрать папку
+                </button>
+              </div>
+
+              <div class="path-box" id="build-path-text"></div>
+
+              <div class="meta-chips">
+                <span class="chip" id="chip-exe"></span>
+                <span class="chip" id="chip-paks"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAUNCHER SETTINGS TAB (No game-modifying settings) -->
+        <section class="tab-panel" id="tab-settings">
+          <div class="panel-wrap">
+            <div class="glass-card">
+              <div>
+                <h3 class="card-title" data-i18n="set.themeTitle">Тема оформления</h3>
+                <p class="card-sub" data-i18n="set.themeSub">
+                  Выберите светлую или тёмную тему лаунчера.
+                </p>
+              </div>
+
+              <div class="themes-grid">
+                <button type="button" class="theme-card" data-theme-choice="oled">
+                  <span class="theme-swatch oled"></span>
+                  <div class="theme-meta">
+                    <span class="theme-name" data-i18n="set.themeOled">Чёрная</span>
+                    <span class="theme-desc">OLED Black</span>
+                  </div>
+                </button>
+                <button type="button" class="theme-card" data-theme-choice="graphite">
+                  <span class="theme-swatch graphite"></span>
+                  <div class="theme-meta">
+                    <span class="theme-name" data-i18n="set.themeGraphite">Графит</span>
+                    <span class="theme-desc">Dark Graphite</span>
+                  </div>
+                </button>
+                <button type="button" class="theme-card" data-theme-choice="snow">
+                  <span class="theme-swatch snow"></span>
+                  <div class="theme-meta">
+                    <span class="theme-name" data-i18n="set.themeSnow">Белая</span>
+                    <span class="theme-desc">Snow White</span>
+                  </div>
+                </button>
+                <button type="button" class="theme-card" data-theme-choice="arctic">
+                  <span class="theme-swatch arctic"></span>
+                  <div class="theme-meta">
+                    <span class="theme-name" data-i18n="set.themeArctic">Светлая</span>
+                    <span class="theme-desc">Arctic Frost</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="setting-row">
+                <div>
+                  <h3 class="card-title" data-i18n="set.compactTitle">Компактная панель</h3>
+                  <p class="card-sub" data-i18n="set.compactSub">Свернуть боковое меню до иконок.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="compact-sidebar-cb" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="setting-row">
+                <div>
+                  <h3 class="card-title" data-i18n="set.langTitle">Язык</h3>
+                  <p class="card-sub" data-i18n="set.langSub">Автоопределение языка системы.</p>
+                </div>
+                <select class="lang-select" id="lang-select">
+                  <option value="auto">Auto (System)</option>
+                  <option value="ru">Русский</option>
+                  <option value="en">English</option>
+                  <option value="uk">Українська</option>
+                  <option value="de">Deutsch</option>
+                  <option value="fr">Français</option>
+                  <option value="es">Español</option>
+                  <option value="pt">Português</option>
+                  <option value="pl">Polski</option>
+                  <option value="tr">Türkçe</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- LETTER_A_SCRIPT -->
+
   <script>
+    const I18N = {
+      ru: {
+        'nav.home': 'Главная',
+        'nav.library': 'Библиотека',
+        'nav.settings': 'Настройки',
+        'top.discord': 'Discord профиль',
+        'home.season': 'СЕЗОН X',
+        'home.play': 'Играть',
+        'home.ready': 'Билд готов',
+        'home.notReady': 'Укажите папку в Библиотеке',
+        'lib.sub': 'Укажите папку с установленным клиентом Сезона X.',
+        'lib.pick': 'Выбрать папку',
+        'lib.emptyPath': 'Папка не выбрана',
+        'lib.exeOk': 'Клиент найден',
+        'lib.exeMiss': 'Клиент не найден',
+        'lib.paks': 'Файлов .pak:',
+        'set.themeTitle': 'Тема оформления',
+        'set.themeSub': 'Выберите светлую или тёмную тему лаунчера.',
+        'set.themeOled': 'Чёрная',
+        'set.themeGraphite': 'Графит',
+        'set.themeSnow': 'Белая',
+        'set.themeArctic': 'Светлая',
+        'set.compactTitle': 'Компактная панель',
+        'set.compactSub': 'Свернуть боковое меню до иконок.',
+        'set.langTitle': 'Язык',
+        'set.langSub': 'Автоопределение языка системы.',
+        'err.no_build': 'Сначала выберите папку с игрой во вкладке «Библиотека».',
+        'err.no_exe': 'Не найден FortniteClient-Win64-Shipping.exe в выбранной папке.',
+        'ok.launched': 'Запуск игры...',
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.library': 'Library',
+        'nav.settings': 'Settings',
+        'top.discord': 'Discord Profile',
+        'home.season': 'SEASON X',
+        'home.play': 'Play',
+        'home.ready': 'Build ready',
+        'home.notReady': 'Select folder in Library',
+        'lib.sub': 'Select the folder containing your Season X client.',
+        'lib.pick': 'Select Folder',
+        'lib.emptyPath': 'No folder selected',
+        'lib.exeOk': 'Client found',
+        'lib.exeMiss': 'Client not found',
+        'lib.paks': '.pak files:',
+        'set.themeTitle': 'Theme',
+        'set.themeSub': 'Choose a dark or light launcher theme.',
+        'set.themeOled': 'Black',
+        'set.themeGraphite': 'Graphite',
+        'set.themeSnow': 'White',
+        'set.themeArctic': 'Light Frost',
+        'set.compactTitle': 'Compact Sidebar',
+        'set.compactSub': 'Collapse sidebar navigation to icons.',
+        'set.langTitle': 'Language',
+        'set.langSub': 'Automatic system language detection.',
+        'err.no_build': 'Select the game folder in the Library tab first.',
+        'err.no_exe': 'FortniteClient-Win64-Shipping.exe not found in selected folder.',
+        'ok.launched': 'Launching game...',
+      },
+      uk: {
+        'nav.home': 'Головна',
+        'nav.library': 'Бібліотека',
+        'nav.settings': 'Налаштування',
+        'top.discord': 'Профіль Discord',
+        'home.season': 'СЕЗОН X',
+        'home.play': 'Грати',
+        'home.ready': 'Білд готовий',
+        'home.notReady': 'Оберіть папку у Бібліотеці',
+        'lib.sub': 'Оберіть папку зі встановленим клієнтом Сезону X.',
+        'lib.pick': 'Обрати папку',
+        'lib.emptyPath': 'Папку не обрано',
+        'lib.exeOk': 'Клієнт знайдено',
+        'lib.exeMiss': 'Клієнт не знайдено',
+        'lib.paks': 'Файлів .pak:',
+        'set.themeTitle': 'Тема оформлення',
+        'set.themeSub': 'Оберіть світлу або темну тему лаунчера.',
+        'set.themeOled': 'Чорна',
+        'set.themeGraphite': 'Графіт',
+        'set.themeSnow': 'Біла',
+        'set.themeArctic': 'Світла',
+        'set.compactTitle': 'Компактна панель',
+        'set.compactSub': 'Згорнути бічне меню до іконок.',
+        'set.langTitle': 'Мова',
+        'set.langSub': 'Автовизначення мови системи.',
+        'err.no_build': 'Спочатку оберіть папку з грою у вкладці «Бібліотека».',
+        'err.no_exe': 'Не знайдено FortniteClient-Win64-Shipping.exe.',
+        'ok.launched': 'Запуск гри...',
+      },
+      de: {
+        'nav.home': 'Start',
+        'nav.library': 'Bibliothek',
+        'nav.settings': 'Einstellungen',
+        'top.discord': 'Discord-Profil',
+        'home.season': 'SAISON X',
+        'home.play': 'Spielen',
+        'home.ready': 'Build bereit',
+        'home.notReady': 'Ordner in Bibliothek wählen',
+        'lib.sub': 'Wähle den Ordner deines Season X Clients.',
+        'lib.pick': 'Ordner wählen',
+        'lib.emptyPath': 'Kein Ordner ausgewählt',
+        'lib.exeOk': 'Client gefunden',
+        'lib.exeMiss': 'Client nicht gefunden',
+        'lib.paks': '.pak Dateien:',
+        'set.themeTitle': 'Design',
+        'set.themeSub': 'Wähle ein dunkles oder helles Launcher-Design.',
+        'set.themeOled': 'Schwarz',
+        'set.themeGraphite': 'Graphit',
+        'set.themeSnow': 'Weiß',
+        'set.themeArctic': 'Hell',
+        'set.compactTitle': 'Kompakte Seitenleiste',
+        'set.compactSub': 'Seitenleiste auf Symbole reduzieren.',
+        'set.langTitle': 'Sprache',
+        'set.langSub': 'Automatische Spracherkennung.',
+        'err.no_build': 'Wähle zuerst den Spielordner in der Bibliothek.',
+        'err.no_exe': 'FortniteClient-Win64-Shipping.exe nicht gefunden.',
+        'ok.launched': 'Spiel wird gestartet...',
+      },
+      fr: {
+        'nav.home': 'Accueil',
+        'nav.library': 'Bibliothèque',
+        'nav.settings': 'Paramètres',
+        'top.discord': 'Profil Discord',
+        'home.season': 'SAISON X',
+        'home.play': 'Jouer',
+        'home.ready': 'Build prêt',
+        'home.notReady': 'Choisir un dossier dans Bibliothèque',
+        'lib.sub': 'Sélectionnez le dossier du client Saison X.',
+        'lib.pick': 'Choisir le dossier',
+        'lib.emptyPath': 'Aucun dossier sélectionné',
+        'lib.exeOk': 'Client trouvé',
+        'lib.exeMiss': 'Client introuvable',
+        'lib.paks': 'Fichiers .pak :',
+        'set.themeTitle': 'Thème',
+        'set.themeSub': 'Choisissez un thème sombre ou clair.',
+        'set.themeOled': 'Noir',
+        'set.themeGraphite': 'Graphite',
+        'set.themeSnow': 'Blanc',
+        'set.themeArctic': 'Clair',
+        'set.compactTitle': 'Barre latérale compacte',
+        'set.compactSub': 'Réduire la barre latérale aux icônes.',
+        'set.langTitle': 'Langue',
+        'set.langSub': 'Détection automatique de la langue.',
+        'err.no_build': 'Sélectionnez d’abord le dossier dans Bibliothèque.',
+        'err.no_exe': 'FortniteClient-Win64-Shipping.exe introuvable.',
+        'ok.launched': 'Lancement du jeu...',
+      },
+      es: {
+        'nav.home': 'Inicio',
+        'nav.library': 'Biblioteca',
+        'nav.settings': 'Ajustes',
+        'top.discord': 'Perfil Discord',
+        'home.season': 'TEMPORADA X',
+        'home.play': 'Jugar',
+        'home.ready': 'Build listo',
+        'home.notReady': 'Elige carpeta en Biblioteca',
+        'lib.sub': 'Selecciona la carpeta del cliente Temporada X.',
+        'lib.pick': 'Elegir carpeta',
+        'lib.emptyPath': 'Ninguna carpeta seleccionada',
+        'lib.exeOk': 'Cliente encontrado',
+        'lib.exeMiss': 'Cliente no encontrado',
+        'lib.paks': 'Archivos .pak:',
+        'set.themeTitle': 'Tema',
+        'set.themeSub': 'Elige un tema oscuro o claro.',
+        'set.themeOled': 'Negro',
+        'set.themeGraphite': 'Grafito',
+        'set.themeSnow': 'Blanco',
+        'set.themeArctic': 'Claro',
+        'set.compactTitle': 'Barra compacta',
+        'set.compactSub': 'Contraer la barra lateral a iconos.',
+        'set.langTitle': 'Idioma',
+        'set.langSub': 'Detección automática del idioma.',
+        'err.no_build': 'Primero selecciona la carpeta en Biblioteca.',
+        'err.no_exe': 'No se encontró FortniteClient-Win64-Shipping.exe.',
+        'ok.launched': 'Iniciando juego...',
+      },
+      pt: {
+        'nav.home': 'Início',
+        'nav.library': 'Biblioteca',
+        'nav.settings': 'Configurações',
+        'top.discord': 'Perfil Discord',
+        'home.season': 'TEMPORADA X',
+        'home.play': 'Jogar',
+        'home.ready': 'Build pronto',
+        'home.notReady': 'Selecione a pasta na Biblioteca',
+        'lib.sub': 'Selecione a pasta do cliente Temporada X.',
+        'lib.pick': 'Escolher pasta',
+        'lib.emptyPath': 'Nenhuma pasta selecionada',
+        'lib.exeOk': 'Cliente encontrado',
+        'lib.exeMiss': 'Cliente não encontrado',
+        'lib.paks': 'Arquivos .pak:',
+        'set.themeTitle': 'Tema',
+        'set.themeSub': 'Escolha um tema escuro ou claro.',
+        'set.themeOled': 'Preto',
+        'set.themeGraphite': 'Grafite',
+        'set.themeSnow': 'Branco',
+        'set.themeArctic': 'Claro',
+        'set.compactTitle': 'Barra compacta',
+        'set.compactSub': 'Recolher barra lateral para ícones.',
+        'set.langTitle': 'Idioma',
+        'set.langSub': 'Detecção automática do idioma.',
+        'err.no_build': 'Selecione a pasta na Biblioteca primeiro.',
+        'err.no_exe': 'FortniteClient-Win64-Shipping.exe não encontrado.',
+        'ok.launched': 'Iniciando jogo...',
+      },
+      pl: {
+        'nav.home': 'Główna',
+        'nav.library': 'Biblioteka',
+        'nav.settings': 'Ustawienia',
+        'top.discord': 'Profil Discord',
+        'home.season': 'SEZON X',
+        'home.play': 'Graj',
+        'home.ready': 'Wersja gotowa',
+        'home.notReady': 'Wybierz folder w Bibliotece',
+        'lib.sub': 'Wybierz folder z klientem Sezonu X.',
+        'lib.pick': 'Wybierz folder',
+        'lib.emptyPath': 'Nie wybrano folderu',
+        'lib.exeOk': 'Znaleziono klienta',
+        'lib.exeMiss': 'Nie znaleziono klienta',
+        'lib.paks': 'Pliki .pak:',
+        'set.themeTitle': 'Motyw',
+        'set.themeSub': 'Wybierz ciemny lub jasny motyw.',
+        'set.themeOled': 'Czarny',
+        'set.themeGraphite': 'Grafit',
+        'set.themeSnow': 'Biały',
+        'set.themeArctic': 'Jasny',
+        'set.compactTitle': 'Kompaktowy pasek',
+        'set.compactSub': 'Zwiń pasek boczny do ikon.',
+        'set.langTitle': 'Język',
+        'set.langSub': 'Automatyczne wykrywanie języka.',
+        'err.no_build': 'Najpierw wybierz folder w Bibliotece.',
+        'err.no_exe': 'Nie znaleziono FortniteClient-Win64-Shipping.exe.',
+        'ok.launched': 'Uruchamianie gry...',
+      },
+      tr: {
+        'nav.home': 'Ana Sayfa',
+        'nav.library': 'Kütüphane',
+        'nav.settings': 'Ayarlar',
+        'top.discord': 'Discord Profili',
+        'home.season': 'SEZON X',
+        'home.play': 'Oyna',
+        'home.ready': 'Yapı hazır',
+        'home.notReady': 'Kütüphaneden klasör seçin',
+        'lib.sub': 'Sezon X istemci klasörünü seçin.',
+        'lib.pick': 'Klasör Seç',
+        'lib.emptyPath': 'Klasör seçilmedi',
+        'lib.exeOk': 'İstemci bulundu',
+        'lib.exeMiss': 'İstemci bulunamadı',
+        'lib.paks': '.pak dosyaları:',
+        'set.themeTitle': 'Tema',
+        'set.themeSub': 'Koyu veya açık başlatıcı teması seçin.',
+        'set.themeOled': 'Siyah',
+        'set.themeGraphite': 'Grafit',
+        'set.themeSnow': 'Beyaz',
+        'set.themeArctic': 'Açık',
+        'set.compactTitle': 'Kompakt Kenar Çubuğu',
+        'set.compactSub': 'Kenar çubuğunu simgelere daralt.',
+        'set.langTitle': 'Dil',
+        'set.langSub': 'Otomatik sistem dili algılama.',
+        'err.no_build': 'Önce Kütüphaneden oyun klasörünü seçin.',
+        'err.no_exe': 'FortniteClient-Win64-Shipping.exe bulunamadı.',
+        'ok.launched': 'Oyun başlatılıyor...',
+      },
+    };
+
     const post = (msg) => {
       if (window.chrome && window.chrome.webview) {
         window.chrome.webview.postMessage(msg);
@@ -716,99 +1390,145 @@
       buildPath: '',
       exeFound: false,
       pakCount: 0,
-      dllPath: '',
-      dllHash: '',
-      mode: 'Solo Late Game Arena',
-      flags: ['-dx11', '-nosplash', '-high', '-USEALLAVAILABLECORES', '-noeac'],
+      theme: 'oled',
+      compactSidebar: false,
+      lang: 'auto',
+      activeTab: 'home',
     };
 
-    const saveConfig = () => post({ type: 'config:save', payload: state });
+    function normalizeTheme(th) {
+      if (th === 'dark') return 'oled';
+      if (th === 'light') return 'snow';
+      return ['oled', 'graphite', 'snow', 'arctic'].includes(th) ? th : 'oled';
+    }
 
-    // Window controls & frameless drag
-    document.getElementById('drag-region').addEventListener('mousedown', (e) => {
-      if (e.target.closest('button')) return;
-      if (e.button === 0) post({ type: 'window:drag' });
+    function resolveLang() {
+      if (state.lang && state.lang !== 'auto' && I18N[state.lang]) return state.lang;
+      const sys = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return I18N[sys] ? sys : 'en';
+    }
+
+    function t(key) {
+      const dict = I18N[resolveLang()] || I18N.en;
+      return dict[key] || I18N.en[key] || key;
+    }
+
+    function updateNavPill() {
+      const activeBtn = document.querySelector(`.nav-item[data-tab="${state.activeTab}"]`);
+      const pill = document.getElementById('nav-active-pill');
+      const nav = document.getElementById('sidebar-nav');
+      if (!activeBtn || !pill || !nav) return;
+      const top = activeBtn.offsetTop;
+      pill.style.transform = `translate3d(0, ${top}px, 0)`;
+      pill.style.height = `${activeBtn.offsetHeight}px`;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = resolveLang();
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      const heading = document.getElementById('header-view-title');
+      if (heading) heading.textContent = t(`nav.${state.activeTab}`);
+      syncUI();
+    }
+
+    function applyTheme() {
+      state.theme = normalizeTheme(state.theme);
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-sidebar', state.compactSidebar ? 'compact' : 'full');
+      document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.themeChoice === state.theme);
+      });
+      const compactCb = document.getElementById('compact-sidebar-cb');
+      if (compactCb) compactCb.checked = !!state.compactSidebar;
+      requestAnimationFrame(updateNavPill);
+    }
+
+    const saveConfig = () =>
+      post({
+        type: 'config:save',
+        payload: {
+          buildPath: state.buildPath,
+          exeFound: state.exeFound,
+          pakCount: state.pakCount,
+          theme: state.theme,
+          compactSidebar: state.compactSidebar,
+          lang: state.lang,
+        },
+      });
+
+    // Frameless Drag & macOS Window Controls
+    document.querySelectorAll('[data-drag-region]').forEach((el) => {
+      el.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        if (e.button === 0) post({ type: 'window:drag' });
+      });
     });
     document.getElementById('win-min').addEventListener('click', () => post({ type: 'window:minimize' }));
     document.getElementById('win-max').addEventListener('click', () => post({ type: 'window:maximize' }));
     document.getElementById('win-close').addEventListener('click', () => post({ type: 'window:close' }));
 
-    document.getElementById('open-site-btn').addEventListener('click', () => {
-      post({ type: 'external:open', url: 'https://aurora-fn-bice.vercel.app' });
-    });
+    // Top-right Discord profile button -> opens website Discord login / profile
     document.getElementById('discord-btn').addEventListener('click', () => {
       post({ type: 'external:open', url: 'https://aurora-fn-bice.vercel.app/api/auth/discord' });
     });
 
-    // Navigation tabs
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
+    // Left Sidebar Navigation
+    document.querySelectorAll('.nav-item').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('is-active'));
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('is-active'));
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('is-active'));
         btn.classList.add('is-active');
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('is-active');
+        document.getElementById(`tab-${state.activeTab}`).classList.add('is-active');
+        document.getElementById('header-view-title').textContent = t(`nav.${state.activeTab}`);
+        updateNavPill();
       });
     });
 
-    // Mode selection
-    document.querySelectorAll('.mode-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('.mode-card').forEach((c) => c.classList.remove('is-selected'));
-        card.classList.add('is-selected');
-        state.mode = card.dataset.mode;
-        saveConfig();
-      });
-    });
-
-    // Build & DLL pickers
     document.getElementById('pick-build-btn').addEventListener('click', () => post({ type: 'build:pick' }));
-    document.getElementById('pick-dll-btn').addEventListener('click', () => post({ type: 'dll:pick' }));
+    document.getElementById('play-btn').addEventListener('click', () => {
+      post({ type: 'game:launch', payload: { buildPath: state.buildPath } });
+    });
 
-    // Flags sync
-    document.querySelectorAll('.flag-cb').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        state.flags = Array.from(document.querySelectorAll('.flag-cb:checked')).map((el) => el.value);
+    // Theme Cards
+    document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.themeChoice;
+        applyTheme();
         saveConfig();
       });
     });
 
-    // Play button
-    document.getElementById('play-btn').addEventListener('click', () => {
-      post({
-        type: 'game:launch',
-        payload: { buildPath: state.buildPath, mode: state.mode, flags: state.flags },
-      });
+    // Compact Sidebar Switch
+    document.getElementById('compact-sidebar-cb').addEventListener('change', (e) => {
+      state.compactSidebar = e.target.checked;
+      applyTheme();
+      saveConfig();
+    });
+
+    // Language Switcher
+    const langSelect = document.getElementById('lang-select');
+    langSelect.addEventListener('change', () => {
+      state.lang = langSelect.value;
+      applyTranslations();
+      saveConfig();
     });
 
     function syncUI() {
-      document.querySelectorAll('.mode-card').forEach((c) => {
-        c.classList.toggle('is-selected', c.dataset.mode === state.mode);
-      });
-
-      document.getElementById('build-path-text').textContent = state.buildPath || 'Папка не выбрана';
+      document.getElementById('build-path-text').textContent = state.buildPath || t('lib.emptyPath');
       const exeChip = document.getElementById('chip-exe');
-      exeChip.textContent = state.exeFound
-        ? 'FortniteClient-Win64-Shipping.exe: готов'
-        : 'FortniteClient-Win64-Shipping.exe: не найден';
+      exeChip.textContent = state.exeFound ? t('lib.exeOk') : t('lib.exeMiss');
       exeChip.classList.toggle('ok', !!state.exeFound);
-
-      document.getElementById('chip-paks').textContent = `.pak файлов: ${state.pakCount || 0}`;
+      document.getElementById('chip-paks').textContent = `${t('lib.paks')} ${state.pakCount || 0}`;
 
       const dot = document.getElementById('home-build-dot');
       const label = document.getElementById('home-build-label');
       dot.classList.toggle('is-ready', !!state.exeFound);
-      label.textContent = state.exeFound
-        ? `Билд 10.40 готов (${state.pakCount || 0} pak)`
-        : 'Билд 10.40 не выбран';
+      label.textContent = state.exeFound ? t('home.ready') : t('home.notReady');
 
-      document.getElementById('dll-path-text').textContent = state.dllPath || 'DLL не выбрана';
-      document.getElementById('chip-sha').textContent = state.dllHash
-        ? `SHA-256: ${state.dllHash.slice(0, 24)}...`
-        : 'SHA-256: —';
-
-      document.querySelectorAll('.flag-cb').forEach((cb) => {
-        cb.checked = (state.flags || []).includes(cb.value);
-      });
+      langSelect.value = state.lang || 'auto';
     }
 
     if (window.chrome && window.chrome.webview) {
@@ -816,39 +1536,56 @@
         const { type, payload } = event.data || {};
         if (type === 'config:loaded' && payload) {
           Object.assign(state, payload);
-          syncUI();
+          applyTheme();
+          applyTranslations();
         } else if (type === 'build:picked' && payload) {
           state.buildPath = payload.path || '';
           state.exeFound = !!payload.exeFound;
           state.pakCount = payload.pakCount || 0;
           syncUI();
           saveConfig();
-        } else if (type === 'dll:picked' && payload) {
-          state.dllPath = payload.path || '';
-          state.dllHash = payload.hash || '';
-          syncUI();
-          saveConfig();
         } else if (type === 'game:status' && payload) {
           const fb = document.getElementById('launch-feedback');
-          fb.textContent = payload.message || '';
-          fb.classList.toggle('is-error', !payload.ok);
+          if (payload.ok) {
+            fb.textContent = t('ok.launched');
+            fb.classList.remove('is-error');
+          } else {
+            fb.textContent = t(`err.${payload.code}`) || payload.detail || '';
+            fb.classList.add('is-error');
+          }
         }
       });
     }
 
+    applyTheme();
+    applyTranslations();
     post({ type: 'config:load' });
 
-    // Minimalist Starfield
+    // Initialize exact website 3D metallic letter A
+    if (window.AuroraLetterA && window.AuroraLetterA.initLauncherLetterA) {
+      window.AuroraLetterA.initLauncherLetterA();
+    }
+
+    // Boot veil reveal matching Hana Launcher
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.getElementById('boot-veil')?.classList.add('is-hidden');
+        document.getElementById('app-shell')?.classList.add('is-booted');
+        updateNavPill();
+      }, 240);
+    });
+
+    // Minimalist Starfield adapting to light/dark themes
     (() => {
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0;
-      const stars = Array.from({ length: 55 }, () => ({
+      const stars = Array.from({ length: 50 }, () => ({
         x: Math.random(),
         y: Math.random(),
         r: Math.random() * 1.1 + 0.35,
-        vy: Math.random() * 0.00018 + 0.00005,
-        a: Math.random() * 0.45 + 0.15,
+        vy: Math.random() * 0.00016 + 0.00005,
+        a: Math.random() * 0.4 + 0.14,
       }));
       const resize = () => {
         w = canvas.width = window.innerWidth;
@@ -858,10 +1595,14 @@
       window.addEventListener('resize', resize);
       const loop = () => {
         ctx.clearRect(0, 0, w, h);
+        const th = document.documentElement.getAttribute('data-theme');
+        const isLight = th === 'snow' || th === 'arctic';
         for (const s of stars) {
           s.y -= s.vy;
           if (s.y < 0) s.y = 1;
-          ctx.fillStyle = `rgba(235, 242, 255, ${s.a})`;
+          ctx.fillStyle = isLight
+            ? `rgba(15, 23, 42, ${s.a * 0.32})`
+            : `rgba(235, 242, 255, ${s.a})`;
           ctx.beginPath();
           ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
           ctx.fill();
@@ -869,111 +1610,6 @@
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
-    })();
-
-    // Offline 3D Sculptural Metallic Letter "A" Turntable Renderer
-    (() => {
-      const canvas = document.getElementById('letter-a-canvas');
-      const ctx = canvas.getContext('2d');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      // Front & back outer/inner points of A
-      const frontOuter = [
-        [-0.34, 1.4], [0.34, 1.4], [1.22, -1.4], [0.64, -1.4],
-        [0.42, -0.56], [-0.42, -0.56], [-0.64, -1.4], [-1.22, -1.4]
-      ];
-      const frontHole = [[0, 0.68], [0.29, -0.14], [-0.29, -0.14]];
-      const depth = 0.42;
-
-      const resize = () => {
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(1, rect.width * dpr);
-        canvas.height = Math.max(1, rect.height * dpr);
-      };
-      resize();
-      window.addEventListener('resize', resize);
-
-      const project = (x, y, z, angleY, angleX, cx, cy, scale) => {
-        const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
-        const rx = x * cosY - z * sinY;
-        const rz = x * sinY + z * cosY;
-        const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
-        const ry = y * cosX - rz * sinX;
-        const fz = y * sinX + rz * cosX;
-        const persp = 4.6 / (4.6 + fz);
-        return { x: cx + rx * scale * persp, y: cy - ry * scale * persp, z: fz };
-      };
-
-      const start = performance.now();
-      const draw = (now) => {
-        const t = (now - start) * 0.001;
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const cx = w * 0.5, cy = h * 0.5 + Math.sin(t * 0.85) * 6 * dpr;
-        const scale = Math.min(w, h) * 0.25;
-        const ay = t * 0.48;
-        const ax = Math.sin(t * 0.55) * 0.14;
-
-        const mapLoop = (pts, z) => pts.map(([x, y]) => project(x, y, z, ay, ax, cx, cy, scale));
-        const fO = mapLoop(frontOuter, depth);
-        const bO = mapLoop(frontOuter, -depth);
-        const fH = mapLoop(frontHole, depth);
-        const bH = mapLoop(frontHole, -depth);
-
-        // Draw side bevel quads (outer + inner hole)
-        const drawWalls = (loopA, loopB) => {
-          for (let i = 0; i < loopA.length; i++) {
-            const j = (i + 1) % loopA.length;
-            const avgZ = (loopA[i].z + loopA[j].z + loopB[i].z + loopB[j].z) * 0.25;
-            const shade = Math.max(16, Math.min(115, Math.floor(68 - avgZ * 28)));
-            ctx.beginPath();
-            ctx.moveTo(loopA[i].x, loopA[i].y);
-            ctx.lineTo(loopA[j].x, loopA[j].y);
-            ctx.lineTo(loopB[j].x, loopB[j].y);
-            ctx.lineTo(loopB[i].x, loopB[i].y);
-            ctx.closePath();
-            ctx.fillStyle = `rgb(${shade}, ${shade + 4}, ${shade + 12})`;
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(235, 242, 255, 0.32)';
-            ctx.lineWidth = 1.2 * dpr;
-            ctx.stroke();
-          }
-        };
-
-        drawWalls(fO, bO);
-        drawWalls(fH, bH);
-
-        const drawFace = (outer, holePts, isFront) => {
-          ctx.beginPath();
-          outer.forEach((p, idx) => (idx ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-          ctx.closePath();
-          holePts.slice().reverse().forEach((p, idx) => (idx ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-          ctx.closePath();
-
-          const grad = ctx.createLinearGradient(cx - scale, cy - scale * 1.4, cx + scale, cy + scale * 1.4);
-          grad.addColorStop(0, isFront ? '#2a303d' : '#181b24');
-          grad.addColorStop(0.5, '#0b0d12');
-          grad.addColorStop(1, isFront ? '#1c212b' : '#08090d');
-          ctx.fillStyle = grad;
-          ctx.fill('evenodd');
-
-          ctx.strokeStyle = 'rgba(240, 246, 255, 0.42)';
-          ctx.lineWidth = 1.4 * dpr;
-          ctx.stroke();
-        };
-
-        if (Math.cos(ay) >= 0) {
-          drawFace(bO, bH, false);
-          drawFace(fO, fH, true);
-        } else {
-          drawFace(fO, fH, true);
-          drawFace(bO, bH, false);
-        }
-
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
     })();
   </script>
 </body>

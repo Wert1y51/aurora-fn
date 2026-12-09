@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Interop;
@@ -74,17 +73,24 @@ public partial class MainWindow : Window
         }
     }
 
-    private static string LoadEmbeddedHtml()
+    private static string ReadResource(string resourceName)
     {
         var asm = Assembly.GetExecutingAssembly();
-        const string resourceName = "AuroraLauncher.wwwroot.index.html";
         using Stream? stream = asm.GetManifestResourceStream(resourceName);
-        if (stream is null)
+        if (stream is null) return "";
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+    private static string LoadEmbeddedHtml()
+    {
+        string html = ReadResource("AuroraLauncher.wwwroot.index.html");
+        if (string.IsNullOrEmpty(html))
         {
             return "<html><body style='background:#000;color:#fff;font-family:sans-serif'>UI resource missing</body></html>";
         }
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
+        string bundle = ReadResource("AuroraLauncher.wwwroot.letterA3d.bundle.js");
+        return html.Replace("<!-- LETTER_A_SCRIPT -->", $"<script>{bundle}</script>");
     }
 
     private void SendToWeb(object payload)
@@ -144,10 +150,6 @@ public partial class MainWindow : Window
                     Dispatcher.Invoke(HandlePickBuild);
                     break;
 
-                case "dll:pick":
-                    Dispatcher.Invoke(HandlePickDll);
-                    break;
-
                 case "game:launch":
                     HandleLaunchGame(root.TryGetProperty("payload", out var launchPayload) ? launchPayload : default);
                     break;
@@ -195,11 +197,11 @@ public partial class MainWindow : Window
             payload = new
             {
                 buildPath = "",
-                dllPath = "",
-                dllHash = "",
-                mode = "Solo Late Game Arena",
-                flags = new[] { "-dx11", "-nosplash", "-high", "-USEALLAVAILABLECORES", "-noeac" },
-                nickname = ""
+                exeFound = false,
+                pakCount = 0,
+                theme = "oled",
+                compactSidebar = false,
+                lang = "auto"
             }
         });
     }
@@ -241,63 +243,22 @@ public partial class MainWindow : Window
         });
     }
 
-    private void HandlePickDll()
-    {
-        var dialog = new OpenFileDialog
-        {
-            Title = "Выберите Redirect DLL для 10.40",
-            Filter = "DLL файлы (*.dll)|*.dll"
-        };
-
-        if (dialog.ShowDialog(this) != true) return;
-
-        string filePath = dialog.FileName;
-        using var sha256 = SHA256.Create();
-        using var stream = File.OpenRead(filePath);
-        string hash = Convert.ToHexString(sha256.ComputeHash(stream)).ToLowerInvariant();
-
-        SendToWeb(new
-        {
-            type = "dll:picked",
-            payload = new
-            {
-                ok = true,
-                path = filePath,
-                fileName = Path.GetFileName(filePath),
-                hash
-            }
-        });
-    }
-
     private void HandleLaunchGame(JsonElement payload)
     {
         string buildPath = payload.ValueKind == JsonValueKind.Object && payload.TryGetProperty("buildPath", out var bp)
             ? bp.GetString() ?? ""
             : "";
-        string mode = payload.ValueKind == JsonValueKind.Object && payload.TryGetProperty("mode", out var mp)
-            ? mp.GetString() ?? "Solo Late Game Arena"
-            : "Solo Late Game Arena";
-
-        var flags = new List<string>();
-        if (payload.ValueKind == JsonValueKind.Object && payload.TryGetProperty("flags", out var fp) && fp.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var item in fp.EnumerateArray())
-            {
-                string? f = item.GetString();
-                if (!string.IsNullOrWhiteSpace(f)) flags.Add(f);
-            }
-        }
 
         if (string.IsNullOrWhiteSpace(buildPath))
         {
-            SendToWeb(new { type = "game:status", payload = new { ok = false, message = "Сначала выберите папку с билдом 10.40 во вкладке «Билд 10.40»." } });
+            SendToWeb(new { type = "game:status", payload = new { ok = false, code = "no_build" } });
             return;
         }
 
         string exePath = Path.Combine(buildPath, "FortniteGame", "Binaries", "Win64", "FortniteClient-Win64-Shipping.exe");
         if (!File.Exists(exePath))
         {
-            SendToWeb(new { type = "game:status", payload = new { ok = false, message = "Не найден FortniteClient-Win64-Shipping.exe в выбранной папке." } });
+            SendToWeb(new { type = "game:status", payload = new { ok = false, code = "no_exe" } });
             return;
         }
 
@@ -307,16 +268,16 @@ public partial class MainWindow : Window
             {
                 FileName = exePath,
                 WorkingDirectory = Path.GetDirectoryName(exePath) ?? buildPath,
-                Arguments = string.Join(" ", flags),
+                Arguments = "-dx11 -nosplash -USEALLAVAILABLECORES -noeac",
                 UseShellExecute = true
             };
             Process.Start(psi);
 
-            SendToWeb(new { type = "game:status", payload = new { ok = true, message = $"Запуск Fortnite 10.40 ({mode})..." } });
+            SendToWeb(new { type = "game:status", payload = new { ok = true, code = "launched" } });
         }
         catch (Exception ex)
         {
-            SendToWeb(new { type = "game:status", payload = new { ok = false, message = $"Ошибка запуска: {ex.Message}" } });
+            SendToWeb(new { type = "game:status", payload = new { ok = false, code = "launch_error", detail = ex.Message } });
         }
     }
 }
