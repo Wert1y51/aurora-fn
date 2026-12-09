@@ -41,11 +41,14 @@ export default async function handler(req, res) {
     }
 
     const user = await userRes.json();
+    const avatarUrl = user.avatar
+      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`
+      : '';
     const payload = {
       name: user.global_name || user.username || 'Player',
       provider: 'discord',
-      tag: `#${String(user.id || '0000').slice(-4)}`,
       id: user.id,
+      avatar: avatarUrl,
     };
 
     const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');

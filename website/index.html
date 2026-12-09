@@ -62,8 +62,6 @@
           type="button"
           class="btn btn-header"
           id="header-auth-btn"
-          command="show-modal"
-          commandfor="auth-dialog"
           data-i18n="header.auth"
         >
           Войти
@@ -123,8 +121,6 @@
                 type="button"
                 class="btn btn-secondary"
                 id="hero-auth-btn"
-                command="show-modal"
-                commandfor="auth-dialog"
                 data-i18n="hero.auth"
               >
                 Войти через Discord
@@ -437,7 +433,7 @@
 
         <div id="auth-profile-view" hidden>
           <div class="dialog-head">
-            <h2 class="dialog-title" data-i18n="dialog.profileTitle">Профиль активен</h2>
+            <h2 class="dialog-title">Профиль Aurora</h2>
             <button
               type="button"
               class="dialog-close"
@@ -449,17 +445,51 @@
             </button>
           </div>
 
-          <div class="profile-card">
-            <span class="profile-label">Discord · Aurora</span>
-            <div class="profile-identity">
-              <span class="profile-name" id="profile-name">—</span>
-              <span class="profile-tag" id="profile-tag">—</span>
+          <div class="profile-editor">
+            <div class="profile-avatar-row">
+              <div class="profile-avatar-circle">
+                <img id="profile-avatar-img" alt="Аватар" hidden />
+                <span id="profile-avatar-fallback">A</span>
+              </div>
+              <div class="profile-avatar-meta">
+                <input type="file" id="profile-avatar-input" accept="image/*" hidden />
+                <button type="button" class="btn btn-secondary btn-small" id="profile-avatar-btn">
+                  Сменить аватар
+                </button>
+                <span class="profile-cooldown" id="profile-avatar-cooldown"></span>
+              </div>
             </div>
-          </div>
 
-          <p class="dialog-sub" data-i18n="dialog.profileNote">
-            Аккаунт подключён и готов к запуску игры.
-          </p>
+            <div class="profile-field">
+              <label for="profile-nick-input">Никнейм</label>
+              <div class="profile-field-row">
+                <input type="text" id="profile-nick-input" maxlength="24" placeholder="Никнейм" />
+                <button type="button" class="btn btn-primary btn-small" id="profile-nick-save">
+                  Сохранить
+                </button>
+              </div>
+              <span class="profile-cooldown" id="profile-nick-cooldown"></span>
+            </div>
+
+            <div class="profile-field">
+              <label for="profile-bio-input">Описание</label>
+              <textarea
+                id="profile-bio-input"
+                class="profile-textarea"
+                maxlength="160"
+                rows="3"
+                placeholder="Расскажи о себе..."
+              ></textarea>
+              <div class="profile-field-actions">
+                <span class="profile-cooldown" id="profile-bio-cooldown"></span>
+                <button type="button" class="btn btn-primary btn-small" id="profile-bio-save">
+                  Сохранить
+                </button>
+              </div>
+            </div>
+
+            <p class="profile-status" id="profile-status" role="status"></p>
+          </div>
 
           <button type="button" class="btn btn-logout" id="logout-btn" data-i18n="dialog.logoutBtn">
             Выйти из аккаунта
