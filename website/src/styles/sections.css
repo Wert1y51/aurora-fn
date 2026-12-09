@@ -114,9 +114,9 @@
 }
 
 .hero-orb-wrap {
-  width: min(460px, 78vw);
+  width: min(580px, 86vw);
   aspect-ratio: 1 / 1;
-  margin: 0 auto -36px;
+  margin: 0 auto -42px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -130,15 +130,15 @@
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000000 50%,
-    rgba(0, 0, 0, 0.82) 60%,
-    transparent 73%
+    #000000 54%,
+    rgba(0, 0, 0, 0.84) 68%,
+    transparent 86%
   );
   mask-image: radial-gradient(
     circle at center,
-    #000000 50%,
-    rgba(0, 0, 0, 0.82) 60%,
-    transparent 73%
+    #000000 54%,
+    rgba(0, 0, 0, 0.84) 68%,
+    transparent 86%
   );
 }
 
@@ -294,29 +294,39 @@
 }
 
 .sx-asset-rift-hero {
-  top: 9%;
-  left: 2%;
-  width: min(250px, 24vw);
-  opacity: 0.72;
+  top: 6%;
+  left: 1%;
+  width: min(310px, 27vw);
+  opacity: 0.78;
+  filter: drop-shadow(0 0 22px rgba(92, 230, 255, 0.25));
   animation: sxRiftPulse 7s ease-in-out infinite;
 }
 
 .sx-asset-meteor-hero {
-  top: 2%;
-  right: -3%;
-  width: min(460px, 42vw);
-  opacity: 0.88;
-  filter: drop-shadow(0 0 28px rgba(255, 130, 50, 0.22));
+  top: 5%;
+  right: -2%;
+  width: min(440px, 38vw);
+  opacity: 0.92;
+  filter: drop-shadow(0 0 28px rgba(255, 130, 50, 0.24));
   animation: sxFloatSlow 9.5s ease-in-out infinite;
 }
 
-.sx-asset-meteor-pod {
-  top: 40px;
-  right: 2%;
-  width: min(280px, 24vw);
-  opacity: 0.56;
-  filter: drop-shadow(0 0 24px rgba(255, 140, 60, 0.18));
+.sx-asset-meteor-about {
+  bottom: -6%;
+  left: -4%;
+  width: min(380px, 32vw);
+  opacity: 0.44;
+  filter: drop-shadow(0 0 24px rgba(255, 130, 50, 0.16));
   animation: sxFloatSlow 11s ease-in-out infinite reverse;
+}
+
+.sx-asset-rift-about {
+  top: 6%;
+  right: 2%;
+  width: min(250px, 22vw);
+  opacity: 0.42;
+  transform: rotate(18deg);
+  animation: sxRiftPulseAlt 8.5s ease-in-out infinite;
 }
 
 @keyframes sxFloatSlow {
@@ -338,6 +348,18 @@
   50% {
     transform: scale(1.04);
     opacity: 0.82;
+  }
+}
+
+@keyframes sxRiftPulseAlt {
+  0%,
+  100% {
+    transform: rotate(18deg) scale(0.97);
+    opacity: 0.3;
+  }
+  50% {
+    transform: rotate(18deg) scale(1.04);
+    opacity: 0.5;
   }
 }
 
@@ -394,18 +416,23 @@
 
 @media (max-width: 780px) {
   .sx-asset-rift-hero {
-    width: 140px;
-    opacity: 0.45;
+    width: 170px;
+    opacity: 0.48;
   }
 
   .sx-asset-meteor-hero {
-    width: 240px;
-    opacity: 0.55;
+    width: 220px;
+    opacity: 0.58;
   }
 
-  .sx-asset-meteor-pod {
-    width: 170px;
-    opacity: 0.32;
+  .sx-asset-meteor-about {
+    width: 200px;
+    opacity: 0.24;
+  }
+
+  .sx-asset-rift-about {
+    width: 140px;
+    opacity: 0.26;
   }
 }
 

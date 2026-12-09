@@ -16,9 +16,9 @@
 
   /* Season X accents */
   --sx-cyan: #5ce6ff;
-  --sx-violet: #a77bff;
+  --sx-violet: #c084fc;
   --sx-amber: #ff9b54;
-  --sx-line-accent: linear-gradient(90deg, #5ce6ff, #a77bff);
+  --sx-line-accent: linear-gradient(90deg, #5ce6ff 0%, #c084fc 55%, #f472b6 100%);
 
   /* Typography */
   --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;
