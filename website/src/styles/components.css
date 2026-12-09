@@ -1,4 +1,4 @@
-/* Minimalist Monochrome Buttons */
+/* Zero Point Ribbon-Themed Minimalist Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -15,8 +15,10 @@
   white-space: nowrap;
   transition:
     transform var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
@@ -29,29 +31,37 @@
   cursor: not-allowed;
 }
 
-/* Primary Hero Download CTA — crisp solid white */
+/* Primary Hero Download CTA — crisp solid white with cyan-magenta silk halo */
 .btn-download {
   background: #ffffff;
-  color: #000000;
+  color: #03050c;
   font-weight: 600;
 }
 
 .btn-download:hover {
-  background: #f0fbff;
-  box-shadow: 0 0 28px rgba(92, 230, 255, 0.24);
+  background: #ffffff;
+  box-shadow:
+    -8px 0 26px rgba(94, 231, 255, 0.28),
+    8px 0 26px rgba(244, 102, 230, 0.28);
   transform: translateY(-1px);
 }
 
-/* Secondary Ghost Outline */
+/* Secondary Ghost Outline — razor-thin cyan -> violet -> magenta ribbon border */
 .btn-secondary {
-  background: transparent;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#03050c, #03050c) padding-box,
+    var(--sx-ribbon-soft) border-box;
   color: #ffffff;
-  border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  background: rgba(92, 230, 255, 0.06);
-  border-color: rgba(92, 230, 255, 0.55);
+  background:
+    linear-gradient(#090d1b, #090d1b) padding-box,
+    var(--sx-ribbon) border-box;
+  box-shadow:
+    -6px 0 20px rgba(94, 231, 255, 0.16),
+    6px 0 20px rgba(244, 102, 230, 0.16);
   transform: translateY(-1px);
 }
 
@@ -60,26 +70,33 @@
   min-height: 34px;
   padding: 0 16px;
   font-size: 0.84rem;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.88);
-  border-color: var(--line-strong);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#03050c, #03050c) padding-box,
+    var(--sx-ribbon-soft) border-box;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .btn-header:hover {
-  border-color: rgba(92, 230, 255, 0.55);
+  background:
+    linear-gradient(#090d1b, #090d1b) padding-box,
+    var(--sx-ribbon) border-box;
   color: #ffffff;
 }
 
-/* Monochrome Modal Submit Button */
+/* Modal Submit Button */
 .btn-primary {
   background: #ffffff;
-  color: #000000;
+  color: #03050c;
   font-weight: 600;
   width: 100%;
 }
 
 .btn-primary:hover {
-  background: #e8eaed;
+  background: #ffffff;
+  box-shadow:
+    -6px 0 22px rgba(94, 231, 255, 0.25),
+    6px 0 22px rgba(244, 102, 230, 0.25);
   transform: translateY(-1px);
 }
 
@@ -95,44 +112,6 @@
   transform: translateY(-1px);
 }
 
-/* Clean Architectural Editorial Block */
-.editorial-block {
-  position: relative;
-  padding: 26px 0 8px;
-  border-top: 1px solid var(--line);
-  transition: border-color var(--duration-med) var(--ease-out);
-}
-
-.editorial-block:hover {
-  border-top-color: rgba(92, 230, 255, 0.45);
-}
-
-.editorial-index {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  color: var(--sx-cyan);
-  opacity: 0.78;
-  margin-bottom: 16px;
-}
-
-.editorial-title {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.editorial-body {
-  margin: 0;
-  color: var(--ink-secondary);
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
 /* Minimal Scroll-to-Top Button */
 .scroll-top-btn {
   position: fixed;
@@ -141,8 +120,10 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: #000000;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#03050c, #03050c) padding-box,
+    var(--sx-ribbon-soft) border-box;
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -154,8 +135,8 @@
   transition:
     opacity 280ms var(--ease-out),
     transform 280ms var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    box-shadow var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 
 .scroll-top-btn.is-shown {
@@ -165,21 +146,29 @@
 }
 
 .scroll-top-btn:hover {
-  border-color: rgba(92, 230, 255, 0.5);
-  background: #0d1220;
-  box-shadow: 0 0 18px rgba(92, 230, 255, 0.16);
+  background:
+    linear-gradient(#0b1020, #0b1020) padding-box,
+    var(--sx-ribbon) border-box;
+  box-shadow:
+    -4px 0 18px rgba(94, 231, 255, 0.22),
+    4px 0 18px rgba(244, 102, 230, 0.22);
   transform: translate3d(0, -2px, 0) scale(1.03);
 }
 
-/* Clean Monochrome Modal Dialogs */
+/* Clean Ribbon-Bordered Modal Dialogs */
 dialog.aurora-dialog {
   width: min(440px, calc(100vw - 32px));
   padding: 0;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   border-radius: 18px;
-  background: var(--surface);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--sx-ribbon-soft) border-box;
   color: var(--ink);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.88),
+    -12px 0 40px rgba(94, 231, 255, 0.08),
+    12px 0 40px rgba(244, 102, 230, 0.08);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   transition:
@@ -266,7 +255,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 .dialog-close:hover {
-  border-color: var(--ink);
+  border-color: var(--sx-cyan);
   color: var(--ink);
 }
 
@@ -305,7 +294,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .dl-step-num {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: var(--ink-muted);
+  color: var(--sx-cyan);
   padding-top: 2px;
 }
 
@@ -328,7 +317,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #000000;
+  background: #03050c;
   color: var(--ink);
   font-size: 0.92rem;
   transition: border-color var(--duration-fast) var(--ease-out);
@@ -336,7 +325,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 
 .field input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--sx-cyan);
 }
 
 .dialog-divider {
@@ -353,14 +342,14 @@ dialog.aurora-dialog[data-closing]::backdrop {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--line);
+  background: var(--sx-ribbon-fade);
 }
 
 .auth-error {
   min-height: 20px;
   margin: 6px 0 12px;
   font-size: 0.84rem;
-  color: #f87171;
+  color: #f472b6;
 }
 
 .dialog-note {
