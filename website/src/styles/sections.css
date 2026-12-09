@@ -16,7 +16,7 @@
 }
 
 .site-header.is-scrolled {
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(3, 4, 10, 0.88);
   border-bottom-color: var(--line);
 }
 
@@ -73,7 +73,7 @@
   bottom: 0;
   width: 100%;
   height: 1px;
-  background: #ffffff;
+  background: var(--sx-line-accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 280ms var(--ease-smooth);
@@ -196,7 +196,8 @@
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--sx-cyan);
+  opacity: 0.82;
 }
 
 .section-title {
@@ -257,7 +258,7 @@
 }
 
 .spec-row:hover {
-  border-top-color: rgba(255, 255, 255, 0.32);
+  border-top-color: rgba(92, 230, 255, 0.45);
 }
 
 .spec-value {
