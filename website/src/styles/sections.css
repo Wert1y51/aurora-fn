@@ -114,9 +114,9 @@
 }
 
 .hero-orb-wrap {
-  width: min(580px, 86vw);
+  width: min(680px, 92vw);
   aspect-ratio: 1 / 1;
-  margin: 0 auto -42px;
+  margin: -12px auto -72px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -130,15 +130,15 @@
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000000 54%,
-    rgba(0, 0, 0, 0.84) 68%,
-    transparent 86%
+    #000000 68%,
+    rgba(0, 0, 0, 0.72) 84%,
+    transparent 100%
   );
   mask-image: radial-gradient(
     circle at center,
-    #000000 54%,
-    rgba(0, 0, 0, 0.84) 68%,
-    transparent 86%
+    #000000 68%,
+    rgba(0, 0, 0, 0.72) 84%,
+    transparent 100%
   );
 }
 
