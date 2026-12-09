@@ -170,15 +170,25 @@
   transform: translate3d(0, -2px, 0) scale(1.03);
 }
 
-/* Clean Monochrome Modal Dialogs */
+/* Glossy Translucent Glass Modal Dialogs */
 dialog.aurora-dialog {
-  width: min(440px, calc(100vw - 32px));
+  width: min(460px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 18px;
-  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  background: linear-gradient(
+    155deg,
+    rgba(24, 26, 34, 0.72) 0%,
+    rgba(10, 11, 16, 0.84) 100%
+  );
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
   color: var(--ink);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 32px 84px rgba(0, 0, 0, 0.78);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   transition:
@@ -206,7 +216,9 @@ dialog.aurora-dialog[data-closing] {
 }
 
 dialog.aurora-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   transition:
     opacity 240ms var(--ease-out),
@@ -391,25 +403,29 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 
-/* Profile Editor inside Modal */
+/* Profile Editor inside Glass Modal */
 .profile-editor {
   display: grid;
-  gap: 18px;
-  margin: 8px 0 22px;
+  gap: 16px;
+  margin: 12px 0 20px;
 }
 
 .profile-avatar-row {
   display: flex;
   align-items: center;
   gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .profile-avatar-circle {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: #0b0c10;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -418,6 +434,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
   font-size: 1.35rem;
   font-weight: 600;
   color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 .profile-avatar-circle img {
@@ -438,28 +455,33 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 .profile-field label {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .profile-field-row {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
   align-items: center;
 }
 
 .profile-field-row input,
 .profile-textarea {
+  box-sizing: border-box;
   width: 100%;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #000000;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.9rem;
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 
 .profile-field-row input {
@@ -475,7 +497,8 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .profile-field-row input:focus,
 .profile-textarea:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.065);
 }
 
 .profile-field-row input:disabled,
@@ -489,26 +512,31 @@ dialog.aurora-dialog[data-closing]::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 2px;
 }
 
-.btn-small {
-  min-height: 38px;
-  padding: 0 16px;
+.aurora-dialog .btn-small {
+  width: auto;
+  min-width: 112px;
+  min-height: 40px;
+  padding: 0 18px;
   font-size: 0.82rem;
-  border-radius: 10px;
+  border-radius: 999px;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
-.btn-small:disabled {
+.aurora-dialog .btn-small:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
 }
 
 .profile-cooldown {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--ink-muted);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .profile-status {
