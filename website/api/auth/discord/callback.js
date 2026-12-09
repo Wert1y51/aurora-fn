@@ -4,7 +4,7 @@ export default async function handler(req, res) {
     return res.redirect(302, '/?auth_error=missing_code');
   }
 
-  const clientId = process.env.DISCORD_CLIENT_ID || '1500194927521038439';
+  const clientId = process.env.DISCORD_CLIENT_ID || '1580194927521038439';
   const clientSecret = process.env.DISCORD_CLIENT_SECRET;
   const redirectUri =
     process.env.DISCORD_REDIRECT_URI ||

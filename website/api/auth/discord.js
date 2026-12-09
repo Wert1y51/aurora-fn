@@ -1,5 +1,5 @@
 export default function handler(req, res) {
-  const clientId = process.env.DISCORD_CLIENT_ID || '1500194927521038439';
+  const clientId = process.env.DISCORD_CLIENT_ID || '1580194927521038439';
   const redirectUri =
     process.env.DISCORD_REDIRECT_URI ||
     'https://aurora-fn-bice.vercel.app/api/auth/discord/callback';
