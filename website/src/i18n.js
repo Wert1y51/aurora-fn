@@ -33,7 +33,7 @@ const DICT = {
     'faq.q1': 'Как войти в игровой профиль?',
     'faq.a1': 'Вход выполняется только через Discord-аккаунт на сайте или в лаунчере.',
     'faq.q2': 'Какие режимы сейчас открыты?',
-    'faq.a2': 'Доступны режимы Solo Light Game Arena и Duo Light Game Arena.',
+    'faq.a2': 'Доступны режимы Solo Late Game Arena и Duo Late Game Arena.',
     'faq.q3': 'Официальный статус и авторские права',
     'faq.a3':
       'Aurora FN является независимым некоммерческим проектом сообщества и не связан с Epic Games, Inc. или игрой Fortnite, не спонсируется и не одобрен ими. Часть используемых материалов является товарными знаками и/или объектами авторского права, принадлежащими Epic Games, Inc. Все права сохранены за их правообладателями.',
@@ -94,7 +94,7 @@ const DICT = {
     'faq.q1': 'How do I sign in?',
     'faq.a1': 'Sign-in is exclusively through your Discord account on the website or launcher.',
     'faq.q2': 'Which game modes are available?',
-    'faq.a2': 'Solo Light Game Arena and Duo Light Game Arena are currently live.',
+    'faq.a2': 'Solo Late Game Arena and Duo Late Game Arena are currently live.',
     'faq.q3': 'Official status & copyright notice',
     'faq.a3':
       'Aurora FN is an independent, non-commercial community project and is not affiliated with, sponsored by, or endorsed by Epic Games, Inc. or Fortnite. Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by their respective owners.',

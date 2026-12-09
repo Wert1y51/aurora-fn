@@ -215,12 +215,12 @@
               <div class="modes-showcase">
                 <div class="mode-glass-card" data-reveal style="--reveal-delay: 80ms">
                   <span class="mode-glass-name notranslate" translate="no">
-                    Solo Light Game Arena
+                    Solo Late Game Arena
                   </span>
                 </div>
                 <div class="mode-glass-card" data-reveal style="--reveal-delay: 160ms">
                   <span class="mode-glass-name notranslate" translate="no">
-                    Duo Light Game Arena
+                    Duo Late Game Arena
                   </span>
                 </div>
               </div>
@@ -259,7 +259,7 @@
               <div class="faq-panel">
                 <div class="faq-panel-inner">
                   <p class="faq-a" data-i18n="faq.a2">
-                    Доступны режимы Solo Light Game Arena и Duo Light Game Arena.
+                    Доступны режимы Solo Late Game Arena и Duo Late Game Arena.
                   </p>
                 </div>
               </div>
@@ -388,6 +388,11 @@
           </li>
         </ol>
 
+        <div class="dl-ready-box" id="dl-ready-box" hidden>
+          <span class="dl-ready-dot" aria-hidden="true"></span>
+          <span id="dl-ready-text"></span>
+        </div>
+
         <button
           type="button"
           class="btn btn-primary"
@@ -446,49 +451,65 @@
           </div>
 
           <div class="profile-editor">
-            <div class="profile-avatar-row">
-              <div class="profile-avatar-circle">
+            <div class="profile-hero">
+              <button
+                type="button"
+                class="profile-avatar-circle profile-avatar-trigger"
+                id="profile-avatar-trigger"
+                aria-label="Сменить аватар"
+              >
                 <img id="profile-avatar-img" alt="Аватар" hidden />
                 <span id="profile-avatar-fallback">A</span>
-              </div>
-              <div class="profile-avatar-meta">
-                <input type="file" id="profile-avatar-input" accept="image/*" hidden />
-                <button type="button" class="btn btn-secondary btn-small" id="profile-avatar-btn">
-                  Сменить аватар
-                </button>
-                <span class="profile-cooldown" id="profile-avatar-cooldown"></span>
+              </button>
+              <div class="profile-hero-info">
+                <div class="profile-hero-name-row">
+                  <span class="profile-display-name" id="profile-display-name">—</span>
+                  <span class="profile-badge">Discord</span>
+                </div>
+                <div class="profile-hero-actions">
+                  <input type="file" id="profile-avatar-input" accept="image/*" hidden />
+                  <button type="button" class="btn btn-secondary btn-small" id="profile-avatar-btn">
+                    Сменить аватар
+                  </button>
+                  <span class="profile-cooldown" id="profile-avatar-cooldown"></span>
+                </div>
               </div>
             </div>
 
+            <div class="profile-divider" aria-hidden="true"></div>
+
             <div class="profile-field">
-              <label for="profile-nick-input">Никнейм</label>
+              <div class="profile-label-row">
+                <label for="profile-nick-input">Никнейм</label>
+                <span class="profile-cooldown" id="profile-nick-cooldown"></span>
+              </div>
               <div class="profile-field-row">
                 <input type="text" id="profile-nick-input" maxlength="24" placeholder="Никнейм" />
                 <button type="button" class="btn btn-primary btn-small" id="profile-nick-save">
                   Сохранить
                 </button>
               </div>
-              <span class="profile-cooldown" id="profile-nick-cooldown"></span>
             </div>
 
             <div class="profile-field">
-              <label for="profile-bio-input">Описание</label>
+              <div class="profile-label-row">
+                <label for="profile-bio-input">Описание</label>
+                <span class="profile-cooldown" id="profile-bio-cooldown"></span>
+              </div>
               <textarea
                 id="profile-bio-input"
                 class="profile-textarea"
                 maxlength="160"
-                rows="3"
+                rows="2"
                 placeholder="Расскажи о себе..."
               ></textarea>
-              <div class="profile-field-actions">
-                <span class="profile-cooldown" id="profile-bio-cooldown"></span>
+              <div class="profile-bio-footer">
+                <p class="profile-status" id="profile-status" role="status"></p>
                 <button type="button" class="btn btn-primary btn-small" id="profile-bio-save">
                   Сохранить
                 </button>
               </div>
             </div>
-
-            <p class="profile-status" id="profile-status" role="status"></p>
           </div>
 
           <button type="button" class="btn btn-logout" id="logout-btn" data-i18n="dialog.logoutBtn">

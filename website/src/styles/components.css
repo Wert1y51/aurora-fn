@@ -122,13 +122,15 @@
 /* Subtle Logout Button in Active Profile Modal */
 .btn-logout {
   width: 100%;
+  min-height: 40px;
   background: transparent;
-  color: var(--ink-secondary);
-  border-color: var(--line-strong);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.85rem;
 }
 
 .btn-logout:hover {
-  border-color: rgba(255, 255, 255, 0.48);
+  border-color: rgba(255, 255, 255, 0.34);
   color: #ffffff;
   background: rgba(255, 255, 255, 0.04);
 }
@@ -170,25 +172,21 @@
   transform: translate3d(0, -2px, 0) scale(1.03);
 }
 
-/* Glossy Translucent Glass Modal Dialogs */
+/* Fully Transparent Frosted Glass Modal Dialogs */
 dialog.aurora-dialog {
   width: min(460px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
   overflow: hidden;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 22px;
-  background: linear-gradient(
-    155deg,
-    rgba(24, 26, 34, 0.72) 0%,
-    rgba(10, 11, 16, 0.84) 100%
-  );
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
   color: var(--ink);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 32px 84px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 32px 90px rgba(0, 0, 0, 0.62);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   transition:
@@ -216,9 +214,9 @@ dialog.aurora-dialog[data-closing] {
 }
 
 dialog.aurora-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.62);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.46);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   opacity: 0;
   transition:
     opacity 240ms var(--ease-out),
@@ -403,38 +401,74 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 
-/* Profile Editor inside Glass Modal */
+/* Download Launcher Signed-In Readiness Banner */
+.dl-ready-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.dl-ready-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.75);
+  flex-shrink: 0;
+}
+
+/* Transparent Editorial Profile Editor inside Modal */
 .profile-editor {
   display: grid;
   gap: 16px;
-  margin: 12px 0 20px;
+  margin: 10px 0 18px;
 }
 
-.profile-avatar-row {
+.profile-hero {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .profile-avatar-circle {
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
+  padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 600;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.profile-avatar-trigger {
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.profile-avatar-trigger:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.03);
+}
+
+.profile-avatar-trigger:disabled {
+  cursor: default;
 }
 
 .profile-avatar-circle img {
@@ -443,10 +477,59 @@ dialog.aurora-dialog[data-closing]::backdrop {
   object-fit: cover;
 }
 
-.profile-avatar-meta {
+.profile-hero-info {
+  min-width: 0;
   display: grid;
-  gap: 6px;
-  justify-items: start;
+  gap: 10px;
+}
+
+.profile-hero-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.profile-display-name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+
+.profile-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent 100%
+  );
 }
 
 .profile-field {
@@ -454,10 +537,17 @@ dialog.aurora-dialog[data-closing]::backdrop {
   gap: 8px;
 }
 
-.profile-field label {
+.profile-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-label-row label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .profile-field-row {
@@ -474,8 +564,8 @@ dialog.aurora-dialog[data-closing]::backdrop {
   min-width: 0;
   padding: 11px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.9rem;
@@ -498,7 +588,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .profile-textarea:focus {
   outline: none;
   border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(255, 255, 255, 0.065);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .profile-field-row input:disabled,
@@ -507,7 +597,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
   cursor: not-allowed;
 }
 
-.profile-field-actions {
+.profile-bio-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -517,10 +607,10 @@ dialog.aurora-dialog[data-closing]::backdrop {
 
 .aurora-dialog .btn-small {
   width: auto;
-  min-width: 112px;
-  min-height: 40px;
-  padding: 0 18px;
-  font-size: 0.82rem;
+  min-width: 104px;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 0.8rem;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -535,13 +625,13 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .profile-cooldown {
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: rgba(255, 255, 255, 0.45);
 }
 
 .profile-status {
   min-height: 18px;
   margin: 0;
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.74);
 }

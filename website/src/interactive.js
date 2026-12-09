@@ -85,8 +85,14 @@ export function renderProfile() {
 
   const avatarImg = document.getElementById('profile-avatar-img');
   const avatarFallback = document.getElementById('profile-avatar-fallback');
+  const avatarTrigger = document.getElementById('profile-avatar-trigger');
   const avatarBtn = document.getElementById('profile-avatar-btn');
   const avatarCooldown = document.getElementById('profile-avatar-cooldown');
+  const profileDisplayName = document.getElementById('profile-display-name');
+
+  const dlOpenAuthBtn = document.getElementById('dl-open-auth-btn');
+  const dlReadyBox = document.getElementById('dl-ready-box');
+  const dlReadyText = document.getElementById('dl-ready-text');
 
   const nickInput = document.getElementById('profile-nick-input');
   const nickSave = document.getElementById('profile-nick-save');
@@ -99,8 +105,15 @@ export function renderProfile() {
   if (profile) {
     if (headerBtn) headerBtn.textContent = profile.name;
     if (heroAuthBtn) heroAuthBtn.textContent = profile.name;
+    if (profileDisplayName) profileDisplayName.textContent = profile.name;
     if (guestView) guestView.hidden = true;
     if (profileView) profileView.hidden = false;
+
+    if (dlOpenAuthBtn) dlOpenAuthBtn.hidden = true;
+    if (dlReadyBox) dlReadyBox.hidden = false;
+    if (dlReadyText) {
+      dlReadyText.textContent = `Вы вошли как ${profile.name} — можно запускать лаунчер`;
+    }
 
     if (avatarImg && avatarFallback) {
       if (profile.avatar) {
@@ -123,6 +136,7 @@ export function renderProfile() {
     const bioLeft = (profile.bioChangedAt || 0) + DAY_MS - now;
 
     if (avatarBtn) avatarBtn.disabled = avatarLeft > 0;
+    if (avatarTrigger) avatarTrigger.disabled = avatarLeft > 0;
     if (avatarCooldown) {
       avatarCooldown.textContent = avatarLeft > 0 ? formatRemaining(avatarLeft) : 'Раз в неделю';
     }
@@ -143,6 +157,8 @@ export function renderProfile() {
     if (heroAuthBtn) heroAuthBtn.textContent = t('hero.auth');
     if (guestView) guestView.hidden = false;
     if (profileView) profileView.hidden = true;
+    if (dlOpenAuthBtn) dlOpenAuthBtn.hidden = false;
+    if (dlReadyBox) dlReadyBox.hidden = true;
   }
 }
 
@@ -190,6 +206,7 @@ export function initInteractive() {
   const logoutBtn = document.getElementById('logout-btn');
 
   const avatarInput = document.getElementById('profile-avatar-input');
+  const avatarTrigger = document.getElementById('profile-avatar-trigger');
   const avatarBtn = document.getElementById('profile-avatar-btn');
   const nickInput = document.getElementById('profile-nick-input');
   const nickSave = document.getElementById('profile-nick-save');
@@ -220,9 +237,14 @@ export function initInteractive() {
     openAuthOrRedirect();
   });
 
-  avatarBtn?.addEventListener('click', () => {
+  const openAvatarPicker = () => {
+    const profile = loadProfile();
+    if (!profile || (profile.avatarChangedAt || 0) + WEEK_MS > Date.now()) return;
     avatarInput?.click();
-  });
+  };
+
+  avatarBtn?.addEventListener('click', openAvatarPicker);
+  avatarTrigger?.addEventListener('click', openAvatarPicker);
 
   avatarInput?.addEventListener('change', async () => {
     const file = avatarInput.files?.[0];
