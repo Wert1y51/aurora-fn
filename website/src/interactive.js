@@ -50,6 +50,33 @@ export function renderProfile() {
 }
 
 export function initInteractive() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const discordUserParam = urlParams.get('discord_user');
+  if (discordUserParam) {
+    try {
+      const base64 = discordUserParam.replace(/-/g, '+').replace(/_/g, '/');
+      const json = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map((c) => `%${(`00${c.charCodeAt(0).toString(16)}`).slice(-2)}`)
+          .join('')
+      );
+      const parsed = JSON.parse(json);
+      if (parsed?.name) {
+        saveProfile({
+          name: String(parsed.name).slice(0, 32),
+          provider: 'discord',
+          tag: parsed.tag || '#0000',
+          id: parsed.id,
+        });
+      }
+    } catch {
+      // Ignore malformed callback payload
+    }
+    window.history.replaceState({}, '', window.location.pathname);
+    renderProfile();
+  }
+
   const authDialog = document.getElementById('auth-dialog');
   const dlDialog = document.getElementById('download-dialog');
   const dlOpenAuthBtn = document.getElementById('dl-open-auth-btn');
@@ -71,43 +98,9 @@ export function initInteractive() {
     closeTopLayer(authDialog);
   });
 
-  const handleDiscordLogin = async () => {
-    const cleanNick = (nickInput?.value || 'ZeroFrost').trim().slice(0, 20) || 'ZeroFrost';
+  const handleDiscordLogin = () => {
     if (discordBtn) discordBtn.disabled = true;
-
-    let profile = {
-      name: cleanNick,
-      provider: 'discord',
-      tag: `#SX-${String(Math.floor(1000 + Math.random() * 8999))}`,
-    };
-
-    try {
-      const res = await fetch(`${API_BASE}/api/auth/discord`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname: cleanNick }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.user) {
-          profile = {
-            name: data.user.name,
-            provider: 'discord',
-            tag: data.user.tag,
-            token: data.token,
-          };
-        }
-      }
-    } catch {
-      // Offline fallback profile
-    } finally {
-      if (discordBtn) discordBtn.disabled = false;
-    }
-
-    saveProfile(profile);
-    if (errorEl) errorEl.textContent = '';
-    renderProfile();
-    closeTopLayer(authDialog);
+    window.location.href = '/api/auth/discord';
   };
 
   discordForm?.addEventListener('submit', (e) => {
