@@ -17,21 +17,22 @@
     html[data-theme="oled"] {
       color-scheme: dark;
       --bg-app: #000000;
-      --bg-ambient-a: rgba(255, 255, 255, 0.06);
-      --bg-ambient-b: rgba(148, 163, 184, 0.045);
+      --bg-ambient-a: rgba(255, 255, 255, 0.065);
+      --bg-ambient-b: rgba(148, 163, 184, 0.05);
       --bg-sidebar: rgba(7, 8, 11, 0.94);
       --bg-titlebar: rgba(0, 0, 0, 0.72);
-      --bg-card: linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      --bg-card: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
       --bg-card-solid: #0a0b0f;
-      --bg-card-hover: rgba(255, 255, 255, 0.075);
+      --bg-card-hover: rgba(255, 255, 255, 0.08);
       --bg-inset: rgba(255, 255, 255, 0.045);
       --bg-nav-hover: rgba(255, 255, 255, 0.06);
+      --spotlight: rgba(255, 255, 255, 0.09);
       --ink: #ffffff;
       --ink-secondary: #a1aab8;
       --ink-muted: #667085;
       --line: rgba(255, 255, 255, 0.1);
       --line-strong: rgba(255, 255, 255, 0.25);
-      --specular: rgba(255, 255, 255, 0.18);
+      --specular: rgba(255, 255, 255, 0.2);
       --btn-primary-bg: #ffffff;
       --btn-primary-ink: #000000;
       --btn-primary-hover: #e5e8ee;
@@ -41,8 +42,8 @@
     html[data-theme="nebula"] {
       color-scheme: dark;
       --bg-app: #05070e;
-      --bg-ambient-a: rgba(99, 102, 241, 0.16);
-      --bg-ambient-b: rgba(56, 189, 248, 0.11);
+      --bg-ambient-a: rgba(99, 102, 241, 0.18);
+      --bg-ambient-b: rgba(56, 189, 248, 0.12);
       --bg-sidebar: rgba(8, 11, 22, 0.92);
       --bg-titlebar: rgba(5, 7, 14, 0.74);
       --bg-card: linear-gradient(155deg, rgba(22, 29, 52, 0.72) 0%, rgba(10, 14, 28, 0.85) 100%);
@@ -50,6 +51,7 @@
       --bg-card-hover: rgba(30, 41, 72, 0.78);
       --bg-inset: rgba(148, 163, 184, 0.07);
       --bg-nav-hover: rgba(125, 211, 252, 0.08);
+      --spotlight: rgba(147, 197, 253, 0.12);
       --ink: #f8fafc;
       --ink-secondary: #cbd5e1;
       --ink-muted: #8292ab;
@@ -65,7 +67,7 @@
     html[data-theme="graphite"] {
       color-scheme: dark;
       --bg-app: #14161b;
-      --bg-ambient-a: rgba(255, 255, 255, 0.055);
+      --bg-ambient-a: rgba(255, 255, 255, 0.06);
       --bg-ambient-b: rgba(148, 163, 184, 0.05);
       --bg-sidebar: rgba(26, 28, 34, 0.94);
       --bg-titlebar: rgba(20, 22, 27, 0.82);
@@ -74,6 +76,7 @@
       --bg-card-hover: rgba(48, 52, 62, 0.96);
       --bg-inset: rgba(255, 255, 255, 0.055);
       --bg-nav-hover: rgba(255, 255, 255, 0.075);
+      --spotlight: rgba(255, 255, 255, 0.08);
       --ink: #fafafa;
       --ink-secondary: #d4d4d8;
       --ink-muted: #9ca3af;
@@ -98,6 +101,7 @@
       --bg-card-hover: #f4f5f7;
       --bg-inset: rgba(9, 9, 11, 0.04);
       --bg-nav-hover: rgba(9, 9, 11, 0.055);
+      --spotlight: rgba(15, 23, 42, 0.045);
       --ink: #09090b;
       --ink-secondary: #52525b;
       --ink-muted: #71717a;
@@ -122,6 +126,7 @@
       --bg-card-hover: #ffffff;
       --bg-inset: rgba(15, 23, 42, 0.048);
       --bg-nav-hover: rgba(15, 23, 42, 0.06);
+      --spotlight: rgba(14, 165, 233, 0.09);
       --ink: #0f172a;
       --ink-secondary: #475569;
       --ink-muted: #64748b;
@@ -146,6 +151,7 @@
       --bg-card-hover: #ffffff;
       --bg-inset: rgba(15, 23, 42, 0.055);
       --bg-nav-hover: rgba(15, 23, 42, 0.065);
+      --spotlight: rgba(15, 23, 42, 0.06);
       --ink: #111827;
       --ink-secondary: #4b5563;
       --ink-muted: #6b7280;
@@ -158,9 +164,7 @@
       --shadow-card: 0 16px 36px rgba(17, 24, 39, 0.09);
     }
 
-    html[data-sidebar="compact"] {
-      --sidebar-w: 76px;
-    }
+    html[data-sidebar="compact"] { --sidebar-w: 76px; }
 
     html[data-perf="true"] *,
     html[data-perf="true"] *::before,
@@ -178,10 +182,7 @@
       -webkit-backdrop-filter: none !important;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      user-select: none;
-    }
+    *, *::before, *::after { box-sizing: border-box; user-select: none; }
 
     html, body {
       margin: 0;
@@ -196,14 +197,7 @@
       transition: background 280ms var(--ease-smooth), color 280ms var(--ease-smooth);
     }
 
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+    #starfield { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
     /* ==================== SMOOTH BOOT VEIL ==================== */
     .boot-veil {
@@ -218,27 +212,13 @@
         var(--bg-app);
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.42s var(--ease-smooth), transform 0.5s var(--ease-spring);
+      transition: opacity 0.44s var(--ease-smooth), transform 0.52s var(--ease-spring);
       pointer-events: auto;
     }
-
-    .boot-veil.is-hidden {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-
-    .boot-veil-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      animation: bootPulse 1.2s ease-in-out infinite alternate;
-    }
-
+    .boot-veil.is-hidden { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .boot-veil-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: bootPulse 1.2s ease-in-out infinite alternate; }
     .boot-veil-logo { width: 46px; height: 46px; }
     .boot-veil-brand { font-size: 12px; font-weight: 800; letter-spacing: 0.34em; color: var(--ink); }
-
     @keyframes bootPulse {
       from { opacity: 0.7; transform: translate3d(0, 2px, 0) scale(0.98); }
       to { opacity: 1; transform: translate3d(0, -2px, 0) scale(1.02); }
@@ -279,51 +259,21 @@
       overflow: hidden;
     }
 
-    .sidebar-top {
-      display: flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 4px;
-      margin-bottom: 10px;
-    }
-
+    .sidebar-top { display: flex; align-items: center; height: 28px; padding: 0 4px; margin-bottom: 10px; }
     .traffic-lights { display: inline-flex; align-items: center; gap: 8px; }
 
     .tl-btn {
-      width: 12px;
-      height: 12px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 160ms var(--ease-spring);
+      width: 12px; height: 12px; padding: 0; border: none; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; transition: transform 160ms var(--ease-spring);
     }
-
-    .tl-btn svg {
-      width: 8px;
-      height: 8px;
-      stroke: rgba(0, 0, 0, 0.72);
-      stroke-width: 1.8;
-      fill: none;
-      opacity: 0;
-      transition: opacity 140ms;
-    }
-
+    .tl-btn svg { width: 8px; height: 8px; stroke: rgba(0, 0, 0, 0.72); stroke-width: 1.8; fill: none; opacity: 0; transition: opacity 140ms; }
     .traffic-lights:hover .tl-btn svg { opacity: 1; }
     .tl-btn:hover { transform: scale(1.1); }
     .tl-close { background: #ff5f57; }
     .tl-min { background: #febc2e; }
     .tl-max { background: #28c840; }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 8px 14px;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 12px; padding: 4px 8px 14px; }
     .brand-logo-svg { width: 30px; height: 30px; flex-shrink: 0; }
     .brand-meta { min-width: 0; overflow: hidden; }
     .brand-title { font-size: 0.96rem; font-weight: 800; letter-spacing: 0.14em; color: var(--ink); line-height: 1.1; }
@@ -332,29 +282,13 @@
     html[data-sidebar="compact"] .brand-row { justify-content: center; padding: 4px 0 14px; }
     html[data-sidebar="compact"] .brand-meta { display: none; }
 
-    .sidebar-nav {
-      position: relative;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-
+    .sidebar-nav { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; overflow-x: hidden; }
     .sidebar-nav::-webkit-scrollbar { width: 0; }
 
     .nav-active-pill {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--bg-card-hover);
-      border: 1px solid var(--line);
-      box-shadow: inset 0 1px 0 var(--specular);
-      pointer-events: none;
+      position: absolute; left: 0; right: 0; top: 0; height: 38px; border-radius: 11px;
+      background: var(--bg-card-hover); border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--specular); pointer-events: none;
       transition: transform 0.34s var(--ease-spring), height 0.25s var(--ease-spring), opacity 0.2s;
     }
 
@@ -362,120 +296,54 @@
     .nav-divider { height: 1px; margin: 6px 6px; background: var(--line); }
 
     .nav-item {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 11px;
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      cursor: pointer;
-      text-align: left;
+      position: relative; z-index: 1; width: 100%; height: 38px; padding: 0 12px; border-radius: 11px;
+      border: none; background: transparent; color: var(--ink-secondary); font-family: inherit;
+      font-size: 0.88rem; font-weight: 500; display: flex; align-items: center; gap: 11px;
+      cursor: pointer; text-align: left;
       transition: color 200ms var(--ease-smooth), background 200ms var(--ease-smooth);
     }
-
     .nav-item:hover { color: var(--ink); background: var(--bg-nav-hover); }
     .nav-item.is-active { color: var(--ink); font-weight: 600; }
     .nav-item.is-active:hover { background: transparent; }
 
     .nav-icon {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.85;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 17px; height: 17px; flex-shrink: 0; stroke: currentColor; fill: none;
+      stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
     }
 
     html[data-sidebar="compact"] .nav-item { justify-content: center; padding: 0; }
     html[data-sidebar="compact"] .nav-label { display: none; }
 
-    /* Bottom-Left Discord Profile Dock (Hana-style) */
-    .sidebar-profile-dock {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-    }
+    /* Bottom-Left Discord Profile Dock */
+    .sidebar-profile-dock { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 
     .sidebar-auth-card {
-      width: 100%;
-      padding: 10px 11px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
+      width: 100%; padding: 10px 11px; border-radius: 13px; border: 1px solid var(--line);
+      background: var(--bg-inset); color: var(--ink); display: flex; align-items: center; gap: 10px;
+      cursor: pointer; text-align: left; font-family: inherit;
       transition: border-color 200ms, background 200ms, transform 180ms var(--ease-spring);
     }
+    .sidebar-auth-card:hover { border-color: var(--line-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
 
-    .sidebar-auth-card:hover {
-      border-color: var(--line-strong);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-
-    .sidebar-auth-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: #5865f2;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
+    .sidebar-auth-icon { width: 32px; height: 32px; border-radius: 10px; background: #5865f2; color: #ffffff; display: grid; place-items: center; flex-shrink: 0; }
     .sidebar-auth-icon svg { width: 17px; height: 17px; }
     .sidebar-auth-copy { min-width: 0; flex: 1; display: grid; gap: 1px; }
     .sidebar-auth-title { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sidebar-auth-sub { font-size: 0.7rem; color: var(--ink-muted); }
 
     .sidebar-profile-card {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
+      width: 100%; padding: 8px 10px; border-radius: 13px; border: 1px solid var(--line);
+      background: var(--bg-inset); display: flex; align-items: center; gap: 10px; cursor: pointer;
       transition: border-color 200ms, background 200ms;
     }
-
     .sidebar-profile-card:hover { border-color: var(--line-strong); background: var(--bg-card-hover); }
 
     .avatar-ring {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-card-solid);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
+      position: relative; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid var(--line-strong); background: var(--bg-card-solid);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      font-size: 0.82rem; font-weight: 700; color: var(--ink);
     }
-
     .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
 
     .sidebar-profile-meta { min-width: 0; flex: 1; display: grid; gap: 1px; }
@@ -483,19 +351,10 @@
     .sidebar-profile-sub { font-size: 0.68rem; color: var(--ink-muted); }
 
     .sidebar-logout-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink-muted);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid transparent; background: transparent;
+      color: var(--ink-muted); display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
       transition: color 180ms, background 180ms;
     }
-
     .sidebar-logout-btn:hover { color: #ef4444; background: rgba(239, 68, 68, 0.12); }
     .sidebar-logout-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
 
@@ -506,83 +365,94 @@
     html[data-sidebar="compact"] .sidebar-profile-card { justify-content: center; padding: 8px; }
 
     /* ==================== WORKSPACE & TITLEBAR ==================== */
-    .workspace {
-      display: grid;
-      grid-template-rows: 60px minmax(0, 1fr);
-      min-width: 0;
-      height: 100%;
-    }
+    .workspace { display: grid; grid-template-rows: 60px auto minmax(0, 1fr); min-width: 0; height: 100%; }
 
     .titlebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 28px;
-      background: var(--bg-titlebar);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+      background: var(--bg-titlebar); border-bottom: 1px solid var(--line); backdrop-filter: blur(20px);
     }
-
     .titlebar-left { flex: 1; height: 100%; display: flex; align-items: center; gap: 12px; }
     .view-heading { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 
-    /* Top-right Discord Pill */
+    .official-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; border: 1px solid var(--line); background: var(--bg-inset);
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--ink-muted);
+    }
+    .official-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
+
     .discord-pill {
-      height: 36px;
-      padding: 0 14px 0 8px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg-card);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      cursor: pointer;
+      height: 36px; padding: 0 14px 0 8px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg-inset); color: var(--ink); font-family: inherit; font-size: 0.82rem; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
       transition: border-color 200ms var(--ease-smooth), background 200ms var(--ease-smooth), transform 200ms var(--ease-spring);
     }
-
     .discord-pill:hover { border-color: var(--line-strong); background: var(--bg-card-hover); transform: translateY(-1px); }
 
     .discord-pill-avatar {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #5865f2;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      font-size: 0.7rem;
-      font-weight: 700;
-      flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 50%; background: #5865f2; color: #ffffff;
+      display: grid; place-items: center; overflow: hidden; font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
     }
-
     .discord-pill-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .discord-pill-avatar svg { width: 13px; height: 13px; }
 
-    /* ==================== VIEWS STAGE ==================== */
+    /* ==================== LIVE UPDATE BANNER ==================== */
+    .update-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-inset);
+      backdrop-filter: blur(20px);
+    }
+    .update-banner.is-visible { display: flex; }
+    .update-banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .update-badge {
+      padding: 3px 9px; border-radius: 999px; background: var(--btn-primary-bg); color: var(--btn-primary-ink);
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+    }
+    .update-banner-text { font-size: 0.84rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .update-banner-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    /* ==================== VIEWS STAGE & CASCADE ANIMATIONS ==================== */
     .views-stage { padding: 24px 36px 36px; overflow-y: auto; height: 100%; }
     .views-stage::-webkit-scrollbar { width: 6px; }
     .views-stage::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
 
-    .tab-panel { display: none; animation: fadeUp 320ms var(--ease-spring); }
+    .tab-panel { display: none; }
     .tab-panel.is-active { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .tab-panel.is-active .stagger {
+      animation: cardCascade 440ms var(--ease-spring) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
     }
 
-    /* HOME TAB: Hero + Richer Season X Live Bento & News */
-    .home-stack { display: grid; gap: 22px; max-width: 960px; }
+    @keyframes cardCascade {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Interactive Cursor Spotlight Cards */
+    .spotlight-card { position: relative; overflow: hidden; }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 60%);
+      opacity: 0;
+      transition: opacity 260ms var(--ease-smooth);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    /* HOME TAB */
+    .home-stack { display: grid; gap: 20px; max-width: 960px; }
 
     .home-hero-card {
-      position: relative;
-      overflow: hidden;
-      padding: 28px 34px;
+      padding: 30px 36px;
       border-radius: 22px;
       background: var(--bg-card);
       border: 1px solid var(--line);
@@ -594,300 +464,166 @@
     }
 
     .home-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-    .home-title { margin: 0; font-size: clamp(2.9rem, 5.2vw, 4.1rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; color: var(--ink); }
+    .home-title { margin: 0; font-size: clamp(2.9rem, 5.2vw, 4.2rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; color: var(--ink); }
     .home-sub { margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.88rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-secondary); }
 
     .btn {
-      height: 46px;
-      padding: 0 28px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: 1px solid transparent;
+      position: relative; overflow: hidden; height: 46px; padding: 0 28px; border-radius: 999px;
+      font-family: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent;
       transition: transform 220ms var(--ease-spring), background 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth);
     }
-
     .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-ink); }
+    .btn-primary::after {
+      content: ''; position: absolute; top: -50%; left: -100%; width: 55%; height: 200%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-20deg); transition: left 620ms var(--ease-smooth); pointer-events: none;
+    }
     .btn-primary:hover { background: var(--btn-primary-hover); transform: translateY(-1px); }
+    .btn-primary:hover::after { left: 140%; }
     .btn-secondary { background: var(--bg-inset); color: var(--ink); border-color: var(--line); }
     .btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--line-strong); }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      font-size: 0.78rem;
-      color: var(--ink-secondary);
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg-inset); font-size: 0.78rem; color: var(--ink-secondary);
     }
-
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
     .status-dot.is-ready { background: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.6); }
-
     .launch-feedback { min-height: 18px; margin: 0; font-size: 0.82rem; color: var(--ink-secondary); }
     .launch-feedback.is-error { color: #ef4444; }
 
     .hero-canvas-wrap { width: 100%; height: 290px; display: grid; place-items: center; }
     #letter-a-canvas { width: 100%; height: 100%; display: block; transition: opacity 280ms; }
 
-    /* Home Bento Grid & News */
+    /* Bento & News */
     .bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .bento-card {
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      box-shadow: inset 0 1px 0 var(--specular);
-      display: grid;
-      gap: 6px;
+      padding: 18px 20px; border-radius: 16px; background: var(--bg-card); border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--specular); display: grid; gap: 6px;
       transition: transform 240ms var(--ease-spring), border-color 220ms;
     }
     .bento-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
     .bento-kicker { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
     .bento-val { font-size: 1rem; font-weight: 600; color: var(--ink); }
     .bento-sub { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.45; }
-
     .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
     /* GENERIC GLASS CARDS & SETTINGS */
     .panel-wrap { max-width: 780px; display: grid; gap: 18px; }
-
     .glass-card {
-      padding: 22px 24px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
-      display: grid;
-      gap: 14px;
+      padding: 22px 24px; border-radius: 18px; background: var(--bg-card); border: 1px solid var(--line);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular); display: grid; gap: 14px;
     }
-
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .card-title { margin: 0; font-size: 1.02rem; font-weight: 600; color: var(--ink); }
     .card-sub { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.48; }
 
     .path-box {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink);
-      word-break: break-all;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-inset);
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); word-break: break-all;
     }
-
     .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-inset); font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); }
     .chip.ok { border-color: rgba(34, 197, 94, 0.4); color: #22c55e; }
 
+    /* Progress Bar inside Auto-Update Card */
+    .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-inset); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--btn-primary-bg); border-radius: 999px; transition: width 160ms linear; }
+
     /* Upgraded 6-Theme Mini-UI Swatch Cards */
     .themes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-
     .theme-card {
-      padding: 12px;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      color: var(--ink);
-      display: grid;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
+      padding: 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--bg-inset); color: var(--ink);
+      display: grid; gap: 10px; cursor: pointer; text-align: left; font-family: inherit;
       transition: border-color 220ms var(--ease-smooth), background 220ms var(--ease-smooth), transform 200ms var(--ease-spring);
     }
-
     .theme-card:hover { border-color: var(--line-strong); background: var(--bg-card-hover); transform: translateY(-2px); }
     .theme-card.is-selected { border-color: var(--ink); background: var(--bg-card-hover); box-shadow: inset 0 0 0 1px var(--ink); }
 
-    .theme-preview {
-      height: 54px;
-      border-radius: 10px;
-      border: 1px solid rgba(128, 128, 128, 0.25);
-      display: grid;
-      grid-template-columns: 28% 1fr;
-      overflow: hidden;
-    }
+    .theme-preview { height: 54px; border-radius: 10px; border: 1px solid rgba(128, 128, 128, 0.25); display: grid; grid-template-columns: 28% 1fr; overflow: hidden; }
     .tp-side { padding: 6px; display: grid; gap: 4px; align-content: start; }
     .tp-main { padding: 7px; display: grid; gap: 5px; align-content: center; }
     .tp-bar { height: 5px; border-radius: 99px; opacity: 0.75; }
     .tp-bar.short { width: 58%; opacity: 0.45; }
-
     .tp-oled .tp-side { background: #07080b; } .tp-oled .tp-main { background: #000000; } .tp-oled .tp-bar { background: #ffffff; }
     .tp-nebula .tp-side { background: #0a0f1f; } .tp-nebula .tp-main { background: radial-gradient(circle at top right, #1e2a54, #05070e); } .tp-nebula .tp-bar { background: #93c5fd; }
     .tp-graphite .tp-side { background: #1d1f26; } .tp-graphite .tp-main { background: #14161b; } .tp-graphite .tp-bar { background: #e4e4e7; }
     .tp-snow .tp-side { background: #f2f3f5; } .tp-snow .tp-main { background: #ffffff; } .tp-snow .tp-bar { background: #09090b; }
     .tp-arctic .tp-side { background: #dce8f5; } .tp-arctic .tp-main { background: #eef4fa; } .tp-arctic .tp-bar { background: #0f172a; }
     .tp-mist .tp-side { background: #d5dce8; } .tp-mist .tp-main { background: #e7ebf2; } .tp-mist .tp-bar { background: #111827; }
-
     .theme-meta { display: grid; gap: 1px; padding: 0 2px; }
     .theme-name { font-size: 0.84rem; font-weight: 600; }
     .theme-desc { font-size: 0.7rem; color: var(--ink-muted); }
 
     /* Switches & Settings Rows */
     .setting-list { display: grid; gap: 14px; }
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
     .setting-row:first-child { padding-top: 0; border-top: none; }
 
     .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: var(--bg-inset);
-      border: 1px solid var(--line-strong);
-      cursor: pointer;
-      transition: background 200ms, border-color 200ms;
-    }
-    .switch-track::after {
-      content: '';
-      position: absolute;
-      left: 3px;
-      top: 3px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ink);
-      transition: transform 220ms var(--ease-spring);
-    }
+    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: var(--bg-inset); border: 1px solid var(--line-strong); cursor: pointer; transition: background 200ms, border-color 200ms; }
+    .switch-track::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); transition: transform 220ms var(--ease-spring); }
     .switch input:checked + .switch-track { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); }
     .switch input:checked + .switch-track::after { background: var(--btn-primary-ink); transform: translateX(20px); }
 
     /* Custom Animated Glass Language Dropdown */
     .custom-select { position: relative; width: 220px; }
     .custom-select-btn {
-      width: 100%;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--bg-inset);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 200ms, background 200ms;
+      width: 100%; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg-inset); color: var(--ink); font-family: inherit; font-size: 0.85rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color 200ms, background 200ms;
     }
     .custom-select-btn:hover { border-color: var(--line-strong); background: var(--bg-card-hover); }
     .custom-select-btn svg { width: 15px; height: 15px; transition: transform 240ms var(--ease-spring); }
     .custom-select.is-open .custom-select-btn svg { transform: rotate(180deg); }
 
     .custom-select-menu {
-      position: absolute;
-      right: 0;
-      bottom: calc(100% + 8px);
-      width: 100%;
-      max-height: 250px;
-      overflow-y: auto;
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg-card-solid);
-      backdrop-filter: blur(28px);
-      box-shadow: var(--shadow-card);
-      z-index: 50;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(8px) scale(0.97);
+      position: absolute; right: 0; bottom: calc(100% + 8px); width: 100%; max-height: 250px; overflow-y: auto;
+      padding: 6px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--bg-card-solid);
+      backdrop-filter: blur(28px); box-shadow: var(--shadow-card); z-index: 50;
+      opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.97);
       transition: opacity 220ms var(--ease-smooth), transform 240ms var(--ease-spring), visibility 220ms;
     }
-    .custom-select.is-open .custom-select-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
+    .custom-select.is-open .custom-select-menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
     .custom-select-opt {
-      width: 100%;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 0.83rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      text-align: left;
-      transition: background 150ms, color 150ms;
+      width: 100%; padding: 8px 10px; border: none; border-radius: 9px; background: transparent;
+      color: var(--ink-secondary); font-family: inherit; font-size: 0.83rem; display: flex; align-items: center;
+      justify-content: space-between; cursor: pointer; text-align: left; transition: background 150ms, color 150ms;
     }
     .custom-select-opt:hover { background: var(--bg-nav-hover); color: var(--ink); }
     .custom-select-opt.is-selected { color: var(--ink); font-weight: 600; background: var(--bg-card-hover); }
 
     /* ==================== TRANSPARENT PROFILE MODAL ==================== */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 400;
-      display: grid;
-      place-items: center;
-      background: rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(12px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 240ms var(--ease-smooth), visibility 240ms;
+      position: fixed; inset: 0; z-index: 400; display: grid; place-items: center;
+      background: rgba(0, 0, 0, 0.48); backdrop-filter: blur(12px);
+      opacity: 0; visibility: hidden; transition: opacity 240ms var(--ease-smooth), visibility 240ms;
     }
     .modal-overlay.is-open { opacity: 1; visibility: visible; }
-
     .modal-box {
-      width: min(440px, calc(100vw - 32px));
-      padding: 24px 24px 22px;
-      border-radius: 22px;
-      border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(40px) saturate(150%);
-      box-shadow: inset 0 1px 0 var(--specular), 0 32px 84px rgba(0, 0, 0, 0.65);
-      transform: translateY(14px) scale(0.97);
-      transition: transform 260ms var(--ease-spring);
+      width: min(440px, calc(100vw - 32px)); padding: 24px 24px 22px; border-radius: 22px;
+      border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(40px) saturate(150%); box-shadow: inset 0 1px 0 var(--specular), 0 32px 84px rgba(0, 0, 0, 0.65);
+      transform: translateY(14px) scale(0.97); transition: transform 260ms var(--ease-spring);
     }
-    html[data-theme="snow"] .modal-box,
-    html[data-theme="arctic"] .modal-box,
-    html[data-theme="mist"] .modal-box {
-      background: rgba(255, 255, 255, 0.78);
-    }
+    html[data-theme="snow"] .modal-box, html[data-theme="arctic"] .modal-box, html[data-theme="mist"] .modal-box { background: rgba(255, 255, 255, 0.78); }
     .modal-overlay.is-open .modal-box { transform: translateY(0) scale(1); }
 
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-title { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
-    .modal-close {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
-      background: transparent; color: var(--ink-secondary); cursor: pointer; display: grid; place-items: center;
-    }
+    .modal-close { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink-secondary); cursor: pointer; display: grid; place-items: center; }
     .modal-close:hover { border-color: var(--line-strong); color: var(--ink); }
 
     .profile-editor { display: grid; gap: 15px; margin-bottom: 18px; }
     .profile-hero { display: flex; align-items: center; gap: 14px; }
     .profile-avatar-big {
-      width: 64px; height: 64px; padding: 0; border-radius: 50%;
-      border: 1px solid var(--line-strong); background: var(--bg-inset);
-      overflow: hidden; display: grid; place-items: center; flex-shrink: 0;
+      width: 64px; height: 64px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong);
+      background: var(--bg-inset); overflow: hidden; display: grid; place-items: center; flex-shrink: 0;
       font-size: 1.35rem; font-weight: 700; color: var(--ink); cursor: pointer;
     }
     .profile-avatar-big img { width: 100%; height: 100%; object-fit: cover; }
-
     .profile-hero-info { min-width: 0; display: grid; gap: 8px; }
     .profile-display-name { font-size: 1.04rem; font-weight: 600; color: var(--ink); }
     .profile-hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -897,11 +633,9 @@
     .profile-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .profile-label-row label { font-size: 0.78rem; color: var(--ink-secondary); }
     .profile-field-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
-
     .profile-field-row input, .profile-textarea {
-      width: 100%; min-width: 0; padding: 10px 12px; border-radius: 11px;
-      border: 1px solid var(--line); background: var(--bg-inset); color: var(--ink);
-      font-family: inherit; font-size: 0.88rem; user-select: text;
+      width: 100%; min-width: 0; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--bg-inset); color: var(--ink); font-family: inherit; font-size: 0.88rem; user-select: text;
     }
     .profile-field-row input { height: 38px; padding: 0 12px; }
     .profile-textarea { resize: none; line-height: 1.45; }
@@ -926,12 +660,8 @@
     <div class="boot-veil-inner">
       <svg class="boot-veil-logo" viewBox="0 0 64 64" fill="none">
         <defs>
-          <linearGradient id="bootObs" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#14161e" /><stop offset="100%" stop-color="#040507" />
-          </linearGradient>
-          <linearGradient id="bootBev" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffffff" /><stop offset="50%" stop-color="#7c879c" /><stop offset="100%" stop-color="#ffffff" />
-          </linearGradient>
+          <linearGradient id="bootObs" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#14161e" /><stop offset="100%" stop-color="#040507" /></linearGradient>
+          <linearGradient id="bootBev" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" /><stop offset="50%" stop-color="#7c879c" /><stop offset="100%" stop-color="#ffffff" /></linearGradient>
         </defs>
         <path fill-rule="evenodd" clip-rule="evenodd" d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z" fill="url(#bootObs)" stroke="url(#bootBev)" stroke-width="2.2" stroke-linejoin="round" />
       </svg>
@@ -955,18 +685,14 @@
       <div class="brand-row" data-drag-region>
         <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="obsFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#14161e" /><stop offset="55%" stop-color="#08090d" /><stop offset="100%" stop-color="#040507" />
-            </linearGradient>
-            <linearGradient id="bevStroke" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" /><stop offset="50%" stop-color="#7c879c" /><stop offset="100%" stop-color="#ffffff" />
-            </linearGradient>
+            <linearGradient id="obsFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#14161e" /><stop offset="55%" stop-color="#08090d" /><stop offset="100%" stop-color="#040507" /></linearGradient>
+            <linearGradient id="bevStroke" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff" /><stop offset="50%" stop-color="#7c879c" /><stop offset="100%" stop-color="#ffffff" /></linearGradient>
           </defs>
           <path fill-rule="evenodd" clip-rule="evenodd" d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z" fill="url(#obsFill)" stroke="url(#bevStroke)" stroke-width="2.2" stroke-linejoin="round" />
         </svg>
         <div class="brand-meta">
           <div class="brand-title">AURORA</div>
-          <div class="brand-sub">Season X · 10.40</div>
+          <div class="brand-sub" id="sidebar-version-sub">Season X · v1.1.0</div>
         </div>
       </div>
 
@@ -1048,6 +774,10 @@
       <header class="titlebar" data-drag-region>
         <div class="titlebar-left" data-drag-region>
           <h1 class="view-heading" id="header-view-title" data-i18n="nav.home">Главная</h1>
+          <span class="official-pill">
+            <span class="official-dot" aria-hidden="true"></span>
+            <span id="official-ver-badge">OFFICIAL · v1.1.0</span>
+          </span>
         </div>
         <div class="titlebar-right">
           <button type="button" class="discord-pill" id="topbar-discord-btn">
@@ -1060,11 +790,22 @@
         </div>
       </header>
 
+      <!-- LIVE AUTO-UPDATE BANNER -->
+      <div class="update-banner" id="update-banner">
+        <div class="update-banner-left">
+          <span class="update-badge" id="banner-ver-tag">UPDATE</span>
+          <span class="update-banner-text" id="banner-text"></span>
+        </div>
+        <div class="update-banner-actions">
+          <button type="button" class="btn btn-primary btn-small" id="banner-action-btn"></button>
+        </div>
+      </div>
+
       <main class="views-stage">
-        <!-- TAB 1: HOME (Hero + Season X Live Bento & News) -->
+        <!-- TAB 1: HOME -->
         <section class="tab-panel is-active" id="tab-home">
           <div class="home-stack">
-            <div class="home-hero-card">
+            <div class="home-hero-card spotlight-card stagger" style="--i:0">
               <div class="home-copy">
                 <h2 class="home-title">Aurora</h2>
                 <p class="home-sub" data-i18n="home.season">СЕЗОН X</p>
@@ -1085,17 +826,17 @@
             </div>
 
             <div class="bento-grid">
-              <div class="bento-card">
+              <div class="bento-card spotlight-card stagger" style="--i:1">
                 <span class="bento-kicker" data-i18n="bento.modesK">РЕЖИМЫ</span>
                 <span class="bento-val">Solo & Duo Late Game</span>
                 <span class="bento-sub" data-i18n="bento.modesS">Динамичные зоны арены на классическом острове.</span>
               </div>
-              <div class="bento-card">
+              <div class="bento-card spotlight-card stagger" style="--i:2">
                 <span class="bento-kicker" data-i18n="bento.clusterK">КЛАСТЕР</span>
                 <span class="bento-val">EU · Low Ping</span>
                 <span class="bento-sub" data-i18n="bento.clusterS">Стабильные матчи без лагов для Европы и СНГ.</span>
               </div>
-              <div class="bento-card">
+              <div class="bento-card spotlight-card stagger" style="--i:3">
                 <span class="bento-kicker" data-i18n="bento.verK">КЛИЕНТ</span>
                 <span class="bento-val">Chapter 1 · 10.40</span>
                 <span class="bento-sub" data-i18n="bento.verS">Оригинальная баллистика и строительство Первой главы.</span>
@@ -1103,12 +844,12 @@
             </div>
 
             <div class="news-grid">
-              <div class="glass-card">
+              <div class="glass-card spotlight-card stagger" style="--i:4">
                 <span class="bento-kicker" data-i18n="news.tag1">ОБНОВЛЕНИЕ</span>
                 <h3 class="card-title" data-i18n="news.t1">Сезон X открыт для всех игроков</h3>
                 <p class="card-sub" data-i18n="news.d1">Подключай Discord-профиль прямо в лаунчере, укажи папку с игрой в Библиотеке и заходи в матч.</p>
               </div>
-              <div class="glass-card">
+              <div class="glass-card spotlight-card stagger" style="--i:5">
                 <span class="bento-kicker" data-i18n="news.tag2">ПРОФИЛЬ</span>
                 <h3 class="card-title" data-i18n="news.t2">Кастомизация профиля Aurora</h3>
                 <p class="card-sub" data-i18n="news.d2">Нажми на свой профиль в лаунчере, чтобы сменить аватарку, никнейм и описание.</p>
@@ -1120,7 +861,7 @@
         <!-- TAB 2: LIBRARY -->
         <section class="tab-panel" id="tab-library">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <div class="glass-card spotlight-card stagger" style="--i:0">
               <div class="card-head">
                 <div>
                   <h3 class="card-title">Fortnite 10.40</h3>
@@ -1140,7 +881,7 @@
         <!-- TAB 3: TOURNAMENTS -->
         <section class="tab-panel" id="tab-tournaments">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <div class="glass-card spotlight-card stagger" style="--i:0">
               <span class="bento-kicker">SEASON X ARENA</span>
               <h3 class="card-title" data-i18n="tourn.title">Турниры Aurora</h3>
               <p class="card-sub" data-i18n="tourn.sub">Еженедельные кубки Solo & Duo Late Game Arena появятся с открытием рейтингового сезона.</p>
@@ -1151,7 +892,7 @@
         <!-- TAB 4: FRIENDS -->
         <section class="tab-panel" id="tab-friends">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <div class="glass-card spotlight-card stagger" style="--i:0">
               <span class="bento-kicker">DISCORD SOCIAL</span>
               <h3 class="card-title" data-i18n="friends.title">Список друзей</h3>
               <p class="card-sub" data-i18n="friends.sub">Войдите через Discord, чтобы синхронизировать профиль Aurora с друзьями.</p>
@@ -1162,7 +903,7 @@
         <!-- TAB 5: SHOP -->
         <section class="tab-panel" id="tab-shop">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <div class="glass-card spotlight-card stagger" style="--i:0">
               <span class="bento-kicker">ITEM SHOP</span>
               <h3 class="card-title" data-i18n="shop.title">Магазин предметов</h3>
               <p class="card-sub" data-i18n="shop.sub">Ежедневная ротация классических образов Первой главы синхронизируется с вашим аккаунтом.</p>
@@ -1173,7 +914,7 @@
         <!-- TAB 6: SERVERS -->
         <section class="tab-panel" id="tab-servers">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <div class="glass-card spotlight-card stagger" style="--i:0">
               <span class="bento-kicker">EU MATCHMAKING</span>
               <h3 class="card-title" data-i18n="srv.title">Статус серверов</h3>
               <p class="card-sub" data-i18n="srv.sub">Все игровые ноды Aurora работают в штатном режиме.</p>
@@ -1188,43 +929,47 @@
         <!-- TAB 7: LAUNCHER SETTINGS -->
         <section class="tab-panel" id="tab-settings">
           <div class="panel-wrap">
-            <div class="glass-card">
+            <!-- AUTO-UPDATE CARD -->
+            <div class="glass-card spotlight-card stagger" style="--i:0">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title" data-i18n="upd.title">Обновления лаунчера</h3>
+                  <p class="card-sub" id="update-status-text"></p>
+                </div>
+                <div style="display:flex;gap:8px;flex-shrink:0">
+                  <button type="button" class="btn btn-secondary btn-small" id="check-update-btn" data-i18n="upd.check">Проверить обновления</button>
+                  <button type="button" class="btn btn-primary btn-small" id="apply-update-btn" hidden></button>
+                </div>
+              </div>
+              <div class="progress-track" id="update-progress-wrap" hidden>
+                <div class="progress-fill" id="update-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- THEMES CARD -->
+            <div class="glass-card spotlight-card stagger" style="--i:1">
               <div>
                 <h3 class="card-title" data-i18n="set.themeTitle">Тема оформления</h3>
                 <p class="card-sub" data-i18n="set.themeSub">Выберите стиль лаунчера: тёмная или светлая палитра.</p>
               </div>
-
               <div class="themes-grid">
-                <button type="button" class="theme-card" data-theme-choice="oled">
-                  <div class="theme-preview tp-oled"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeOled">Чёрная</span><span class="theme-desc">Aurora Black</span></div>
-                </button>
-                <button type="button" class="theme-card" data-theme-choice="nebula">
-                  <div class="theme-preview tp-nebula"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeNebula">Небула</span><span class="theme-desc">Deep Space</span></div>
-                </button>
-                <button type="button" class="theme-card" data-theme-choice="graphite">
-                  <div class="theme-preview tp-graphite"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeGraphite">Графит</span><span class="theme-desc">Titanium Slate</span></div>
-                </button>
-                <button type="button" class="theme-card" data-theme-choice="snow">
-                  <div class="theme-preview tp-snow"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeSnow">Белая</span><span class="theme-desc">Pearl White</span></div>
-                </button>
-                <button type="button" class="theme-card" data-theme-choice="arctic">
-                  <div class="theme-preview tp-arctic"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeArctic">Арктика</span><span class="theme-desc">Arctic Frost</span></div>
-                </button>
-                <button type="button" class="theme-card" data-theme-choice="mist">
-                  <div class="theme-preview tp-mist"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div>
-                  <div class="theme-meta"><span class="theme-name" data-i18n="set.themeMist">Дымка</span><span class="theme-desc">Silver Mist</span></div>
-                </button>
+                <button type="button" class="theme-card" data-theme-choice="oled"><div class="theme-preview tp-oled"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeOled">Чёрная</span><span class="theme-desc">Aurora Black</span></div></button>
+                <button type="button" class="theme-card" data-theme-choice="nebula"><div class="theme-preview tp-nebula"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeNebula">Небула</span><span class="theme-desc">Deep Space</span></div></button>
+                <button type="button" class="theme-card" data-theme-choice="graphite"><div class="theme-preview tp-graphite"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeGraphite">Графит</span><span class="theme-desc">Titanium Slate</span></div></button>
+                <button type="button" class="theme-card" data-theme-choice="snow"><div class="theme-preview tp-snow"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeSnow">Белая</span><span class="theme-desc">Pearl White</span></div></button>
+                <button type="button" class="theme-card" data-theme-choice="arctic"><div class="theme-preview tp-arctic"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeArctic">Арктика</span><span class="theme-desc">Arctic Frost</span></div></button>
+                <button type="button" class="theme-card" data-theme-choice="mist"><div class="theme-preview tp-mist"><div class="tp-side"><div class="tp-bar"></div><div class="tp-bar short"></div></div><div class="tp-main"><div class="tp-bar"></div><div class="tp-bar short"></div></div></div><div class="theme-meta"><span class="theme-name" data-i18n="set.themeMist">Дымка</span><span class="theme-desc">Silver Mist</span></div></button>
               </div>
             </div>
 
-            <div class="glass-card">
-              <h3 class="card-title" data-i18n="set.animTitle">Анимации и интерфейс</h3>
+            <!-- ANIMATIONS & TRAY CARD -->
+            <div class="glass-card spotlight-card stagger" style="--i:2">
+              <h3 class="card-title" data-i18n="set.animTitle">Анимации и поведение</h3>
               <div class="setting-list">
+                <div class="setting-row">
+                  <div><div class="card-title" data-i18n="set.trayT">Сворачивать в трей при закрытии</div><div class="card-sub" data-i18n="set.trayS">При нажатии на крестик лаунчер остаётся в системном трее.</div></div>
+                  <label class="switch"><input type="checkbox" id="tray-close-cb" checked /><span class="switch-track"></span></label>
+                </div>
                 <div class="setting-row">
                   <div><div class="card-title" data-i18n="set.a3dT">3D-буква Aurora</div><div class="card-sub" data-i18n="set.a3dS">Вращающаяся 3D-скульптура на главной странице.</div></div>
                   <label class="switch"><input type="checkbox" id="anim-3d-cb" checked /><span class="switch-track"></span></label>
@@ -1248,10 +993,11 @@
               </div>
             </div>
 
-            <div class="glass-card">
+            <!-- SHORTCUT & LANGUAGE CARD -->
+            <div class="glass-card spotlight-card stagger" style="--i:3">
               <div class="setting-row">
                 <div><h3 class="card-title" data-i18n="set.shortcutT">Ярлык на рабочем столе</h3><p class="card-sub" data-i18n="set.shortcutS">Создать иконку Aurora Launcher с логотипом на рабочем столе.</p></div>
-                <button type="button" class="btn btn-secondary" id="create-shortcut-btn" data-i18n="set.shortcutBtn">Создать ярлык</button>
+                <button type="button" class="btn btn-secondary btn-small" id="create-shortcut-btn" data-i18n="set.shortcutBtn">Создать ярлык</button>
               </div>
               <p class="launch-feedback" id="shortcut-feedback"></p>
 
@@ -1279,13 +1025,9 @@
         <h2 class="modal-title" id="pm-title" data-i18n="prof.title">Профиль Aurora</h2>
         <button type="button" class="modal-close" id="pm-close" aria-label="Close">✕</button>
       </div>
-
       <div class="profile-editor">
         <div class="profile-hero">
-          <button type="button" class="profile-avatar-big" id="pm-avatar-trigger">
-            <img id="pm-avatar-img" alt="" hidden />
-            <span id="pm-avatar-fallback">A</span>
-          </button>
+          <button type="button" class="profile-avatar-big" id="pm-avatar-trigger"><img id="pm-avatar-img" alt="" hidden /><span id="pm-avatar-fallback">A</span></button>
           <div class="profile-hero-info">
             <span class="profile-display-name" id="pm-display-name">—</span>
             <div class="profile-hero-actions">
@@ -1295,33 +1037,17 @@
             </div>
           </div>
         </div>
-
         <div class="profile-divider"></div>
-
         <div class="profile-field">
-          <div class="profile-label-row">
-            <label for="pm-nick-input" data-i18n="prof.nick">Никнейм</label>
-            <span class="profile-cooldown" id="pm-nick-cd"></span>
-          </div>
-          <div class="profile-field-row">
-            <input type="text" id="pm-nick-input" maxlength="24" />
-            <button type="button" class="btn btn-primary btn-small" id="pm-nick-save" data-i18n="prof.save">Сохранить</button>
-          </div>
+          <div class="profile-label-row"><label for="pm-nick-input" data-i18n="prof.nick">Никнейм</label><span class="profile-cooldown" id="pm-nick-cd"></span></div>
+          <div class="profile-field-row"><input type="text" id="pm-nick-input" maxlength="24" /><button type="button" class="btn btn-primary btn-small" id="pm-nick-save" data-i18n="prof.save">Сохранить</button></div>
         </div>
-
         <div class="profile-field">
-          <div class="profile-label-row">
-            <label for="pm-bio-input" data-i18n="prof.bio">Описание</label>
-            <span class="profile-cooldown" id="pm-bio-cd"></span>
-          </div>
+          <div class="profile-label-row"><label for="pm-bio-input" data-i18n="prof.bio">Описание</label><span class="profile-cooldown" id="pm-bio-cd"></span></div>
           <textarea id="pm-bio-input" class="profile-textarea" maxlength="160" rows="2"></textarea>
-          <div class="profile-bio-footer">
-            <p class="profile-status" id="pm-status"></p>
-            <button type="button" class="btn btn-primary btn-small" id="pm-bio-save" data-i18n="prof.save">Сохранить</button>
-          </div>
+          <div class="profile-bio-footer"><p class="profile-status" id="pm-status"></p><button type="button" class="btn btn-primary btn-small" id="pm-bio-save" data-i18n="prof.save">Сохранить</button></div>
         </div>
       </div>
-
       <button type="button" class="btn-logout" id="pm-logout-btn" data-i18n="prof.logout">Выйти из аккаунта</button>
     </div>
   </div>
@@ -1360,10 +1086,15 @@
         'friends.title': 'Список друзей', 'friends.sub': 'Войдите через Discord, чтобы синхронизировать профиль Aurora с друзьями.',
         'shop.title': 'Магазин предметов', 'shop.sub': 'Ежедневная ротация классических образов Первой главы синхронизируется с вашим аккаунтом.',
         'srv.title': 'Статус серверов', 'srv.sub': 'Все игровые ноды Aurora работают в штатном режиме.',
+        'upd.title': 'Обновления лаунчера', 'upd.check': 'Проверить обновления',
+        'upd.checking': 'Проверка обновлений...', 'upd.upToDate': 'Установлена последняя версия',
+        'upd.available': 'Доступно обновление', 'upd.download': 'Обновить', 'upd.restart': 'Перезапустить',
+        'upd.downloading': 'Скачивание:', 'upd.ready': 'Обновление готово к установке!',
         'set.themeTitle': 'Тема оформления', 'set.themeSub': 'Выберите стиль лаунчера: тёмная или светлая палитра.',
         'set.themeOled': 'Чёрная', 'set.themeNebula': 'Небула', 'set.themeGraphite': 'Графит',
         'set.themeSnow': 'Белая', 'set.themeArctic': 'Арктика', 'set.themeMist': 'Дымка',
-        'set.animTitle': 'Анимации и интерфейс',
+        'set.animTitle': 'Анимации и поведение',
+        'set.trayT': 'Сворачивать в трей при закрытии', 'set.trayS': 'При нажатии на крестик лаунчер остаётся в системном трее.',
         'set.a3dT': '3D-буква Aurora', 'set.a3dS': 'Вращающаяся 3D-скульптура на главной странице.',
         'set.aStarsT': 'Звёздное небо', 'set.aStarsS': 'Плавное движение частиц на фоне лаунчера.',
         'set.aUiT': 'Плавные переходы', 'set.aUiS': 'Анимация вкладок, окон и наведения.',
@@ -1396,10 +1127,15 @@
         'friends.title': 'Friends List', 'friends.sub': 'Sign in with Discord to sync your Aurora profile with friends.',
         'shop.title': 'Item Shop', 'shop.sub': 'Daily classic Chapter 1 rotations synced directly to your profile.',
         'srv.title': 'Server Status', 'srv.sub': 'All Aurora matchmaking nodes are operating normally.',
+        'upd.title': 'Launcher Updates', 'upd.check': 'Check for Updates',
+        'upd.checking': 'Checking for updates...', 'upd.upToDate': 'You are on the latest version',
+        'upd.available': 'Update available', 'upd.download': 'Update', 'upd.restart': 'Restart',
+        'upd.downloading': 'Downloading:', 'upd.ready': 'Update ready to install!',
         'set.themeTitle': 'Theme', 'set.themeSub': 'Choose dark or light launcher aesthetics.',
         'set.themeOled': 'Black', 'set.themeNebula': 'Nebula', 'set.themeGraphite': 'Graphite',
         'set.themeSnow': 'White', 'set.themeArctic': 'Arctic', 'set.themeMist': 'Silver Mist',
-        'set.animTitle': 'Animations & Interface',
+        'set.animTitle': 'Animations & Behavior',
+        'set.trayT': 'Minimize to tray on close', 'set.trayS': 'Keep Aurora Launcher running cleanly in the system tray.',
         'set.a3dT': '3D Aurora Letter', 'set.a3dS': 'Rotating metallic 3D sculpture on Home.',
         'set.aStarsT': 'Starfield Particles', 'set.aStarsS': 'Subtle drifting particles in the background.',
         'set.aUiT': 'Smooth UI Motion', 'set.aUiS': 'Spring transitions on tabs, cards, and modals.',
@@ -1415,23 +1151,13 @@
         'err.no_exe': 'FortniteClient-Win64-Shipping.exe not found in selected folder.',
         'ok.launched': 'Launching game...',
       },
-      uk: {
-        'nav.home': 'Головна', 'nav.library': 'Бібліотека', 'nav.tournaments': 'Турніри',
-        'nav.friends': 'Друзі', 'nav.shop': 'Магазин', 'nav.servers': 'Сервери', 'nav.settings': 'Налаштування',
-        'side.loginTitle': 'Увійти в Aurora', 'side.loginSub': 'Через Discord',
-        'top.discord': 'Увійти в Discord', 'home.season': 'СЕЗОН X', 'home.play': 'Грати',
-        'home.ready': 'Білд готовий', 'home.notReady': 'Оберіть папку у Бібліотеці',
-        'lib.sub': 'Оберіть папку зі встановленим клієнтом Сезону X.', 'lib.pick': 'Обрати папку',
-        'lib.emptyPath': 'Папку не обрано', 'lib.exeOk': 'Клієнт знайдено', 'lib.exeMiss': 'Клієнт не знайдено', 'lib.paks': 'Файлів .pak:',
-        'set.themeTitle': 'Тема оформлення', 'set.animTitle': 'Анімації та інтерфейс',
-        'set.shortcutBtn': 'Створити ярлик', 'set.langTitle': 'Мова',
-      },
-      de: { 'nav.home': 'Start', 'nav.library': 'Bibliothek', 'nav.tournaments': 'Turniere', 'nav.friends': 'Freunde', 'nav.shop': 'Shop', 'nav.servers': 'Server', 'nav.settings': 'Einstellungen', 'home.season': 'SAISON X', 'home.play': 'Spielen', 'top.discord': 'Mit Discord anmelden' },
-      fr: { 'nav.home': 'Accueil', 'nav.library': 'Bibliothèque', 'nav.tournaments': 'Tournois', 'nav.friends': 'Amis', 'nav.shop': 'Boutique', 'nav.servers': 'Serveurs', 'nav.settings': 'Paramètres', 'home.season': 'SAISON X', 'home.play': 'Jouer', 'top.discord': 'Connexion Discord' },
-      es: { 'nav.home': 'Inicio', 'nav.library': 'Biblioteca', 'nav.tournaments': 'Torneos', 'nav.friends': 'Amigos', 'nav.shop': 'Tienda', 'nav.servers': 'Servidores', 'nav.settings': 'Ajustes', 'home.season': 'TEMPORADA X', 'home.play': 'Jugar', 'top.discord': 'Entrar con Discord' },
-      pt: { 'nav.home': 'Início', 'nav.library': 'Biblioteca', 'nav.tournaments': 'Torneios', 'nav.friends': 'Amigos', 'nav.shop': 'Loja', 'nav.servers': 'Servidores', 'nav.settings': 'Configurações', 'home.season': 'TEMPORADA X', 'home.play': 'Jogar', 'top.discord': 'Entrar com Discord' },
-      pl: { 'nav.home': 'Główna', 'nav.library': 'Biblioteka', 'nav.tournaments': 'Turnieje', 'nav.friends': 'Znajomi', 'nav.shop': 'Sklep', 'nav.servers': 'Serwery', 'nav.settings': 'Ustawienia', 'home.season': 'SEZON X', 'home.play': 'Graj', 'top.discord': 'Zaloguj przez Discord' },
-      tr: { 'nav.home': 'Ana Sayfa', 'nav.library': 'Kütüphane', 'nav.tournaments': 'Turnuvalar', 'nav.friends': 'Arkadaşlar', 'nav.shop': 'Mağaza', 'nav.servers': 'Sunucular', 'nav.settings': 'Ayarlar', 'home.season': 'SEZON X', 'home.play': 'Oyna', 'top.discord': 'Discord ile Giriş' },
+      uk: { 'nav.home': 'Головна', 'nav.library': 'Бібліотека', 'nav.tournaments': 'Турніри', 'nav.friends': 'Друзі', 'nav.shop': 'Магазин', 'nav.servers': 'Сервери', 'nav.settings': 'Налаштування', 'home.season': 'СЕЗОН X', 'home.play': 'Грати', 'upd.title': 'Оновлення лаунчера', 'upd.check': 'Перевірити оновлення' },
+      de: { 'nav.home': 'Start', 'nav.library': 'Bibliothek', 'nav.tournaments': 'Turniere', 'nav.friends': 'Freunde', 'nav.shop': 'Shop', 'nav.servers': 'Server', 'nav.settings': 'Einstellungen', 'home.season': 'SAISON X', 'home.play': 'Spielen' },
+      fr: { 'nav.home': 'Accueil', 'nav.library': 'Bibliothèque', 'nav.tournaments': 'Tournois', 'nav.friends': 'Amis', 'nav.shop': 'Boutique', 'nav.servers': 'Serveurs', 'nav.settings': 'Paramètres', 'home.season': 'SAISON X', 'home.play': 'Jouer' },
+      es: { 'nav.home': 'Inicio', 'nav.library': 'Biblioteca', 'nav.tournaments': 'Torneos', 'nav.friends': 'Amigos', 'nav.shop': 'Tienda', 'nav.servers': 'Servidores', 'nav.settings': 'Ajustes', 'home.season': 'TEMPORADA X', 'home.play': 'Jugar' },
+      pt: { 'nav.home': 'Início', 'nav.library': 'Biblioteca', 'nav.tournaments': 'Torneios', 'nav.friends': 'Amigos', 'nav.shop': 'Loja', 'nav.servers': 'Servidores', 'nav.settings': 'Configurações', 'home.season': 'TEMPORADA X', 'home.play': 'Jogar' },
+      pl: { 'nav.home': 'Główna', 'nav.library': 'Biblioteka', 'nav.tournaments': 'Turnieje', 'nav.friends': 'Znajomi', 'nav.shop': 'Sklep', 'nav.servers': 'Serwery', 'nav.settings': 'Ustawienia', 'home.season': 'SEZON X', 'home.play': 'Graj' },
+      tr: { 'nav.home': 'Ana Sayfa', 'nav.library': 'Kütüphane', 'nav.tournaments': 'Turnuvalar', 'nav.friends': 'Arkadaşlar', 'nav.shop': 'Mağaza', 'nav.servers': 'Sunucular', 'nav.settings': 'Ayarlar', 'home.season': 'SEZON X', 'home.play': 'Oyna' },
     };
 
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -1442,19 +1168,9 @@
     };
 
     const state = {
-      buildPath: '',
-      exeFound: false,
-      pakCount: 0,
-      theme: 'oled',
-      compactSidebar: false,
-      lang: 'auto',
-      anim3d: true,
-      animStars: true,
-      animUi: true,
-      animBlur: true,
-      profile: null,
-      profileMeta: {},
-      activeTab: 'home',
+      buildPath: '', exeFound: false, pakCount: 0, theme: 'oled', compactSidebar: false,
+      minimizeToTray: true, lang: 'auto', anim3d: true, animStars: true, animUi: true, animBlur: true,
+      profile: null, profileMeta: {}, activeTab: 'home', appVersion: '1.1.0', updateState: null,
     };
 
     let letterAController = null;
@@ -1486,6 +1202,15 @@
       return `${m}m`;
     }
 
+    function switchTab(tab) {
+      if (!document.getElementById(`tab-${tab}`)) return;
+      state.activeTab = tab;
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `tab-${tab}`));
+      document.getElementById('header-view-title').textContent = t(`nav.${tab}`);
+      updateNavPill();
+    }
+
     function updateNavPill() {
       const activeBtn = document.querySelector(`.nav-item[data-tab="${state.activeTab}"]`);
       const pill = document.getElementById('nav-active-pill');
@@ -1497,7 +1222,7 @@
     }
 
     const saveConfig = () => {
-      const { activeTab, ...toPersist } = state;
+      const { activeTab, appVersion, updateState, ...toPersist } = state;
       post({ type: 'config:save', payload: toPersist });
     };
 
@@ -1512,6 +1237,7 @@
         btn.classList.toggle('is-selected', btn.dataset.themeChoice === state.theme);
       });
 
+      document.getElementById('tray-close-cb').checked = state.minimizeToTray !== false;
       document.getElementById('anim-3d-cb').checked = state.anim3d !== false;
       document.getElementById('anim-stars-cb').checked = state.animStars !== false;
       document.getElementById('anim-ui-cb').checked = state.animUi !== false;
@@ -1522,6 +1248,74 @@
       requestAnimationFrame(updateNavPill);
     }
 
+    function syncUpdateUI() {
+      const u = state.updateState;
+      const statusEl = document.getElementById('update-status-text');
+      const applyBtn = document.getElementById('apply-update-btn');
+      const progWrap = document.getElementById('update-progress-wrap');
+      const progFill = document.getElementById('update-progress-fill');
+      const banner = document.getElementById('update-banner');
+      const bannerTag = document.getElementById('banner-ver-tag');
+      const bannerText = document.getElementById('banner-text');
+      const bannerBtn = document.getElementById('banner-action-btn');
+
+      document.getElementById('sidebar-version-sub').textContent = `Season X · v${state.appVersion}`;
+      document.getElementById('official-ver-badge').textContent = `OFFICIAL · v${state.appVersion}`;
+
+      if (!u) {
+        statusEl.textContent = `${t('upd.upToDate')} (v${state.appVersion})`;
+        applyBtn.hidden = true;
+        progWrap.hidden = true;
+        banner.classList.remove('is-visible');
+        return;
+      }
+
+      if (u.state === 'checking') {
+        statusEl.textContent = t('upd.checking');
+        applyBtn.hidden = true;
+        progWrap.hidden = true;
+      } else if (u.state === 'available') {
+        statusEl.textContent = `${t('upd.available')}: v${u.latestVersion}`;
+        applyBtn.textContent = t('upd.download');
+        applyBtn.hidden = false;
+        progWrap.hidden = true;
+        bannerTag.textContent = `v${u.latestVersion}`;
+        bannerText.textContent = `${t('upd.available')} v${u.latestVersion}`;
+        bannerBtn.textContent = t('upd.download');
+        bannerBtn.hidden = false;
+        banner.classList.add('is-visible');
+      } else if (u.state === 'downloading') {
+        statusEl.textContent = `${t('upd.downloading')} ${u.percent}%`;
+        applyBtn.hidden = true;
+        progWrap.hidden = false;
+        progFill.style.width = `${u.percent}%`;
+        bannerTag.textContent = `${u.percent}%`;
+        bannerText.textContent = `${t('upd.downloading')} ${u.percent}%`;
+        bannerBtn.hidden = true;
+        banner.classList.add('is-visible');
+      } else if (u.state === 'ready') {
+        statusEl.textContent = t('upd.ready');
+        applyBtn.textContent = t('upd.restart');
+        applyBtn.hidden = false;
+        progWrap.hidden = false;
+        progFill.style.width = '100%';
+        bannerTag.textContent = `v${u.latestVersion}`;
+        bannerText.textContent = t('upd.ready');
+        bannerBtn.textContent = t('upd.restart');
+        bannerBtn.hidden = false;
+        banner.classList.add('is-visible');
+      } else if (u.state === 'error') {
+        statusEl.textContent = u.message || 'Update check failed';
+        applyBtn.hidden = true;
+        progWrap.hidden = true;
+      } else {
+        statusEl.textContent = `${t('upd.upToDate')} (v${u.currentVersion || state.appVersion})`;
+        applyBtn.hidden = true;
+        progWrap.hidden = true;
+        banner.classList.remove('is-visible');
+      }
+    }
+
     function syncProfileUI() {
       const p = state.profile;
       const sideAuthBtn = document.getElementById('sidebar-auth-btn');
@@ -1529,7 +1323,6 @@
       const sideImg = document.getElementById('side-avatar-img');
       const sideFb = document.getElementById('side-avatar-fallback');
       const sideName = document.getElementById('side-profile-name');
-
       const topImg = document.getElementById('top-avatar-img');
       const topIcon = document.getElementById('top-avatar-icon');
       const topLabel = document.getElementById('top-discord-label');
@@ -1539,7 +1332,6 @@
         sideCard.hidden = false;
         sideName.textContent = p.name;
         topLabel.textContent = p.name;
-
         if (p.avatar) {
           sideImg.src = p.avatar; sideImg.hidden = false; sideFb.hidden = true;
           topImg.src = p.avatar; topImg.hidden = false; topIcon.style.display = 'none';
@@ -1547,16 +1339,11 @@
           sideImg.hidden = true; sideFb.hidden = false; sideFb.textContent = (p.name || 'A').charAt(0).toUpperCase();
           topImg.hidden = true; topIcon.style.display = 'block';
         }
-
-        // Modal fields
         document.getElementById('pm-display-name').textContent = p.name;
         const pmImg = document.getElementById('pm-avatar-img');
         const pmFb = document.getElementById('pm-avatar-fallback');
-        if (p.avatar) {
-          pmImg.src = p.avatar; pmImg.hidden = false; pmFb.hidden = true;
-        } else {
-          pmImg.hidden = true; pmFb.hidden = false; pmFb.textContent = (p.name || 'A').charAt(0).toUpperCase();
-        }
+        if (p.avatar) { pmImg.src = p.avatar; pmImg.hidden = false; pmFb.hidden = true; }
+        else { pmImg.hidden = true; pmFb.hidden = false; pmFb.textContent = (p.name || 'A').charAt(0).toUpperCase(); }
         document.getElementById('pm-nick-input').value = p.name || '';
         document.getElementById('pm-bio-input').value = p.bio || '';
 
@@ -1568,11 +1355,9 @@
         document.getElementById('pm-avatar-btn').disabled = aLeft > 0;
         document.getElementById('pm-avatar-trigger').disabled = aLeft > 0;
         document.getElementById('pm-avatar-cd').textContent = aLeft > 0 ? formatRemaining(aLeft) : t('cd.week');
-
         document.getElementById('pm-nick-save').disabled = nLeft > 0;
         document.getElementById('pm-nick-input').disabled = nLeft > 0;
         document.getElementById('pm-nick-cd').textContent = nLeft > 0 ? formatRemaining(nLeft) : t('cd.week');
-
         document.getElementById('pm-bio-save').disabled = bLeft > 0;
         document.getElementById('pm-bio-input').disabled = bLeft > 0;
         document.getElementById('pm-bio-cd').textContent = bLeft > 0 ? formatRemaining(bLeft) : t('cd.day');
@@ -1587,11 +1372,8 @@
 
     function applyTranslations() {
       document.documentElement.lang = resolveLang();
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        el.textContent = t(el.dataset.i18n);
-      });
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
       document.getElementById('header-view-title').textContent = t(`nav.${state.activeTab}`);
-
       document.getElementById('build-path-text').textContent = state.buildPath || t('lib.emptyPath');
       const exeChip = document.getElementById('chip-exe');
       exeChip.textContent = state.exeFound ? t('lib.exeOk') : t('lib.exeMiss');
@@ -1610,9 +1392,19 @@
       });
 
       syncProfileUI();
+      syncUpdateUI();
     }
 
-    // Build custom animated language dropdown options
+    // Spotlight tracking on cards
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.spotlight-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+
+    // Language Dropdown
     const langMenu = document.getElementById('lang-menu');
     const langDropdown = document.getElementById('lang-dropdown');
     LANG_OPTIONS.forEach((opt) => {
@@ -1629,161 +1421,106 @@
       });
       langMenu.appendChild(btn);
     });
-    document.getElementById('lang-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      langDropdown.classList.toggle('is-open');
-    });
+    document.getElementById('lang-btn').addEventListener('click', (e) => { e.stopPropagation(); langDropdown.classList.toggle('is-open'); });
     document.addEventListener('click', () => langDropdown.classList.remove('is-open'));
 
-    // Window Controls & Dragging
+    // Window & Navigation
     document.querySelectorAll('[data-drag-region]').forEach((el) => {
-      el.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button')) return;
-        if (e.button === 0) post({ type: 'window:drag' });
-      });
+      el.addEventListener('mousedown', (e) => { if (!e.target.closest('button') && e.button === 0) post({ type: 'window:drag' }); });
     });
     document.getElementById('win-min').addEventListener('click', () => post({ type: 'window:minimize' }));
     document.getElementById('win-max').addEventListener('click', () => post({ type: 'window:maximize' }));
     document.getElementById('win-close').addEventListener('click', () => post({ type: 'window:close' }));
+    document.querySelectorAll('.nav-item').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
-    // Left Sidebar Navigation (fixed offset using getBoundingClientRect)
-    document.querySelectorAll('.nav-item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.activeTab = btn.dataset.tab;
-        document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('is-active'));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        document.getElementById(`tab-${state.activeTab}`).classList.add('is-active');
-        document.getElementById('header-view-title').textContent = t(`nav.${state.activeTab}`);
-        updateNavPill();
-      });
-    });
+    // Auto-Update Controls
+    const triggerUpdateAction = () => {
+      if (state.updateState && state.updateState.state === 'ready') post({ type: 'update:install' });
+      else post({ type: 'update:download' });
+    };
+    document.getElementById('check-update-btn').addEventListener('click', () => post({ type: 'update:check' }));
+    document.getElementById('apply-update-btn').addEventListener('click', triggerUpdateAction);
+    document.getElementById('banner-action-btn').addEventListener('click', triggerUpdateAction);
 
-    // Discord Auth & Profile Modal
+    // Discord Profile Modal
     const profileModal = document.getElementById('profile-modal');
     const openProfileOrLogin = () => {
-      if (!state.profile) {
-        post({ type: 'auth:login' });
-        return;
-      }
+      if (!state.profile) { post({ type: 'auth:login' }); return; }
       document.getElementById('pm-status').textContent = '';
       syncProfileUI();
       profileModal.classList.add('is-open');
     };
-
     document.getElementById('sidebar-auth-btn').addEventListener('click', openProfileOrLogin);
-    document.getElementById('sidebar-profile-card').addEventListener('click', (e) => {
-      if (e.target.closest('#side-logout-btn')) return;
-      openProfileOrLogin();
-    });
+    document.getElementById('sidebar-profile-card').addEventListener('click', (e) => { if (!e.target.closest('#side-logout-btn')) openProfileOrLogin(); });
     document.getElementById('topbar-discord-btn').addEventListener('click', openProfileOrLogin);
     document.getElementById('pm-close').addEventListener('click', () => profileModal.classList.remove('is-open'));
-    profileModal.addEventListener('click', (e) => {
-      if (e.target === profileModal) profileModal.classList.remove('is-open');
-    });
+    profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('is-open'); });
 
-    const doLogout = () => {
-      state.profile = null;
-      profileModal.classList.remove('is-open');
-      syncProfileUI();
-      saveConfig();
-    };
+    const doLogout = () => { state.profile = null; profileModal.classList.remove('is-open'); syncProfileUI(); saveConfig(); };
     document.getElementById('side-logout-btn').addEventListener('click', doLogout);
     document.getElementById('pm-logout-btn').addEventListener('click', doLogout);
 
-    // Profile Editing (Avatar 1/week, Nick 1/week, Bio 1/day)
-    const resizeAvatar = (file) =>
-      new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const c = document.createElement('canvas');
-            c.width = 128; c.height = 128;
-            const ctx = c.getContext('2d');
-            const m = Math.min(img.width, img.height);
-            ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 128, 128);
-            resolve(c.toDataURL('image/jpeg', 0.86));
-          };
-          img.onerror = reject;
-          img.src = r.result;
+    // Profile Editing
+    const resizeAvatar = (file) => new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+          const ctx = c.getContext('2d'); const m = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 128, 128);
+          resolve(c.toDataURL('image/jpeg', 0.86));
         };
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-
+        img.onerror = reject; img.src = r.result;
+      };
+      r.onerror = reject; r.readAsDataURL(file);
+    });
     const avatarInput = document.getElementById('pm-avatar-input');
-    const openAvatarPicker = () => {
-      if (!state.profile || (state.profile.avatarChangedAt || 0) + WEEK_MS > Date.now()) return;
-      avatarInput.click();
-    };
+    const openAvatarPicker = () => { if (state.profile && (state.profile.avatarChangedAt || 0) + WEEK_MS <= Date.now()) avatarInput.click(); };
     document.getElementById('pm-avatar-btn').addEventListener('click', openAvatarPicker);
     document.getElementById('pm-avatar-trigger').addEventListener('click', openAvatarPicker);
     avatarInput.addEventListener('change', async () => {
-      const f = avatarInput.files?.[0];
-      avatarInput.value = '';
+      const f = avatarInput.files?.[0]; avatarInput.value = '';
       if (!f || !state.profile) return;
-      const now = Date.now();
-      if ((state.profile.avatarChangedAt || 0) + WEEK_MS > now) return;
+      const now = Date.now(); if ((state.profile.avatarChangedAt || 0) + WEEK_MS > now) return;
       try {
         const dataUrl = await resizeAvatar(f);
         state.profile = { ...state.profile, avatar: dataUrl, avatarChangedAt: now };
         if (state.profile.id) state.profileMeta[state.profile.id] = state.profile;
-        syncProfileUI();
-        saveConfig();
-        document.getElementById('pm-status').textContent = '✓';
+        syncProfileUI(); saveConfig(); document.getElementById('pm-status').textContent = '✓';
       } catch {}
     });
-
     document.getElementById('pm-nick-save').addEventListener('click', () => {
       if (!state.profile) return;
-      const now = Date.now();
-      if ((state.profile.nickChangedAt || 0) + WEEK_MS > now) return;
+      const now = Date.now(); if ((state.profile.nickChangedAt || 0) + WEEK_MS > now) return;
       const clean = document.getElementById('pm-nick-input').value.trim().slice(0, 24);
       if (clean.length < 2) return;
       state.profile = { ...state.profile, name: clean, nickChangedAt: now };
       if (state.profile.id) state.profileMeta[state.profile.id] = state.profile;
-      syncProfileUI();
-      saveConfig();
-      document.getElementById('pm-status').textContent = '✓';
+      syncProfileUI(); saveConfig(); document.getElementById('pm-status').textContent = '✓';
     });
-
     document.getElementById('pm-bio-save').addEventListener('click', () => {
       if (!state.profile) return;
-      const now = Date.now();
-      if ((state.profile.bioChangedAt || 0) + DAY_MS > now) return;
+      const now = Date.now(); if ((state.profile.bioChangedAt || 0) + DAY_MS > now) return;
       const clean = document.getElementById('pm-bio-input').value.trim().slice(0, 160);
       state.profile = { ...state.profile, bio: clean, bioChangedAt: now };
       if (state.profile.id) state.profileMeta[state.profile.id] = state.profile;
-      syncProfileUI();
-      saveConfig();
-      document.getElementById('pm-status').textContent = '✓';
+      syncProfileUI(); saveConfig(); document.getElementById('pm-status').textContent = '✓';
     });
 
-    // Actions: Build Pick, Play, Theme, Animations, Desktop Shortcut
+    // Actions & Toggles
     document.getElementById('pick-build-btn').addEventListener('click', () => post({ type: 'build:pick' }));
-    document.getElementById('play-btn').addEventListener('click', () => {
-      post({ type: 'game:launch', payload: { buildPath: state.buildPath } });
-    });
-    document.getElementById('create-shortcut-btn').addEventListener('click', () => {
-      post({ type: 'shortcut:create' });
-    });
+    document.getElementById('play-btn').addEventListener('click', () => post({ type: 'game:launch', payload: { buildPath: state.buildPath } }));
+    document.getElementById('create-shortcut-btn').addEventListener('click', () => post({ type: 'shortcut:create' }));
 
     document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.theme = btn.dataset.themeChoice;
-        applyPreferences();
-        saveConfig();
-      });
+      btn.addEventListener('click', () => { state.theme = btn.dataset.themeChoice; applyPreferences(); saveConfig(); });
     });
 
     const bindPrefToggle = (id, key) => {
-      document.getElementById(id).addEventListener('change', (e) => {
-        state[key] = e.target.checked;
-        applyPreferences();
-        saveConfig();
-      });
+      document.getElementById(id).addEventListener('change', (e) => { state[key] = e.target.checked; applyPreferences(); saveConfig(); });
     };
+    bindPrefToggle('tray-close-cb', 'minimizeToTray');
     bindPrefToggle('anim-3d-cb', 'anim3d');
     bindPrefToggle('anim-stars-cb', 'animStars');
     bindPrefToggle('anim-ui-cb', 'animUi');
@@ -1799,6 +1536,14 @@
           if (!state.profileMeta) state.profileMeta = {};
           applyPreferences();
           applyTranslations();
+        } else if (type === 'app:version' && payload && payload.version) {
+          state.appVersion = payload.version;
+          syncUpdateUI();
+        } else if (type === 'nav:goto' && payload && payload.tab) {
+          switchTab(payload.tab);
+        } else if (type === 'update:state' && payload) {
+          state.updateState = payload;
+          syncUpdateUI();
         } else if (type === 'auth:success' && payload && payload.name) {
           const saved = payload.id && state.profileMeta[payload.id];
           state.profile = {
@@ -1826,13 +1571,8 @@
           fb.classList.toggle('is-error', !payload.ok);
         } else if (type === 'game:status' && payload) {
           const fb = document.getElementById('launch-feedback');
-          if (payload.ok) {
-            fb.textContent = t('ok.launched');
-            fb.classList.remove('is-error');
-          } else {
-            fb.textContent = t(`err.${payload.code}`) || payload.detail || '';
-            fb.classList.add('is-error');
-          }
+          if (payload.ok) { fb.textContent = t('ok.launched'); fb.classList.remove('is-error'); }
+          else { fb.textContent = t(`err.${payload.code}`) || payload.detail || ''; fb.classList.add('is-error'); }
         }
       });
     }
@@ -1853,7 +1593,7 @@
       }, 220);
     });
 
-    // Adaptive Starfield Loop
+    // Starfield Loop
     (() => {
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
@@ -1872,12 +1612,9 @@
         const th = document.documentElement.getAttribute('data-theme');
         const isLight = th === 'snow' || th === 'arctic' || th === 'mist';
         for (const s of stars) {
-          s.y -= s.vy;
-          if (s.y < 0) s.y = 1;
+          s.y -= s.vy; if (s.y < 0) s.y = 1;
           ctx.fillStyle = isLight ? `rgba(15, 23, 42, ${s.a * 0.32})` : `rgba(235, 242, 255, ${s.a})`;
-          ctx.beginPath();
-          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill();
         }
       };
       requestAnimationFrame(loop);

@@ -1,4 +1,7 @@
+using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -8,8 +11,10 @@ using System.Text;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Interop;
+using AuroraLauncher.Services;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Win32;
+using Forms = System.Windows.Forms;
 
 namespace AuroraLauncher;
 
@@ -30,11 +35,11 @@ public partial class MainWindow : Window
         "AuroraLauncher"
     );
     private static readonly string ConfigFile = Path.Combine(ConfigDir, "config.json");
-    private static readonly string WebViewUserDataDir = Path.Combine(
+    private static readonly string LocalAppDataDir = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "AuroraLauncher",
-        "WebView2"
+        "AuroraLauncher"
     );
+    private static readonly string WebViewUserDataDir = Path.Combine(LocalAppDataDir, "WebView2");
 
     private static readonly JsonSerializerOptions JsonOpts = new()
     {
@@ -42,12 +47,121 @@ public partial class MainWindow : Window
         WriteIndented = true,
     };
 
+    private readonly AutoUpdateService _updater = new(LocalAppDataDir);
     private CancellationTokenSource? _authCts;
+    private Forms.NotifyIcon? _notifyIcon;
+    private Icon? _trayIconHandle;
+    private TrayPopupWindow? _trayPopup;
+    private UpdateInfo? _latestUpdate;
+    private bool _minimizeToTray = true;
+    private string _currentLang = "ru";
+    private bool _isExiting;
 
     public MainWindow()
     {
         InitializeComponent();
+        InitializeTray();
         Loaded += OnLoaded;
+        Closing += OnMainClosing;
+    }
+
+    private void InitializeTray()
+    {
+        try
+        {
+            var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Assets/aurora.ico"));
+            if (res?.Stream is not null)
+            {
+                _trayIconHandle = new Icon(res.Stream);
+            }
+        }
+        catch
+        {
+            _trayIconHandle = SystemIcons.Application;
+        }
+
+        _trayPopup = new TrayPopupWindow();
+        _trayPopup.OpenLauncherRequested += () => RestoreFromTray();
+        _trayPopup.OpenSettingsRequested += () =>
+        {
+            RestoreFromTray();
+            SendToWeb(new { type = "nav:goto", payload = new { tab = "settings" } });
+        };
+        _trayPopup.CheckUpdatesRequested += () =>
+        {
+            RestoreFromTray();
+            SendToWeb(new { type = "nav:goto", payload = new { tab = "settings" } });
+            _ = CheckUpdatesAsync();
+        };
+        _trayPopup.QuitRequested += QuitApplication;
+
+        _notifyIcon = new Forms.NotifyIcon
+        {
+            Icon = _trayIconHandle ?? SystemIcons.Application,
+            Text = $"Aurora Launcher v{AutoUpdateService.CurrentVersion}",
+            Visible = true
+        };
+
+        _notifyIcon.MouseClick += (_, e) =>
+        {
+            if (e.Button == Forms.MouseButtons.Left)
+            {
+                Dispatcher.Invoke(RestoreFromTray);
+            }
+            else if (e.Button == Forms.MouseButtons.Right)
+            {
+                Dispatcher.Invoke(() => _trayPopup?.ShowAtCursor(ResolveTrayLanguage()));
+            }
+        };
+    }
+
+    private string ResolveTrayLanguage()
+    {
+        if (!string.IsNullOrWhiteSpace(_currentLang) && _currentLang != "auto")
+        {
+            return _currentLang;
+        }
+        return CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant();
+    }
+
+    private void RestoreFromTray()
+    {
+        if (!IsVisible) Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+        Topmost = true;
+        Topmost = false;
+        Focus();
+    }
+
+    private void HideToTray()
+    {
+        Hide();
+    }
+
+    private void QuitApplication()
+    {
+        _isExiting = true;
+        _authCts?.Cancel();
+        if (_notifyIcon is not null)
+        {
+            _notifyIcon.Visible = false;
+            _notifyIcon.Dispose();
+            _notifyIcon = null;
+        }
+        _trayIconHandle?.Dispose();
+        _trayPopup?.Close();
+        _updater.Dispose();
+        System.Windows.Application.Current.Shutdown();
+    }
+
+    private void OnMainClosing(object? sender, CancelEventArgs e)
+    {
+        if (!_isExiting && _minimizeToTray)
+        {
+            e.Cancel = true;
+            HideToTray();
+        }
     }
 
     private async void OnLoaded(object sender, RoutedEventArgs e)
@@ -67,10 +181,16 @@ public partial class MainWindow : Window
 
             string html = LoadEmbeddedHtml();
             WebView.CoreWebView2.NavigateToString(html);
+
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(2500);
+                await CheckUpdatesAsync();
+            });
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 $"Не удалось запустить WebView2: {ex.Message}\n\nУбедитесь, что установлен Microsoft Edge WebView2 Runtime.",
                 "Aurora Launcher",
                 MessageBoxButton.OK,
@@ -138,16 +258,28 @@ public partial class MainWindow : Window
                     break;
 
                 case "window:close":
-                    Dispatcher.Invoke(Close);
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (_minimizeToTray)
+                        {
+                            HideToTray();
+                        }
+                        else
+                        {
+                            QuitApplication();
+                        }
+                    });
                     break;
 
                 case "config:load":
                     HandleConfigLoad();
+                    SendToWeb(new { type = "app:version", payload = new { version = AutoUpdateService.CurrentVersion } });
                     break;
 
                 case "config:save":
                     if (root.TryGetProperty("payload", out var cfgPayload))
                     {
+                        SyncHostPrefs(cfgPayload);
                         HandleConfigSave(cfgPayload);
                     }
                     break;
@@ -168,6 +300,21 @@ public partial class MainWindow : Window
                     HandleCreateDesktopShortcut();
                     break;
 
+                case "update:check":
+                    _ = CheckUpdatesAsync();
+                    break;
+
+                case "update:download":
+                    _ = DownloadUpdateAsync();
+                    break;
+
+                case "update:install":
+                    if (_updater.ApplyAndRestart())
+                    {
+                        Dispatcher.Invoke(QuitApplication);
+                    }
+                    break;
+
                 case "external:open":
                     if (root.TryGetProperty("url", out var urlProp))
                     {
@@ -186,6 +333,90 @@ public partial class MainWindow : Window
         {
             SendToWeb(new { type = "error", message = ex.Message });
         }
+    }
+
+    private void SyncHostPrefs(JsonElement cfg)
+    {
+        if (cfg.ValueKind != JsonValueKind.Object) return;
+        if (cfg.TryGetProperty("minimizeToTray", out var mProp) &&
+            (mProp.ValueKind == JsonValueKind.True || mProp.ValueKind == JsonValueKind.False))
+        {
+            _minimizeToTray = mProp.GetBoolean();
+        }
+        if (cfg.TryGetProperty("lang", out var lProp) && lProp.ValueKind == JsonValueKind.String)
+        {
+            _currentLang = lProp.GetString() ?? "auto";
+        }
+    }
+
+    private async Task CheckUpdatesAsync()
+    {
+        string current = AutoUpdateService.CurrentVersion;
+        SendToWeb(new
+        {
+            type = "update:state",
+            payload = new UpdateStatePayload("checking", current, current, "", 0, 0, 0, "", "")
+        });
+
+        try
+        {
+            UpdateInfo info = await _updater.CheckForUpdateAsync();
+            _latestUpdate = info;
+            string nextState = _updater.HasReadyUpdate ? "ready" : (info.UpdateAvailable ? "available" : "up_to_date");
+            SendToWeb(new
+            {
+                type = "update:state",
+                payload = new UpdateStatePayload(
+                    nextState,
+                    info.CurrentVersion,
+                    info.LatestVersion,
+                    info.ReleaseNotes,
+                    0,
+                    0,
+                    0,
+                    "",
+                    info.DownloadUrl
+                )
+            });
+        }
+        catch (Exception ex)
+        {
+            SendToWeb(new
+            {
+                type = "update:state",
+                payload = new UpdateStatePayload("error", current, current, "", 0, 0, 0, ex.Message, "")
+            });
+        }
+    }
+
+    private async Task DownloadUpdateAsync()
+    {
+        if (_latestUpdate is null || !_latestUpdate.UpdateAvailable)
+        {
+            _latestUpdate = await _updater.CheckForUpdateAsync();
+        }
+        if (_latestUpdate is null || !_latestUpdate.UpdateAvailable) return;
+
+        var (ok, err) = await _updater.DownloadUpdateAsync(_latestUpdate, state =>
+        {
+            SendToWeb(new { type = "update:state", payload = state });
+        });
+
+        SendToWeb(new
+        {
+            type = "update:state",
+            payload = new UpdateStatePayload(
+                ok ? "ready" : "error",
+                _latestUpdate.CurrentVersion,
+                _latestUpdate.LatestVersion,
+                _latestUpdate.ReleaseNotes,
+                ok ? 100 : 0,
+                0,
+                0,
+                ok ? "" : err,
+                _latestUpdate.DownloadUrl
+            )
+        });
     }
 
     private async Task StartDiscordLoginAsync()
@@ -245,11 +476,7 @@ public partial class MainWindow : Window
                     string jsonStr = Encoding.UTF8.GetString(Convert.FromBase64String(pad));
                     var userObj = JsonSerializer.Deserialize<JsonElement>(jsonStr);
                     SendToWeb(new { type = "auth:success", payload = userObj });
-                    Dispatcher.Invoke(() =>
-                    {
-                        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
-                        Activate();
-                    });
+                    Dispatcher.Invoke(RestoreFromTray);
                     return;
                 }
 
@@ -322,6 +549,7 @@ public partial class MainWindow : Window
             {
                 string raw = File.ReadAllText(ConfigFile);
                 var data = JsonSerializer.Deserialize<JsonElement>(raw);
+                SyncHostPrefs(data);
                 SendToWeb(new { type = "config:loaded", payload = data });
                 return;
             }
@@ -341,6 +569,7 @@ public partial class MainWindow : Window
                 pakCount = 0,
                 theme = "oled",
                 compactSidebar = false,
+                minimizeToTray = true,
                 lang = "auto",
                 anim3d = true,
                 animStars = true,
