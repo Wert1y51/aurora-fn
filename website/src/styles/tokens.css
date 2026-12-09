@@ -1,39 +1,18 @@
 :root {
   color-scheme: dark;
 
-  /* Zero Point deep midnight cosmic void */
-  --bg: #03050c;
-  --surface: #080b16;
+  /* Minimalist monochrome obsidian palette */
+  --bg: #000000;
+  --surface: #0a0a0c;
 
   /* Typography colors */
   --ink: #ffffff;
-  --ink-secondary: #9aa4b8;
-  --ink-muted: #5d677d;
+  --ink-secondary: #8a8f98;
+  --ink-muted: #555b66;
 
   /* Hairlines */
-  --line: rgba(165, 200, 255, 0.11);
-  --line-strong: rgba(165, 200, 255, 0.24);
-
-  /* Rift Ribbon palette (Cyan -> Electric Blue -> Violet -> Magenta-Pink) */
-  --sx-cyan: #5ee7ff;
-  --sx-blue: #4f8cff;
-  --sx-violet: #b66dff;
-  --sx-pink: #f466e6;
-  --sx-ribbon: linear-gradient(90deg, #5ee7ff 0%, #7d8cff 38%, #c76bff 72%, #f466e6 100%);
-  --sx-ribbon-soft: linear-gradient(
-    90deg,
-    rgba(94, 231, 255, 0.42) 0%,
-    rgba(182, 109, 255, 0.42) 55%,
-    rgba(244, 102, 230, 0.42) 100%
-  );
-  --sx-ribbon-fade: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(94, 231, 255, 0.35) 24%,
-    rgba(199, 107, 255, 0.45) 55%,
-    rgba(244, 102, 230, 0.35) 78%,
-    transparent 100%
-  );
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
 
   /* Typography */
   --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;

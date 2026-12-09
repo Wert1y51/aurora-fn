@@ -1,4 +1,4 @@
-/* Zero Point Ribbon-Themed Minimalist Buttons */
+/* Pure Monochrome Minimalist Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -15,10 +15,8 @@
   white-space: nowrap;
   transition:
     transform var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
@@ -31,37 +29,28 @@
   cursor: not-allowed;
 }
 
-/* Primary Hero Download CTA — crisp solid white with cyan-magenta silk halo */
+/* Primary Hero Download CTA */
 .btn-download {
   background: #ffffff;
-  color: #03050c;
+  color: #000000;
   font-weight: 600;
 }
 
 .btn-download:hover {
-  background: #ffffff;
-  box-shadow:
-    -8px 0 26px rgba(94, 231, 255, 0.28),
-    8px 0 26px rgba(244, 102, 230, 0.28);
+  background: #e8eaed;
   transform: translateY(-1px);
 }
 
-/* Secondary Ghost Outline — razor-thin cyan -> violet -> magenta ribbon border */
+/* Secondary Ghost Outline */
 .btn-secondary {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#03050c, #03050c) padding-box,
-    var(--sx-ribbon-soft) border-box;
+  background: transparent;
   color: #ffffff;
+  border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  background:
-    linear-gradient(#090d1b, #090d1b) padding-box,
-    var(--sx-ribbon) border-box;
-  box-shadow:
-    -6px 0 20px rgba(94, 231, 255, 0.16),
-    6px 0 20px rgba(244, 102, 230, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.4);
   transform: translateY(-1px);
 }
 
@@ -70,33 +59,26 @@
   min-height: 34px;
   padding: 0 16px;
   font-size: 0.84rem;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#03050c, #03050c) padding-box,
-    var(--sx-ribbon-soft) border-box;
-  color: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  border-color: var(--line-strong);
 }
 
 .btn-header:hover {
-  background:
-    linear-gradient(#090d1b, #090d1b) padding-box,
-    var(--sx-ribbon) border-box;
+  border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
 }
 
 /* Modal Submit Button */
 .btn-primary {
   background: #ffffff;
-  color: #03050c;
+  color: #000000;
   font-weight: 600;
   width: 100%;
 }
 
 .btn-primary:hover {
-  background: #ffffff;
-  box-shadow:
-    -6px 0 22px rgba(94, 231, 255, 0.25),
-    6px 0 22px rgba(244, 102, 230, 0.25);
+  background: #e8eaed;
   transform: translateY(-1px);
 }
 
@@ -120,10 +102,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#03050c, #03050c) padding-box,
-    var(--sx-ribbon-soft) border-box;
+  border: 1px solid var(--line-strong);
+  background: #000000;
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -135,8 +115,8 @@
   transition:
     opacity 280ms var(--ease-out),
     transform 280ms var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .scroll-top-btn.is-shown {
@@ -146,29 +126,20 @@
 }
 
 .scroll-top-btn:hover {
-  background:
-    linear-gradient(#0b1020, #0b1020) padding-box,
-    var(--sx-ribbon) border-box;
-  box-shadow:
-    -4px 0 18px rgba(94, 231, 255, 0.22),
-    4px 0 18px rgba(244, 102, 230, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: #0f1014;
   transform: translate3d(0, -2px, 0) scale(1.03);
 }
 
-/* Clean Ribbon-Bordered Modal Dialogs */
+/* Clean Monochrome Modal Dialogs */
 dialog.aurora-dialog {
   width: min(440px, calc(100vw - 32px));
   padding: 0;
-  border: 1px solid transparent;
+  border: 1px solid var(--line-strong);
   border-radius: 18px;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    var(--sx-ribbon-soft) border-box;
+  background: var(--surface);
   color: var(--ink);
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.88),
-    -12px 0 40px rgba(94, 231, 255, 0.08),
-    12px 0 40px rgba(244, 102, 230, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
   opacity: 0;
   transform: translateY(14px) scale(0.98);
   transition:
@@ -255,7 +226,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 .dialog-close:hover {
-  border-color: var(--sx-cyan);
+  border-color: var(--ink);
   color: var(--ink);
 }
 
@@ -294,7 +265,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .dl-step-num {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: var(--sx-cyan);
+  color: var(--ink-muted);
   padding-top: 2px;
 }
 
@@ -317,7 +288,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #03050c;
+  background: #000000;
   color: var(--ink);
   font-size: 0.92rem;
   transition: border-color var(--duration-fast) var(--ease-out);
@@ -325,7 +296,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 
 .field input:focus {
   outline: none;
-  border-color: var(--sx-cyan);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .dialog-divider {
@@ -342,14 +313,14 @@ dialog.aurora-dialog[data-closing]::backdrop {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--sx-ribbon-fade);
+  background: var(--line);
 }
 
 .auth-error {
   min-height: 20px;
   margin: 6px 0 12px;
   font-size: 0.84rem;
-  color: #f472b6;
+  color: #f87171;
 }
 
 .dialog-note {
