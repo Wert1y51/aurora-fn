@@ -183,9 +183,29 @@ export function initStarfield() {
     isRift: Math.random() > 0.65,
   }));
 
-  // 4. Shooting meteors
+  // 4. Shooting meteors & occasional distant Season X rocket contrails
   const meteors = [];
   let nextMeteorAt = 1.4 + Math.random() * 2.0;
+
+  const rockets = [];
+  let nextRocketAt = 4.2 + Math.random() * 3.0;
+
+  const spawnRocketTrail = (nowSec) => {
+    const startX = width * (0.16 + Math.random() * 0.68);
+    const startY = height * 0.96;
+    const endX = startX + (Math.random() - 0.5) * width * 0.14;
+    const endY = height * (0.14 + Math.random() * 0.22);
+    rockets.push({
+      startX,
+      startY,
+      ctrlX: (startX + endX) * 0.5 + (Math.random() - 0.5) * 90,
+      ctrlY: (startY + endY) * 0.5 - 40,
+      endX,
+      endY,
+      duration: 3.4 + Math.random() * 1.4,
+      bornAt: nowSec,
+    });
+  };
 
   const spawnShootingMeteor = (nowSec) => {
     const startX = width * (0.18 + Math.random() * 0.68);
@@ -390,6 +410,26 @@ export function initStarfield() {
     ctx.lineWidth = 2.0;
     for (const rcrack of riftCracks) strokePolyline(rcrack);
 
+    // E2. Subtle metallic capsule cocoon tucked inside the lower-left meteor fracture
+    ctx.save();
+    ctx.translate(-9, 10);
+    ctx.rotate(-0.48);
+    ctx.fillStyle = '#202b3d';
+    ctx.strokeStyle = `rgba(155, 195, 235, ${(0.45 + 0.2 * riftPulse).toFixed(3)})`;
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 7.5, 4.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = `rgba(92, 230, 255, ${(0.55 + 0.35 * riftPulse).toFixed(3)})`;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(-4, 0);
+    ctx.lineTo(4, 0);
+    ctx.stroke();
+    ctx.restore();
+
     // F. 10 Zero-Gravity floating debris shards frozen around the meteor
     for (const sh of debrisShards) {
       const sy = sh.oy + Math.sin(t * sh.speed + sh.phase) * sh.bobAmp;
@@ -483,6 +523,25 @@ export function initStarfield() {
       ctx.fill();
     }
 
+    // 2b. Distant Season X Rift Beacon horizon beams (ultra-subtle vertical pillars)
+    const beaconPositions = [0.14, 0.87];
+    for (let b = 0; b < beaconPositions.length; b++) {
+      const bx = width * beaconPositions[b];
+      const beamAlpha = 0.065 + 0.035 * Math.sin(t * 0.9 + b * 2.1);
+      const beamH = height * 0.72;
+      const beamGrad = ctx.createLinearGradient(bx, height, bx, height - beamH);
+      beamGrad.addColorStop(0, `rgba(92, 230, 255, ${beamAlpha.toFixed(3)})`);
+      beamGrad.addColorStop(0.55, `rgba(167, 123, 255, ${(beamAlpha * 0.5).toFixed(3)})`);
+      beamGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+      ctx.strokeStyle = beamGrad;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(bx, height);
+      ctx.lineTo(bx, height - beamH);
+      ctx.stroke();
+    }
+
     // 3. Season X Sky Rifts
     for (const rift of rifts) {
       drawSkyRift(rift, t, scrollY);
@@ -535,6 +594,57 @@ export function initStarfield() {
       ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(headX, headY, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 6. Occasional distant Season X Rocket contrail arcing into the sky
+    if (t >= nextRocketAt) {
+      spawnRocketTrail(t);
+      nextRocketAt = t + 7.0 + Math.random() * 4.0;
+    }
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const rk = rockets[i];
+      const age = t - rk.bornAt;
+      if (age >= rk.duration) {
+        rockets.splice(i, 1);
+        continue;
+      }
+
+      const p = age / rk.duration;
+      const alpha = Math.sin(p * Math.PI) * 0.48;
+      const ptAt = (u) => {
+        const inv = 1 - u;
+        return {
+          x: inv * inv * rk.startX + 2 * inv * u * rk.ctrlX + u * u * rk.endX,
+          y: inv * inv * rk.startY + 2 * inv * u * rk.ctrlY + u * u * rk.endY,
+        };
+      };
+
+      const head = ptAt(p);
+      const tailP = Math.max(0, p - 0.18);
+      const tail = ptAt(tailP);
+
+      const rkGrad = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+      rkGrad.addColorStop(0, `rgba(235, 252, 255, ${alpha.toFixed(3)})`);
+      rkGrad.addColorStop(0.5, `rgba(92, 230, 255, ${(alpha * 0.45).toFixed(3)})`);
+      rkGrad.addColorStop(1, 'rgba(92, 230, 255, 0)');
+
+      ctx.strokeStyle = rkGrad;
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const steps = 10;
+      for (let s = 0; s <= steps; s++) {
+        const pt = ptAt(tailP + ((p - tailP) * s) / steps);
+        if (s === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 1.2).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 1.35, 0, Math.PI * 2);
       ctx.fill();
     }
   };
