@@ -635,3 +635,14 @@ dialog.aurora-dialog[data-closing]::backdrop {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.74);
 }
+
+
+.dl-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.dl-actions .btn {
+  width: 100%;
+  text-decoration: none;
+}

@@ -388,19 +388,30 @@
           </li>
         </ol>
 
-        <div class="dl-ready-box" id="dl-ready-box" hidden>
-          <span class="dl-ready-dot" aria-hidden="true"></span>
-          <span id="dl-ready-text"></span>
-        </div>
+        <div class="dl-actions">
+          <div class="dl-ready-box" id="dl-ready-box" hidden>
+            <span class="dl-ready-dot" aria-hidden="true"></span>
+            <span id="dl-ready-text"></span>
+          </div>
 
-        <button
-          type="button"
-          class="btn btn-primary"
-          id="dl-open-auth-btn"
-          data-i18n="dl.btnAuth"
-        >
-          Войти через Discord
-        </button>
+          <a
+            class="btn btn-primary"
+            id="dl-launcher-link"
+            href="https://github.com/Wert1y51/aurora-fn/releases/latest/download/AuroraLauncher.exe"
+            download="AuroraLauncher.exe"
+          >
+            Скачать AuroraLauncher.exe
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="dl-open-auth-btn"
+            data-i18n="dl.btnAuth"
+          >
+            Войти через Discord
+          </button>
+        </div>
       </div>
     </dialog>
 
