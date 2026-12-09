@@ -81,23 +81,23 @@ main,
   padding-inline: clamp(20px, 4.5vw, 48px);
 }
 
-/* Understated bidirectional scroll reveal (scroll DOWN & scroll UP) */
+/* Smooth buttery bidirectional scroll reveal (scroll DOWN & scroll UP) */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 36px, 0);
+  transform: translate3d(0, 42px, 0);
   transition:
-    opacity 760ms var(--ease-smooth),
-    transform 760ms var(--ease-smooth);
+    opacity 920ms var(--ease-smooth),
+    transform 920ms var(--ease-smooth);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
 [data-reveal][data-exit='top'] {
-  transform: translate3d(0, -36px, 0);
+  transform: translate3d(0, -42px, 0);
 }
 
 [data-reveal][data-exit='bottom'] {
-  transform: translate3d(0, 36px, 0);
+  transform: translate3d(0, 42px, 0);
 }
 
 [data-reveal].is-visible {

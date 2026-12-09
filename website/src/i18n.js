@@ -8,67 +8,56 @@ const DICT = {
     'header.auth': 'Войти',
 
     'hero.subtitle': 'Сезон X',
-    'hero.tagline': 'Возвращение финала Первой главы в чистом, современном исполнении.',
     'hero.download': 'Скачать лаунчер',
     'hero.auth': 'Войти через Discord',
 
     'about.label': 'О проекте',
-    'about.statement':
-      'Aurora FN — независимый проект сообщества, созданный вернуть живые эмоции и атмосферу финала Первой главы без визуального шума и лишних экранов.',
+    'about.statement': 'Aurora FN — независимый проект сообщества, возвращающий атмосферу десятого сезона.',
 
     'b1.title': 'Версия игры',
-    'b1.body':
-      'Оригинальный билд финала Первой главы — классическая баллистика, привычная скорость строительства, аутентичная физика и атмосфера того самого сезона без лишних правок.',
+    'b1.body': 'Оригинальный билд финала Первой главы с классической механикой стрельбы и строительства.',
 
     'b2.title': 'Как зайти в игру',
-    'b2.lead': 'Четыре простых шага от регистрации до высадки на остров:',
-    'step1.title': 'Войди в свой Discord-аккаунт',
-    'step1.body': 'Авторизуйся на сайте или в лаунчере, чтобы активировать игровой профиль Aurora.',
-    'step2.title': 'Скачай Aurora Launcher',
-    'step2.body': 'Загрузи лёгкий Windows-лаунчер для быстрого обновления и запуска клиента.',
-    'step3.title': 'Загрузи игровой билд',
-    'step3.body': 'Выбери папку установки внутри лаунчера и дождись загрузки файлов игры.',
+    'step1.title': 'Войди в Discord',
+    'step1.body': 'Привяжи аккаунт на сайте или в лаунчере.',
+    'step2.title': 'Скачай лаунчер',
+    'step2.body': 'Установи Aurora Launcher для Windows.',
+    'step3.title': 'Загрузи билд',
+    'step3.body': 'Скачай файлы игры прямо внутри лаунчера.',
     'step4.title': 'Запускай игру',
-    'step4.body': 'Нажми «Играть» в лаунчере — вход в лобби произойдёт автоматически.',
+    'step4.body': 'Нажми «Играть» и заходи в лобби.',
 
     'b3.title': 'Режимы игры',
-    'b3.body':
-      'Соревновательные матчи с высоким темпом с первых секунд для сольной и командной игры:',
 
     'faq.title': 'Частые вопросы',
-    'faq.q1': 'Как войти в свой игровой профиль?',
-    'faq.a1':
-      'Вход выполняется только через Discord-аккаунт — профиль автоматически привязывается к сайту и Windows-лаунчеру.',
+    'faq.q1': 'Как войти в игровой профиль?',
+    'faq.a1': 'Вход выполняется только через Discord-аккаунт на сайте или в лаунчере.',
     'faq.q2': 'Какие режимы сейчас открыты?',
-    'faq.a2':
-      'Сейчас открыты два соревновательных режима: Solo Light Game Arena и Duo Light Game Arena.',
+    'faq.a2': 'Доступны режимы Solo Light Game Arena и Duo Light Game Arena.',
     'faq.q3': 'Официальный статус и авторские права',
     'faq.a3':
       'Aurora FN является независимым некоммерческим проектом сообщества и не связан с Epic Games, Inc. или игрой Fortnite, не спонсируется и не одобрен ими. Часть используемых материалов является товарными знаками и/или объектами авторского права, принадлежащими Epic Games, Inc. Все права сохранены за их правообладателями.',
 
     'cta.title': 'Готов вернуться в Сезон X?',
-    'cta.sub':
-      'Верни те самые впечатления Первой главы — живой азарт, знакомую атмосферу и дух десятого сезона.',
+    'cta.sub': 'Верни те самые впечатления Первой главы.',
     'cta.btn': 'Скачать лаунчер',
 
     'footer.legal':
       'Aurora FN является независимым некоммерческим проектом сообщества и не связан с Epic Games, Inc. или игрой Fortnite, не спонсируется и не одобрен ими. Часть используемых материалов является товарными знаками и/или объектами авторского права, принадлежащими Epic Games, Inc. Все права сохранены за их правообладателями.',
 
     'dl.title': 'Скачать Aurora Launcher',
-    'dl.sub': 'Быстрый старт за три простых шага:',
-    'dl.s1': 'Войди в свой Discord-аккаунт на сайте или прямо в лаунчере.',
+    'dl.sub': 'Быстрый старт за три шага:',
+    'dl.s1': 'Войди в Discord на сайте или в лаунчере.',
     'dl.s2': 'Скачай и запусти Aurora Launcher для Windows.',
-    'dl.s3': 'Загрузи игровой билд внутри лаунчера и нажми «Играть».',
+    'dl.s3': 'Загрузи билд в лаунчере и нажми «Играть».',
     'dl.btnAuth': 'Войти через Discord',
 
     'dialog.title': 'Вход через Discord',
-    'dialog.sub': 'Авторизуйся через свой Discord-аккаунт, чтобы активировать профиль Aurora.',
+    'dialog.sub': 'Авторизуйся через Discord для входа в профиль Aurora.',
     'dialog.nickLabel': 'Никнейм в игре',
     'dialog.discordBtn': 'Войти через Discord',
-    'dialog.note':
-      'Профиль автоматически синхронизируется между сайтом и Windows-лаунчером Aurora.',
     'dialog.profileTitle': 'Профиль активен',
-    'dialog.profileNote': 'Твой аккаунт подключён и готов к запуску игры в лаунчере.',
+    'dialog.profileNote': 'Аккаунт подключён и готов к запуску игры.',
     'dialog.logoutBtn': 'Выйти из аккаунта',
   },
   en: {
@@ -80,67 +69,56 @@ const DICT = {
     'header.auth': 'Sign In',
 
     'hero.subtitle': 'Season X',
-    'hero.tagline': 'The Chapter 1 finale, restored in a clean, focused form.',
     'hero.download': 'Download Launcher',
     'hero.auth': 'Sign in with Discord',
 
     'about.label': 'About the Project',
-    'about.statement':
-      'Aurora FN is an independent community project built to bring back the true feeling and energy of the Chapter 1 finale without visual noise or clutter.',
+    'about.statement': 'Aurora FN is an independent community project bringing back the atmosphere of Season X.',
 
     'b1.title': 'Game Build',
-    'b1.body':
-      'Authentic Chapter 1 final build — classic ballistics, responsive building speed, original movement physics, and untouched seasonal pacing.',
+    'b1.body': 'Authentic Chapter 1 final build with classic gunplay and building mechanics.',
 
     'b2.title': 'How to Join',
-    'b2.lead': 'Four simple steps from sign-in to dropping onto the island:',
     'step1.title': 'Sign in with Discord',
-    'step1.body': 'Authorize on the website or inside the launcher to activate your Aurora profile.',
-    'step2.title': 'Download Aurora Launcher',
-    'step2.body': 'Grab the lightweight Windows launcher for quick updates and one-click launch.',
-    'step3.title': 'Download the Game Build',
-    'step3.body': 'Pick your install folder inside the launcher and let the build download.',
+    'step1.body': 'Link your account on the website or in the launcher.',
+    'step2.title': 'Download Launcher',
+    'step2.body': 'Install Aurora Launcher for Windows.',
+    'step3.title': 'Download Build',
+    'step3.body': 'Fetch the game files directly inside the launcher.',
     'step4.title': 'Launch & Play',
-    'step4.body': 'Press Play in the launcher — you will drop straight into the lobby.',
+    'step4.body': 'Press Play and drop straight into the lobby.',
 
     'b3.title': 'Game Modes',
-    'b3.body':
-      'Fast-paced competitive matches for solo and duo play right from the first drop:',
 
     'faq.title': 'Frequently Asked Questions',
-    'faq.q1': 'How do I sign in to my profile?',
-    'faq.a1':
-      'Sign-in is exclusively via Discord — your player profile syncs seamlessly between the website and Windows launcher.',
-    'faq.q2': 'Which game modes are available right now?',
-    'faq.a2':
-      'Solo Light Game Arena and Duo Light Game Arena are currently available for competitive matches.',
-    'faq.q3': 'Official status & intellectual property notice',
+    'faq.q1': 'How do I sign in?',
+    'faq.a1': 'Sign-in is exclusively through your Discord account on the website or launcher.',
+    'faq.q2': 'Which game modes are available?',
+    'faq.a2': 'Solo Light Game Arena and Duo Light Game Arena are currently live.',
+    'faq.q3': 'Official status & copyright notice',
     'faq.a3':
       'Aurora FN is an independent, non-commercial community project and is not affiliated with, sponsored by, or endorsed by Epic Games, Inc. or Fortnite. Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by their respective owners.',
 
     'cta.title': 'Ready to return to Season X?',
-    'cta.sub':
-      'Bring back the true Chapter 1 memories — sharp battles, familiar atmosphere, and the spirit of Season X.',
+    'cta.sub': 'Bring back those classic Chapter 1 memories.',
     'cta.btn': 'Download Launcher',
 
     'footer.legal':
       'Aurora FN is an independent, non-commercial community project and is not affiliated with, sponsored by, or endorsed by Epic Games, Inc. or Fortnite. Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by their respective owners.',
 
     'dl.title': 'Download Aurora Launcher',
-    'dl.sub': 'Jump in with three simple steps:',
-    'dl.s1': 'Sign in with your Discord account here or inside the launcher.',
+    'dl.sub': 'Three quick steps:',
+    'dl.s1': 'Sign in with Discord here or in the launcher.',
     'dl.s2': 'Download and open Aurora Launcher for Windows.',
-    'dl.s3': 'Download the game build inside the launcher and press Play.',
+    'dl.s3': 'Download the build inside the launcher and press Play.',
     'dl.btnAuth': 'Sign in with Discord',
 
     'dialog.title': 'Sign in with Discord',
-    'dialog.sub': 'Authorize with your Discord account to activate your Aurora player profile.',
+    'dialog.sub': 'Authorize via Discord to activate your Aurora profile.',
     'dialog.nickLabel': 'In-game nickname',
     'dialog.discordBtn': 'Continue with Discord',
-    'dialog.note':
-      'Your profile syncs automatically between the website and the Windows launcher.',
     'dialog.profileTitle': 'Profile Active',
-    'dialog.profileNote': 'Your Discord account is connected and ready for the launcher.',
+    'dialog.profileNote': 'Your Discord account is connected and ready.',
     'dialog.logoutBtn': 'Sign Out',
   },
 };

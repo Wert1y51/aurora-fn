@@ -2,8 +2,8 @@ import * as THREE from 'three';
 
 /**
  * Sculptural 3D Architectural Letter "A" Hero Centerpiece —
- * Machined obsidian-titanium geometry with full 360° studio softbox strips so top,
- * bottom, left, and right bevels catch gleaming silver reflections as it turns.
+ * Machined obsidian-titanium geometry with full zenith/nadir + 360° studio softboxes
+ * and crisp chamfered edge shimmer so top, bottom, and side bevels gleam at every angle.
  */
 function buildStudioEnvMap(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -23,17 +23,23 @@ function buildStudioEnvMap(renderer) {
     envScene.add(mesh);
   };
 
-  // Full 360° overhead, under-floor, front/back, and left/right studio softbox strips
-  makeStrip(0xffffff, 4.4, 16, 4.5, [0, 7.5, 5.5], [Math.PI * 0.36, 0, 0]);
-  makeStrip(0xe6eeff, 3.8, 16, 4.5, [0, -7.5, 5.5], [-Math.PI * 0.36, 0, 0]);
-  makeStrip(0xffffff, 3.8, 16, 4.2, [0, 7.5, -5.5], [-Math.PI * 0.64, 0, 0]);
-  makeStrip(0xdce6ff, 3.4, 16, 4.2, [0, -7.5, -5.5], [Math.PI * 0.64, 0, 0]);
-  makeStrip(0xdce6ff, 3.2, 5, 14, [-10, 0, 4], [0, Math.PI * 0.38, 0]);
-  makeStrip(0xffffff, 3.2, 5, 14, [10, 0, 4], [0, -Math.PI * 0.38, 0]);
-  makeStrip(0xc8d6f0, 2.2, 5, 14, [-8, 0, -7], [0, Math.PI * 0.72, 0]);
-  makeStrip(0xc8d6f0, 2.2, 5, 14, [8, 0, -7], [0, -Math.PI * 0.72, 0]);
+  // Large zenith ceiling & nadir floor softboxes so straight-up/down bevels ALWAYS gleam
+  makeStrip(0xffffff, 5.2, 26, 26, [0, 9, 0], [Math.PI * 0.5, 0, 0]);
+  makeStrip(0xeaf0ff, 4.8, 26, 26, [0, -9, 0], [-Math.PI * 0.5, 0, 0]);
 
-  const rt = pmrem.fromScene(envScene, 0.035);
+  // Angled front & back top/bottom rim strips for continuous metallic sweeps
+  makeStrip(0xffffff, 4.2, 18, 5, [0, 7.5, 6], [Math.PI * 0.34, 0, 0]);
+  makeStrip(0xe6eeff, 3.8, 18, 5, [0, -7.5, 6], [-Math.PI * 0.34, 0, 0]);
+  makeStrip(0xffffff, 3.8, 18, 4.5, [0, 7.5, -6], [-Math.PI * 0.66, 0, 0]);
+  makeStrip(0xdce6ff, 3.5, 18, 4.5, [0, -7.5, -6], [Math.PI * 0.66, 0, 0]);
+
+  // Left & right side studio key strips
+  makeStrip(0xdce6ff, 3.2, 5, 16, [-10, 0, 4], [0, Math.PI * 0.38, 0]);
+  makeStrip(0xffffff, 3.2, 5, 16, [10, 0, 4], [0, -Math.PI * 0.38, 0]);
+  makeStrip(0xc8d6f0, 2.2, 5, 16, [-8, 0, -7], [0, Math.PI * 0.72, 0]);
+  makeStrip(0xc8d6f0, 2.2, 5, 16, [8, 0, -7], [0, -Math.PI * 0.72, 0]);
+
+  const rt = pmrem.fromScene(envScene, 0.03);
   pmrem.dispose();
   return rt.texture;
 }
@@ -89,7 +95,7 @@ export function initLetterA3D() {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.28;
+  renderer.toneMappingExposure = 1.32;
 
   const scene = new THREE.Scene();
   scene.environment = buildStudioEnvMap(renderer);
@@ -98,22 +104,22 @@ export function initLetterA3D() {
   camera.position.set(0, 0.05, 6.2);
 
   // Full top, bottom, left, and right studio directional lighting
-  const hemi = new THREE.HemisphereLight(0xf4f7ff, 0x161b26, 0.85);
+  const hemi = new THREE.HemisphereLight(0xf6f8ff, 0x202636, 0.95);
   scene.add(hemi);
 
-  const topKey = new THREE.DirectionalLight(0xffffff, 2.6);
+  const topKey = new THREE.DirectionalLight(0xffffff, 2.8);
   topKey.position.set(0, 8, 5);
   scene.add(topKey);
 
-  const bottomRim = new THREE.DirectionalLight(0xe4ecff, 2.4);
+  const bottomRim = new THREE.DirectionalLight(0xeaf0ff, 2.6);
   bottomRim.position.set(0, -8, 5);
   scene.add(bottomRim);
 
-  const leftRim = new THREE.DirectionalLight(0xffffff, 2.2);
+  const leftRim = new THREE.DirectionalLight(0xffffff, 2.1);
   leftRim.position.set(-6, 2, 4);
   scene.add(leftRim);
 
-  const rightRim = new THREE.DirectionalLight(0xdce7ff, 2.2);
+  const rightRim = new THREE.DirectionalLight(0xdce7ff, 2.1);
   rightRim.position.set(6, -1, -4);
   scene.add(rightRim);
 
@@ -121,13 +127,23 @@ export function initLetterA3D() {
   const material = new THREE.MeshPhysicalMaterial({
     color: 0x161922,
     metalness: 0.92,
-    roughness: 0.15,
+    roughness: 0.14,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 1.75,
+    clearcoatRoughness: 0.07,
+    envMapIntensity: 1.85,
   });
 
   const letterMesh = new THREE.Mesh(geometry, material);
+
+  // Crisp subtle edge shimmer so top apex, bottom feet, and crossbar bevels stay defined
+  const edgesGeo = new THREE.EdgesGeometry(geometry, 24);
+  const edgesMat = new THREE.LineBasicMaterial({
+    color: 0xeaf1ff,
+    transparent: true,
+    opacity: 0.28,
+  });
+  letterMesh.add(new THREE.LineSegments(edgesGeo, edgesMat));
+
   scene.add(letterMesh);
 
   const resize = () => {
@@ -152,8 +168,8 @@ export function initLetterA3D() {
     const t = (now - start) * 0.001;
 
     letterMesh.rotation.y = t * 0.42;
-    letterMesh.rotation.x = Math.sin(t * 0.55) * 0.11;
-    letterMesh.position.y = Math.sin(t * 0.9) * 0.06;
+    letterMesh.rotation.x = Math.sin(t * 0.55) * 0.14;
+    letterMesh.position.y = Math.sin(t * 0.85) * 0.05;
 
     renderer.render(scene, camera);
   };

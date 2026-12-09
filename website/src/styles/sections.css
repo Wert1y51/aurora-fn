@@ -131,33 +131,17 @@
 }
 
 /* =========================================================
-   SEAMLESS ATMOSPHERIC CHAPTERS (NO Divider Lines)
+   SEAMLESS PURE-BLACK CHAPTERS (ZERO lines, continuous scroll focus)
    ========================================================= */
 .chapter-section {
   position: relative;
   padding: clamp(92px, 13vh, 152px) 0;
   background: transparent;
-}
-
-.chapter-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(820px, 92vw);
-  height: 160px;
-  background: radial-gradient(
-    ellipse 58% 100% at 50% 0%,
-    rgba(255, 255, 255, 0.038) 0%,
-    rgba(255, 255, 255, 0.01) 50%,
-    transparent 78%
-  );
-  pointer-events: none;
+  will-change: transform, opacity;
 }
 
 /* =========================================================
-   HERO — Swiss Split Stage with 360° Lit 3D Letter A
+   HERO — Swiss Split Stage with 360° Gleaming 3D Letter A
    ========================================================= */
 .hero {
   position: relative;
@@ -191,7 +175,7 @@
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 7vw, 5.8rem);
+  font-size: clamp(3.3rem, 7.2vw, 6rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -208,16 +192,8 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
-.hero-tagline {
-  margin: 22px 0 0;
-  max-width: 440px;
-  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
 .hero-actions {
-  margin-top: 34px;
+  margin-top: 38px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -230,6 +206,7 @@
   place-items: center;
   pointer-events: none;
   user-select: none;
+  will-change: transform, opacity;
 }
 
 .hero-letter-canvas {
@@ -254,7 +231,7 @@
   margin: 20px 0 0;
   max-width: 960px;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.8vw, 3rem);
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -322,7 +299,7 @@
 /* GRAND VERTICAL 4-STEP TUTORIAL PLAN (Block 2) */
 .plan-list {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 14px 0 0;
   padding: 0 0 0 28px;
   position: relative;
   display: grid;
@@ -390,7 +367,7 @@
 
 /* PURE OPEN TYPOGRAPHIC GAME MODES (Block 3 — zero matte cards, zero extra tags) */
 .modes-showcase {
-  margin-top: 20px;
+  margin-top: 10px;
   display: grid;
   gap: 22px;
 }
@@ -398,15 +375,15 @@
 .mode-open-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.55rem, 3.3vw, 2.45rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   color: #ffffff;
-  transition: transform 280ms var(--ease-out), color 280ms var(--ease-out);
+  transition: transform 320ms var(--ease-smooth), color 280ms var(--ease-out);
 }
 
 .mode-open-name:hover {
-  transform: translateX(8px);
+  transform: translateX(10px);
 }
 
 /* =========================================================
@@ -420,7 +397,6 @@
 
 .faq-item {
   border-radius: 12px;
-  transition: background-color 280ms var(--ease-out);
 }
 
 .faq-trigger {
@@ -563,10 +539,6 @@
   .hero-content {
     align-items: center;
     text-align: center;
-  }
-
-  .hero-tagline {
-    margin-inline: auto;
   }
 
   .hero-actions {

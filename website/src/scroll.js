@@ -1,26 +1,16 @@
 /**
- * Silky Inertial Smooth Scroll + Bidirectional Reveal + Smooth FAQ Accordion + Chapter Rail
+ * Silky Weighted Inertial Smooth Scroll + Seamless Cinema-Grade Chapter Focus Transitions
+ * + Bidirectional Reveal + Smooth Animated FAQ Accordion
  */
 export function initScrollAnimations() {
   const header = document.querySelector('.site-header');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
   const heroContent = document.querySelector('.hero-content');
+  const heroLetterWrap = document.querySelector('.hero-letter-wrap');
+  const chapterSections = Array.from(document.querySelectorAll('.chapter-section'));
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
   const navLinks = Array.from(document.querySelectorAll('.header-nav a.nav-link'));
   const chapterDots = Array.from(document.querySelectorAll('.chapter-dot'));
-
-  const trackTargets = [
-    ...navLinks.map((el) => ({
-      el,
-      target: document.getElementById(el.getAttribute('href')?.slice(1) || ''),
-      href: el.getAttribute('href'),
-    })),
-    ...chapterDots.map((el) => ({
-      el,
-      target: document.getElementById(el.getAttribute('href')?.slice(1) || ''),
-      href: el.getAttribute('href'),
-    })),
-  ].filter((item) => item.target);
 
   // =========================================================
   // 1. Smooth Animated FAQ Accordion
@@ -36,7 +26,7 @@ export function initScrollAnimations() {
   });
 
   // =========================================================
-  // 2. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
+  // 2. Silky Inertial Scroll + Continuous Chapter Transitions
   // =========================================================
   let currentY = window.scrollY;
   let targetY = window.scrollY;
@@ -49,19 +39,46 @@ export function initScrollAnimations() {
   const clampY = (val) => Math.max(0, Math.min(getMaxScroll(), val));
 
   const updateScrollDrivenUI = (y) => {
+    const vh = Math.max(1, window.innerHeight);
     header?.classList.toggle('is-scrolled', y > 20);
     scrollTopBtn?.classList.toggle('is-shown', y > 280);
 
+    // Continuous Hero exit/return transition on scroll
+    const heroRatio = Math.min(1, Math.max(0, y / (vh * 0.78)));
     if (heroContent) {
-      const vh = Math.max(1, window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, y / (vh * 0.72)));
-      const liftY = -ratio * 56;
-      const fade = 1 - ratio * 0.85;
-      heroContent.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0)`;
+      const liftY = -heroRatio * 68;
+      const fade = 1 - heroRatio * 0.92;
+      const scale = 1 - heroRatio * 0.04;
+      heroContent.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
       heroContent.style.opacity = fade.toFixed(3);
     }
 
-    const probe = y + window.innerHeight * 0.34;
+    if (heroLetterWrap) {
+      const letterLift = -heroRatio * 48;
+      const letterScale = 1 - heroRatio * 0.08;
+      const letterFade = 1 - heroRatio * 0.86;
+      heroLetterWrap.style.transform = `translate3d(0, ${letterLift.toFixed(1)}px, 0) scale(${letterScale.toFixed(4)})`;
+      heroLetterWrap.style.opacity = letterFade.toFixed(3);
+    }
+
+    // Continuous seamless cinema focus fade & scale across chapters (zero lines needed)
+    for (const sec of chapterSections) {
+      const rect = sec.getBoundingClientRect();
+      const center = rect.top + rect.height * 0.5;
+      const signedDist = (center - vh * 0.5) / (vh * 0.9);
+      const absDist = Math.min(1, Math.abs(signedDist));
+      const smooth = Math.pow(Math.max(0, 1 - absDist), 1.35);
+
+      const opacity = 0.22 + 0.78 * smooth;
+      const scale = 0.975 + 0.025 * smooth;
+      const shiftY = signedDist * 16;
+
+      sec.style.opacity = opacity.toFixed(3);
+      sec.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    }
+
+    // Header nav & right-edge chapter rail active indicator
+    const probe = y + vh * 0.38;
     let activeNavId = '';
     for (const item of navLinks) {
       const id = item.getAttribute('href')?.slice(1);
@@ -91,10 +108,11 @@ export function initScrollAnimations() {
     const dt = lastTime ? Math.min(0.05, (now - lastTime) * 0.001) : 0.016;
     lastTime = now;
 
-    const ease = 1 - Math.exp(-7.2 * dt);
+    // Weighted silky exponential ease across 60Hz–240Hz
+    const ease = 1 - Math.exp(-6.2 * dt);
     const diff = targetY - currentY;
 
-    if (Math.abs(diff) < 0.4) {
+    if (Math.abs(diff) < 0.35) {
       currentY = targetY;
       window.scrollTo(0, currentY);
       updateScrollDrivenUI(currentY);
@@ -132,7 +150,7 @@ export function initScrollAnimations() {
       else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
 
       const base = isAnimating ? targetY : window.scrollY;
-      smoothScrollTo(base + delta * 1.1);
+      smoothScrollTo(base + delta * 1.12);
     },
     { passive: false },
   );
@@ -181,7 +199,7 @@ export function initScrollAnimations() {
   });
 
   // =========================================================
-  // 3. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
+  // 3. Bidirectional Staggered Reveal (Scroll Down & Up)
   // =========================================================
   const observer = new IntersectionObserver(
     (entries) => {
@@ -198,8 +216,8 @@ export function initScrollAnimations() {
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: '0px 0px -6% 0px',
+      threshold: 0.1,
+      rootMargin: '0px 0px -5% 0px',
     },
   );
 
@@ -222,5 +240,5 @@ export function initScrollAnimations() {
     observer.observe(el);
   });
 
-  if (trackTargets.length) updateScrollDrivenUI(window.scrollY);
+  updateScrollDrivenUI(window.scrollY);
 }
