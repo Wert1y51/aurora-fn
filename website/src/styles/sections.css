@@ -114,9 +114,9 @@
 }
 
 .hero-orb-wrap {
-  width: min(680px, 92vw);
-  aspect-ratio: 1 / 1;
-  margin: -12px auto -72px;
+  width: min(920px, 96vw);
+  aspect-ratio: 16 / 9;
+  margin: -24px auto -64px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -389,7 +389,7 @@
   }
 
   .hero-orb-wrap {
-    width: min(360px, 84vw);
+    width: 98vw;
     margin-bottom: -24px;
   }
 
