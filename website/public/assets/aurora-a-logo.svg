@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#171922" />
-      <stop offset="100%" stop-color="#050608" />
+    <linearGradient id="obsidianFill" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14161e" />
+      <stop offset="55%" stop-color="#08090d" />
+      <stop offset="100%" stop-color="#040507" />
     </linearGradient>
-    <linearGradient id="metalA" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bevelStroke" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="48%" stop-color="#cfd6e6" />
-      <stop offset="100%" stop-color="#7c8599" />
+      <stop offset="28%" stop-color="#b8c4d9" />
+      <stop offset="52%" stop-color="#697489" />
+      <stop offset="78%" stop-color="#dce4f2" />
+      <stop offset="100%" stop-color="#ffffff" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
   <path
     fill-rule="evenodd"
     clip-rule="evenodd"
-    d="M27.4 14H36.6L50 50H41.4L38.2 40.4H25.8L22.6 50H14L27.4 14ZM32 23.2L27.8 34.4H36.2L32 23.2Z"
-    fill="url(#metalA)"
+    d="M27.2 8H36.8L54 56H43.2L38.9 43.2H25.1L20.8 56H10L27.2 8ZM32 20.6L26.7 36.2H37.3L32 20.6Z"
+    fill="url(#obsidianFill)"
+    stroke="url(#bevelStroke)"
+    stroke-width="2.2"
+    stroke-linejoin="round"
   />
 </svg>

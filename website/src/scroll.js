@@ -1,23 +1,42 @@
 /**
- * Silky Inertial Smooth Scroll + Bidirectional Minimalist Reveal
- * Weighted wheel/anchor scrolling paired with rock-steady Zero Point centerpiece
- * and smooth bidirectional section reveals (scroll DOWN & scroll UP).
+ * Silky Inertial Smooth Scroll + Bidirectional Reveal + Smooth FAQ Accordion + Chapter Rail
  */
 export function initScrollAnimations() {
   const header = document.querySelector('.site-header');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
   const heroContent = document.querySelector('.hero-content');
   const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
-  const navLinks = Array.from(document.querySelectorAll('.header-nav .nav-link'));
-  const sections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href')?.slice(1);
-      return id ? document.getElementById(id) : null;
-    })
-    .filter(Boolean);
+  const navLinks = Array.from(document.querySelectorAll('.header-nav a.nav-link'));
+  const chapterDots = Array.from(document.querySelectorAll('.chapter-dot'));
+
+  const trackTargets = [
+    ...navLinks.map((el) => ({
+      el,
+      target: document.getElementById(el.getAttribute('href')?.slice(1) || ''),
+      href: el.getAttribute('href'),
+    })),
+    ...chapterDots.map((el) => ({
+      el,
+      target: document.getElementById(el.getAttribute('href')?.slice(1) || ''),
+      href: el.getAttribute('href'),
+    })),
+  ].filter((item) => item.target);
 
   // =========================================================
-  // 1. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
+  // 1. Smooth Animated FAQ Accordion
+  // =========================================================
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    trigger?.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+
+  // =========================================================
+  // 2. Silky Inertial Smooth Scroll Engine (Wheel, Anchors, Top)
   // =========================================================
   let currentY = window.scrollY;
   let targetY = window.scrollY;
@@ -42,15 +61,29 @@ export function initScrollAnimations() {
       heroContent.style.opacity = fade.toFixed(3);
     }
 
-    const probe = y + 200;
-    let activeId = '';
-    for (const sec of sections) {
-      if (sec.offsetTop <= probe) {
-        activeId = sec.id;
+    const probe = y + window.innerHeight * 0.34;
+    let activeNavId = '';
+    for (const item of navLinks) {
+      const id = item.getAttribute('href')?.slice(1);
+      const sec = id ? document.getElementById(id) : null;
+      if (sec && sec.getBoundingClientRect().top + y <= probe) {
+        activeNavId = id;
       }
     }
     navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${activeNavId}`);
+    });
+
+    let activeDotId = 'top';
+    for (const dot of chapterDots) {
+      const id = dot.getAttribute('href')?.slice(1);
+      const sec = id ? document.getElementById(id) : null;
+      if (sec && sec.getBoundingClientRect().top + y <= probe) {
+        activeDotId = id;
+      }
+    }
+    chapterDots.forEach((dot) => {
+      dot.classList.toggle('is-active', dot.getAttribute('href') === `#${activeDotId}`);
     });
   };
 
@@ -137,7 +170,7 @@ export function initScrollAnimations() {
       const targetEl = document.querySelector(href);
       if (targetEl) {
         e.preventDefault();
-        const top = targetEl.getBoundingClientRect().top + window.scrollY - 64;
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - 72;
         smoothScrollTo(top);
       }
     });
@@ -148,7 +181,7 @@ export function initScrollAnimations() {
   });
 
   // =========================================================
-  // 2. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
+  // 3. Bidirectional Minimalist Block Reveal (Scroll Down & Up)
   // =========================================================
   const observer = new IntersectionObserver(
     (entries) => {
@@ -189,5 +222,5 @@ export function initScrollAnimations() {
     observer.observe(el);
   });
 
-  updateScrollDrivenUI(window.scrollY);
+  if (trackTargets.length) updateScrollDrivenUI(window.scrollY);
 }

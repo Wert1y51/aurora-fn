@@ -20,6 +20,16 @@
   <body>
     <canvas class="bg-space" id="bg-space" aria-hidden="true"></canvas>
 
+    <!-- Desktop Right-Edge Chapter Navigation Rail -->
+    <nav class="chapter-rail" aria-label="Разделы">
+      <a href="#top" class="chapter-dot is-active" aria-label="Начало"></a>
+      <a href="#about" class="chapter-dot" aria-label="О проекте"></a>
+      <a href="#block-version" class="chapter-dot" aria-label="Версия игры"></a>
+      <a href="#start" class="chapter-dot" aria-label="Как зайти в игру"></a>
+      <a href="#modes" class="chapter-dot" aria-label="Режимы игры"></a>
+      <a href="#faq" class="chapter-dot" aria-label="Вопросы"></a>
+    </nav>
+
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand notranslate" translate="no" aria-label="Aurora FN">
@@ -27,8 +37,8 @@
             src="./assets/aurora-a-logo.svg"
             alt="A"
             class="brand-logo"
-            width="32"
-            height="32"
+            width="28"
+            height="28"
           />
           <span>AURORA</span>
         </a>
@@ -62,7 +72,7 @@
     </header>
 
     <main id="top">
-      <!-- HERO: Swiss Split Stage with 3D Letter A -->
+      <!-- HERO: Swiss Split Stage with 360° Lit 3D Letter A -->
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-split">
           <div class="hero-content">
@@ -136,148 +146,178 @@
         </div>
       </section>
 
-      <!-- Creative Section Transition -->
-      <div class="section-bridge" aria-hidden="true">
-        <div class="section-bridge-line">
-          <span class="section-bridge-diamond"></span>
-        </div>
-      </div>
-
-      <!-- ABOUT PROJECT: Large Bold Heading + Vertical Story Rail (1 -> 2 -> 3) -->
-      <section class="section" id="about" aria-labelledby="about-heading">
+      <!-- ABOUT PROJECT: Smaller Label Above Large Monumental Statement -->
+      <section class="chapter-section" id="about" aria-labelledby="about-heading">
         <div class="container">
-          <h2 class="about-heading" id="about-heading" data-i18n="about.title" data-reveal>
+          <h2 class="about-label" id="about-heading" data-i18n="about.label" data-reveal>
             О проекте
           </h2>
-          <p class="about-lead" data-i18n="about.lead" data-reveal style="--reveal-delay: 80ms">
-            Aurora FN — независимый проект сообщества, созданный вернуть атмосферу и живые эмоции
+          <p class="about-statement" data-i18n="about.statement" data-reveal style="--reveal-delay: 90ms">
+            Aurora FN — независимый проект сообщества, созданный вернуть живые эмоции и атмосферу
             финала Первой главы без визуального шума и лишних экранов.
           </p>
-
-          <div class="story-rail">
-            <!-- Block 1: Version -->
-            <article class="story-step" data-reveal>
-              <span class="story-num">1</span>
-              <div class="story-title-row">
-                <h3 class="story-title" data-i18n="b1.title">Версия игры</h3>
-                <span class="story-version">10.40</span>
-              </div>
-              <p class="story-body" data-i18n="b1.body">
-                Оригинальный билд финала Первой главы — классическая баллистика, привычная скорость
-                строительства, аутентичная физика и атмосфера того самого сезона без лишних правок.
-              </p>
-            </article>
-
-            <!-- Block 2: How to Join -->
-            <article class="story-step" id="start" data-reveal>
-              <span class="story-num">2</span>
-              <div class="story-title-row">
-                <h3 class="story-title" data-i18n="b2.title">Как зайти в игру</h3>
-              </div>
-              <p class="story-body" data-i18n="b2.body">
-                Сначала скачай лаунчер для Windows, затем войди в свой Discord-аккаунт, загрузи
-                игровой билд прямо через лаунчер и нажми «Играть».
-              </p>
-            </article>
-
-            <!-- Block 3: Game Modes -->
-            <article class="story-step" id="modes" data-reveal>
-              <span class="story-num">3</span>
-              <div class="story-title-row">
-                <h3 class="story-title" data-i18n="b3.title">Режимы игры</h3>
-              </div>
-              <p class="story-body" data-i18n="b3.body">
-                На текущем этапе доступны соревновательные режимы для одиночной и командной игры —
-                быстрый подбор матчей и высокий темп с первых секунд.
-              </p>
-
-              <div class="modes-row">
-                <div class="mode-item">
-                  <span class="mode-name notranslate" translate="no">Solo Light Game Arena</span>
-                  <span class="mode-type">1 Player · Arena</span>
-                </div>
-                <div class="mode-item">
-                  <span class="mode-name notranslate" translate="no">Duo Light Game Arena</span>
-                  <span class="mode-type">2 Players · Arena</span>
-                </div>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
-      <!-- Creative Section Transition -->
-      <div class="section-bridge" aria-hidden="true">
-        <div class="section-bridge-line">
-          <span class="section-bridge-diamond"></span>
-        </div>
-      </div>
-
-      <!-- FAQ SECTION -->
-      <section class="section" id="faq" aria-labelledby="faq-heading">
+      <!-- BLOCK 1: VERSION (Separate Vertical Block — single 10.40 mention on site) -->
+      <section class="chapter-section" id="block-version" aria-labelledby="b1-heading">
         <div class="container">
-          <span class="faq-kicker" data-i18n="faq.kicker" data-reveal>ОТКРЫТАЯ ИНФОРМАЦИЯ</span>
-          <h2 class="about-heading" id="faq-heading" data-i18n="faq.title" data-reveal>
+          <article class="chapter-block" data-reveal>
+            <span class="chapter-num">1</span>
+            <div class="chapter-body-wrap">
+              <div class="chapter-title-row">
+                <h2 class="chapter-title" id="b1-heading" data-i18n="b1.title">Версия игры</h2>
+                <span class="version-pill">10.40</span>
+              </div>
+              <p class="chapter-text" data-i18n="b1.body">
+                Оригинальный билд финала Первой главы — классическая баллистика, привычная скорость
+                строительства, аутентичная физика и атмосфера того самого сезона без лишних правок.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BLOCK 2: HOW TO JOIN (Grand 4-Step Vertical Tutorial Plan) -->
+      <section class="chapter-section" id="start" aria-labelledby="b2-heading">
+        <div class="container">
+          <article class="chapter-block" data-reveal>
+            <span class="chapter-num">2</span>
+            <div class="chapter-body-wrap">
+              <h2 class="chapter-title" id="b2-heading" data-i18n="b2.title">Как зайти в игру</h2>
+              <p class="chapter-text" data-i18n="b2.lead">
+                Четыре простых шага от регистрации до высадки на остров:
+              </p>
+
+              <ol class="plan-list">
+                <li class="plan-step" data-reveal style="--reveal-delay: 60ms">
+                  <h3 class="plan-step-title" data-i18n="step1.title">
+                    Войди в свой Discord-аккаунт
+                  </h3>
+                  <p class="plan-step-body" data-i18n="step1.body">
+                    Авторизуйся на сайте или в лаунчере, чтобы активировать игровой профиль Aurora.
+                  </p>
+                </li>
+                <li class="plan-step" data-reveal style="--reveal-delay: 120ms">
+                  <h3 class="plan-step-title" data-i18n="step2.title">Скачай Aurora Launcher</h3>
+                  <p class="plan-step-body" data-i18n="step2.body">
+                    Загрузи лёгкий Windows-лаунчер для быстрого обновления и запуска клиента.
+                  </p>
+                </li>
+                <li class="plan-step" data-reveal style="--reveal-delay: 180ms">
+                  <h3 class="plan-step-title" data-i18n="step3.title">Загрузи игровой билд</h3>
+                  <p class="plan-step-body" data-i18n="step3.body">
+                    Выбери папку установки внутри лаунчера и дождись загрузки файлов игры.
+                  </p>
+                </li>
+                <li class="plan-step" data-reveal style="--reveal-delay: 240ms">
+                  <h3 class="plan-step-title" data-i18n="step4.title">Запускай игру</h3>
+                  <p class="plan-step-body" data-i18n="step4.body">
+                    Нажми «Играть» в лаунчере — вход в лобби произойдёт автоматически.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- BLOCK 3: GAME MODES (Pure Open Typography, NO matte plates, NO extra tags) -->
+      <section class="chapter-section" id="modes" aria-labelledby="b3-heading">
+        <div class="container">
+          <article class="chapter-block" data-reveal>
+            <span class="chapter-num">3</span>
+            <div class="chapter-body-wrap">
+              <h2 class="chapter-title" id="b3-heading" data-i18n="b3.title">Режимы игры</h2>
+              <p class="chapter-text" data-i18n="b3.body">
+                Соревновательные матчи с высоким темпом с первых секунд для сольной и командной
+                игры:
+              </p>
+
+              <div class="modes-showcase">
+                <p
+                  class="mode-open-name notranslate"
+                  translate="no"
+                  data-reveal
+                  style="--reveal-delay: 80ms"
+                >
+                  Solo Light Game Arena
+                </p>
+                <p
+                  class="mode-open-name notranslate"
+                  translate="no"
+                  data-reveal
+                  style="--reveal-delay: 160ms"
+                >
+                  Duo Light Game Arena
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION (Smooth Animated Accordion, NO System Requirements) -->
+      <section class="chapter-section" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <h2 class="chapter-title" id="faq-heading" data-i18n="faq.title" data-reveal>
             Частые вопросы
           </h2>
 
           <div class="faq-list">
-            <details class="faq-item" data-reveal style="--reveal-delay: 40ms">
-              <summary class="faq-q">
-                <span data-i18n="faq.q1">Какие системные требования для игры?</span>
+            <div class="faq-item" data-reveal style="--reveal-delay: 50ms">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q1">Как войти в свой игровой профиль?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <p class="faq-a" data-i18n="faq.a1">
-                Требуется Windows 10 или Windows 11 (64-bit), видеокарта с поддержкой DirectX 11 и
-                около 25 ГБ свободного места на диске для игрового билда.
-              </p>
-            </details>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a" data-i18n="faq.a1">
+                    Вход выполняется только через Discord-аккаунт — профиль автоматически
+                    привязывается к сайту и Windows-лаунчеру.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item" data-reveal style="--reveal-delay: 80ms">
-              <summary class="faq-q">
-                <span data-i18n="faq.q2">Как войти в свой игровой профиль?</span>
+            <div class="faq-item" data-reveal style="--reveal-delay: 100ms">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q2">Какие режимы сейчас открыты?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <p class="faq-a" data-i18n="faq.a2">
-                Вход выполняется через Discord-аккаунт — профиль автоматически привязывается к сайту
-                и Windows-лаунчеру.
-              </p>
-            </details>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a" data-i18n="faq.a2">
+                    Сейчас открыты два соревновательных режима: Solo Light Game Arena и Duo Light
+                    Game Arena.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item" data-reveal style="--reveal-delay: 120ms">
-              <summary class="faq-q">
-                <span data-i18n="faq.q3">Какие режимы сейчас открыты?</span>
+            <div class="faq-item" data-reveal style="--reveal-delay: 150ms">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.q3">Официальный статус и авторские права</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <p class="faq-a" data-i18n="faq.a3">
-                Сейчас открыты два соревновательных режима: Solo Light Game Arena для сольной игры и
-                Duo Light Game Arena для игры в паре.
-              </p>
-            </details>
-
-            <details class="faq-item" data-reveal style="--reveal-delay: 160ms">
-              <summary class="faq-q">
-                <span data-i18n="faq.q4">Это бесплатный проект сообщества?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <p class="faq-a" data-i18n="faq.a4">
-                Да, Aurora FN — полностью независимый проект сообщества для сохранения атмосферы
-                Первой главы и не связан с Epic Games, Inc.
-              </p>
-            </details>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a" data-i18n="faq.a3">
+                    Aurora FN является независимым некоммерческим проектом сообщества и не связан
+                    с Epic Games, Inc. или игрой Fortnite, не спонсируется и не одобрен ими. Часть
+                    используемых материалов является товарными знаками и/или объектами авторского
+                    права, принадлежащими Epic Games, Inc. Все права сохранены за их
+                    правообладателями.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Creative Section Transition -->
-      <div class="section-bridge" aria-hidden="true">
-        <div class="section-bridge-line">
-          <span class="section-bridge-diamond"></span>
-        </div>
-      </div>
-
-      <!-- CLOSING CTA BAND -->
-      <section class="cta-band" aria-labelledby="cta-heading">
+      <!-- CLOSING CTA -->
+      <section class="chapter-section" aria-labelledby="cta-heading">
         <div class="container cta-inner" data-reveal>
           <div>
             <h2 class="cta-title" id="cta-heading" data-i18n="cta.title">
@@ -302,13 +342,6 @@
       </section>
     </main>
 
-    <!-- Creative Section Transition -->
-    <div class="section-bridge" aria-hidden="true">
-      <div class="section-bridge-line">
-        <span class="section-bridge-diamond"></span>
-      </div>
-    </div>
-
     <footer class="site-footer" data-reveal>
       <div class="container footer-inner">
         <a href="#top" class="footer-brand notranslate" translate="no">
@@ -316,14 +349,16 @@
             src="./assets/aurora-a-logo.svg"
             alt="A"
             class="footer-logo"
-            width="26"
-            height="26"
+            width="24"
+            height="24"
           />
           <span>AURORA FN</span>
         </a>
         <p class="footer-legal" data-i18n="footer.legal">
-          Не связано с Epic Games, Inc. Aurora FN — независимый проект сообщества для сохранения
-          атмосферы Первой главы Fortnite.
+          Aurora FN является независимым некоммерческим проектом сообщества и не связан с Epic
+          Games, Inc. или игрой Fortnite, не спонсируется и не одобрен ими. Часть используемых
+          материалов является товарными знаками и/или объектами авторского права, принадлежащими
+          Epic Games, Inc. Все права сохранены за их правообладателями.
         </p>
       </div>
     </footer>
@@ -351,7 +386,7 @@
       </svg>
     </button>
 
-    <!-- Download Launcher Dialog -->
+    <!-- Download Launcher Dialog (NO System Requirements) -->
     <dialog class="aurora-dialog" id="download-dialog" closedby="any" aria-labelledby="dl-title">
       <div class="dialog-inner">
         <div class="dialog-head">
@@ -378,13 +413,11 @@
           </li>
           <li>
             <span class="dl-step-num">2</span>
-            <span data-i18n="dl.s2">
-              Скачай и запусти Aurora Launcher для Windows 10/11 (64-bit).
-            </span>
+            <span data-i18n="dl.s2">Скачай и запусти Aurora Launcher для Windows.</span>
           </li>
           <li>
             <span class="dl-step-num">3</span>
-            <span data-i18n="dl.s3">Скачай билд через лаунчер и нажми «Играть».</span>
+            <span data-i18n="dl.s3">Загрузи игровой билд внутри лаунчера и нажми «Играть».</span>
           </li>
         </ol>
 
@@ -396,10 +429,6 @@
         >
           Войти через Discord
         </button>
-
-        <p class="dialog-note" data-i18n="dl.note">
-          Системные требования: Windows 10/11 (64-bit), DirectX 11.
-        </p>
       </div>
     </dialog>
 
