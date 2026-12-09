@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
 
-  /* Minimalist monochrome obsidian palette */
+  /* Pure black Swiss obsidian palette */
   --bg: #000000;
   --surface: #0a0a0c;
 
@@ -11,8 +11,8 @@
   --ink-muted: #555b66;
 
   /* Hairlines */
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.2);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
 
   /* Typography */
   --font-display: 'Unbounded', 'Manrope', system-ui, -apple-system, sans-serif;
@@ -26,6 +26,6 @@
   --duration-med: 380ms;
 
   /* Layout */
-  --container-max: 1040px;
+  --container-max: 1120px;
   --header-h: 64px;
 }

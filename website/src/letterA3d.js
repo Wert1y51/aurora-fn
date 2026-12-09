@@ -93,7 +93,7 @@ export function initLetterA3D() {
   scene.environment = buildStudioEnvMap(renderer);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
-  camera.position.set(0, 0.1, 7.2);
+  camera.position.set(0, 0.05, 6.2);
 
   // Studio 3-point neutral metallic lighting
   const hemi = new THREE.HemisphereLight(0xf4f7ff, 0x0b0d14, 0.75);

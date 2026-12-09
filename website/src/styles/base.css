@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   background-color: var(--bg);
   color: var(--ink);
@@ -45,12 +49,12 @@ a {
 }
 
 :focus-visible {
-  outline: 1.5px solid rgba(92, 230, 255, 0.65);
+  outline: 1.5px solid rgba(255, 255, 255, 0.5);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(92, 230, 255, 0.22);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
 
@@ -80,7 +84,7 @@ main,
 /* Understated bidirectional scroll reveal (scroll DOWN & scroll UP) */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 38px, 0);
+  transform: translate3d(0, 36px, 0);
   transition:
     opacity 760ms var(--ease-smooth),
     transform 760ms var(--ease-smooth);
@@ -89,11 +93,11 @@ main,
 }
 
 [data-reveal][data-exit='top'] {
-  transform: translate3d(0, -38px, 0);
+  transform: translate3d(0, -36px, 0);
 }
 
 [data-reveal][data-exit='bottom'] {
-  transform: translate3d(0, 38px, 0);
+  transform: translate3d(0, 36px, 0);
 }
 
 [data-reveal].is-visible {

@@ -50,7 +50,7 @@
 
 .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(255, 255, 255, 0.42);
   transform: translateY(-1px);
 }
 
@@ -60,12 +60,12 @@
   padding: 0 16px;
   font-size: 0.84rem;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   border-color: var(--line-strong);
 }
 
 .btn-header:hover {
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.48);
   color: #ffffff;
 }
 
@@ -82,16 +82,18 @@
   transform: translateY(-1px);
 }
 
-/* Discord Button in Auth Modal */
-.btn-discord {
-  background: #5865f2;
-  color: #ffffff;
+/* Subtle Logout Button in Active Profile Modal */
+.btn-logout {
   width: 100%;
+  background: transparent;
+  color: var(--ink-secondary);
+  border-color: var(--line-strong);
 }
 
-.btn-discord:hover {
-  background: #4b58e6;
-  transform: translateY(-1px);
+.btn-logout:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 /* Minimal Scroll-to-Top Button */
@@ -269,7 +271,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
   padding-top: 2px;
 }
 
-/* Auth Form inside Modal */
+/* Auth Form & Signed-In Profile inside Modal */
 .field {
   display: grid;
   gap: 6px;
@@ -299,26 +301,9 @@ dialog.aurora-dialog[data-closing]::backdrop {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
-.dialog-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 18px 0;
-  color: var(--ink-muted);
-  font-size: 0.8rem;
-}
-
-.dialog-divider::before,
-.dialog-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-
 .auth-error {
   min-height: 20px;
-  margin: 6px 0 12px;
+  margin: 4px 0 12px;
   font-size: 0.84rem;
   color: #f87171;
 }
@@ -328,4 +313,42 @@ dialog.aurora-dialog[data-closing]::backdrop {
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--ink-muted);
+}
+
+.profile-card {
+  margin: 10px 0 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #050507;
+  display: grid;
+  gap: 6px;
+}
+
+.profile-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.profile-tag {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
 }

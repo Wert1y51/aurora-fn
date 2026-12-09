@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -35,6 +35,15 @@
 
         <nav class="header-nav" aria-label="Навигация">
           <a href="#about" class="nav-link" data-i18n="nav.about">О проекте</a>
+          <button
+            type="button"
+            class="nav-link"
+            command="show-modal"
+            commandfor="download-dialog"
+            data-i18n="nav.download"
+          >
+            Лаунчер
+          </button>
         </nav>
 
         <button
@@ -51,13 +60,9 @@
     </header>
 
     <main id="top">
-      <!-- HERO: Sculptural 3D Letter A on Pure Black Minimalist Stage -->
+      <!-- HERO: Swiss Split Stage with 3D Letter A -->
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="container hero-stage">
-          <div class="hero-letter-wrap" aria-hidden="true">
-            <canvas id="hero-letter-a" class="hero-letter-canvas"></canvas>
-          </div>
-
+        <div class="container hero-split">
           <div class="hero-content">
             <h1
               class="hero-title notranslate"
@@ -72,12 +77,20 @@
               class="hero-subtitle"
               data-i18n="hero.subtitle"
               data-reveal
-              style="--reveal-delay: 120ms"
+              style="--reveal-delay: 110ms"
             >
               Сезон X
             </p>
+            <p
+              class="hero-tagline"
+              data-i18n="hero.tagline"
+              data-reveal
+              style="--reveal-delay: 180ms"
+            >
+              Возвращение финала Первой главы в чистом, современном исполнении.
+            </p>
 
-            <div class="hero-actions" data-reveal style="--reveal-delay: 200ms">
+            <div class="hero-actions" data-reveal style="--reveal-delay: 250ms">
               <button
                 type="button"
                 class="btn btn-download"
@@ -114,50 +127,77 @@
               </button>
             </div>
           </div>
+
+          <div class="hero-letter-wrap" aria-hidden="true">
+            <canvas id="hero-letter-a" class="hero-letter-canvas"></canvas>
+          </div>
         </div>
       </section>
 
-      <!-- ABOUT PROJECT -->
+      <!-- ABOUT PROJECT: Statement + Spec Matrix -->
       <section class="section" id="about" aria-labelledby="about-heading">
-        <div class="container about-grid">
-          <div>
-            <h2 class="section-title" id="about-heading" data-i18n="about.title" data-reveal>
-              О проекте
-            </h2>
-            <div class="about-copy">
-              <p data-i18n="about.p1" data-reveal style="--reveal-delay: 80ms">
-                Aurora FN — независимый проект сообщества, созданный чтобы вернуть атмосферу и
-                динамику финала Первой главы Fortnite в чистом, современном исполнении без
-                визуального шума.
-              </p>
-              <p data-i18n="about.p2" data-reveal style="--reveal-delay: 160ms">
-                В основе проекта — собственный быстрый бэкенд, лёгкий Windows-лаунчер и единый
-                аккаунт Aurora ID, объединяющий профиль, шкафчик и вход в игру в одну плавную
-                систему.
-              </p>
-            </div>
-          </div>
+        <div class="container">
+          <span class="section-kicker" id="about-heading" data-i18n="about.kicker" data-reveal>
+            О ПРОЕКТЕ
+          </span>
 
-          <div class="about-specs">
-            <div class="spec-row" data-reveal style="--reveal-delay: 60ms">
+          <p class="about-statement" data-reveal style="--reveal-delay: 80ms">
+            <span data-i18n="about.statementMain">Aurora FN — независимый проект сообщества,</span>
+            <span class="about-statement-muted" data-i18n="about.statementMuted">
+              созданный вернуть атмосферу финала Первой главы без визуального шума, лишних экранов
+              и компромиссов.
+            </span>
+          </p>
+
+          <div class="spec-matrix">
+            <div class="spec-cell" data-reveal style="--reveal-delay: 60ms">
+              <span class="spec-num">01</span>
               <span class="spec-value">10.40</span>
               <span class="spec-label" data-i18n="about.s1Label">
                 Оригинальный билд финала Первой главы
               </span>
             </div>
-            <div class="spec-row" data-reveal style="--reveal-delay: 140ms">
+
+            <div class="spec-cell" data-reveal style="--reveal-delay: 140ms">
+              <span class="spec-num">02</span>
               <span class="spec-value notranslate" translate="no">Season X</span>
               <span class="spec-label" data-i18n="about.s2Label">
-                Полная коллекция шкафчика Season X
+                Полная коллекция шкафчика и аутентичный темп
               </span>
             </div>
-            <div class="spec-row" data-reveal style="--reveal-delay: 220ms">
+
+            <div class="spec-cell" data-reveal style="--reveal-delay: 220ms">
+              <span class="spec-num">03</span>
               <span class="spec-value notranslate" translate="no">Aurora ID</span>
               <span class="spec-label" data-i18n="about.s3Label">
-                Единый вход через Discord или Email
+                Единый аккаунт по Email для профиля и лаунчера
               </span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- CLOSING CTA BAND -->
+      <section class="cta-band" aria-labelledby="cta-heading">
+        <div class="container cta-inner" data-reveal>
+          <div>
+            <h2 class="cta-title" id="cta-heading" data-i18n="cta.title">
+              Готов вернуться в Сезон X?
+            </h2>
+            <p class="cta-sub" data-i18n="cta.sub">
+              Скачай лёгкий Windows-лаунчер и войди в свой Aurora ID.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-download"
+            command="show-modal"
+            commandfor="download-dialog"
+            data-i18n="cta.btn"
+          >
+            Скачать лаунчер
+          </button>
         </div>
       </section>
     </main>
@@ -225,9 +265,7 @@
         <ol class="dl-steps">
           <li>
             <span class="dl-step-num">01</span>
-            <span data-i18n="dl.s1">
-              Создай аккаунт Aurora ID через Discord или Email прямо на сайте.
-            </span>
+            <span data-i18n="dl.s1">Создай аккаунт Aurora ID по Email прямо на сайте.</span>
           </li>
           <li>
             <span class="dl-step-num">02</span>
@@ -256,78 +294,103 @@
       </div>
     </dialog>
 
-    <!-- Aurora ID Auth Dialog -->
+    <!-- Aurora ID Email Auth & Profile Dialog -->
     <dialog class="aurora-dialog" id="auth-dialog" closedby="any" aria-labelledby="auth-title">
       <div class="dialog-inner">
-        <div class="dialog-head">
-          <h2 class="dialog-title" id="auth-title" data-i18n="dialog.title">Вход в Aurora ID</h2>
-          <button
-            type="button"
-            class="dialog-close"
-            command="close"
-            commandfor="auth-dialog"
-            aria-label="Закрыть"
-          >
-            ✕
-          </button>
-        </div>
-
-        <p class="dialog-sub" data-i18n="dialog.sub">
-          Авторизуйся через Discord или Email, чтобы активировать свой игровой профиль.
-        </p>
-
-        <div class="field">
-          <label for="discord-nick-input" data-i18n="dialog.nickLabel">Игровой никнейм</label>
-          <input
-            id="discord-nick-input"
-            type="text"
-            maxlength="20"
-            placeholder="ZeroFrost"
-            autocomplete="nickname"
-          />
-        </div>
-
-        <button type="button" class="btn btn-discord" id="discord-auth-btn">
-          <span data-i18n="dialog.discordBtn">Продолжить через Discord</span>
-        </button>
-
-        <div class="dialog-divider">
-          <span data-i18n="dialog.or">или по Email</span>
-        </div>
-
-        <form id="email-auth-form" novalidate>
-          <div class="field">
-            <label for="email-input">Email</label>
-            <input
-              id="email-input"
-              type="email"
-              placeholder="player@aurora.fn"
-              autocomplete="email"
-              required
-            />
+        <div id="auth-guest-view">
+          <div class="dialog-head">
+            <h2 class="dialog-title" id="auth-title" data-i18n="dialog.title">Aurora ID</h2>
+            <button
+              type="button"
+              class="dialog-close"
+              command="close"
+              commandfor="auth-dialog"
+              aria-label="Закрыть"
+            >
+              ✕
+            </button>
           </div>
 
-          <div class="field">
-            <label for="password-input" data-i18n="dialog.passLabel">Пароль</label>
-            <input
-              id="password-input"
-              type="password"
-              placeholder="••••••••"
-              autocomplete="current-password"
-              required
-            />
+          <p class="dialog-sub" data-i18n="dialog.sub">
+            Войди или создай аккаунт по Email, чтобы активировать игровой профиль.
+          </p>
+
+          <form id="email-auth-form" novalidate>
+            <div class="field">
+              <label for="nick-input" data-i18n="dialog.nickLabel">Игровой никнейм</label>
+              <input
+                id="nick-input"
+                type="text"
+                maxlength="20"
+                placeholder="AuroraPlayer"
+                autocomplete="nickname"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email-input">Email</label>
+              <input
+                id="email-input"
+                type="email"
+                placeholder="player@aurora.fn"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="password-input" data-i18n="dialog.passLabel">Пароль</label>
+              <input
+                id="password-input"
+                type="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <p class="auth-error" id="auth-error" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary" data-i18n="dialog.emailBtn">
+              Войти по Email
+            </button>
+          </form>
+
+          <p class="dialog-note" data-i18n="dialog.note">
+            Аккаунт Aurora ID синхронизирует твой профиль, шкафчик и вход в Windows-лаунчер.
+          </p>
+        </div>
+
+        <div id="auth-profile-view" hidden>
+          <div class="dialog-head">
+            <h2 class="dialog-title" data-i18n="dialog.profileTitle">Твой Aurora ID</h2>
+            <button
+              type="button"
+              class="dialog-close"
+              command="close"
+              commandfor="auth-dialog"
+              aria-label="Закрыть"
+            >
+              ✕
+            </button>
           </div>
 
-          <p class="auth-error" id="auth-error" role="alert"></p>
+          <div class="profile-card">
+            <span class="profile-label">Aurora ID</span>
+            <div class="profile-identity">
+              <span class="profile-name" id="profile-name">—</span>
+              <span class="profile-tag" id="profile-tag">—</span>
+            </div>
+          </div>
 
-          <button type="submit" class="btn btn-primary" data-i18n="dialog.emailBtn">
-            Войти по Email
+          <p class="dialog-sub" data-i18n="dialog.profileNote">
+            Профиль активен и синхронизирован с Windows-лаунчером.
+          </p>
+
+          <button type="button" class="btn btn-logout" id="logout-btn" data-i18n="dialog.logoutBtn">
+            Выйти из аккаунта
           </button>
-        </form>
-
-        <p class="dialog-note" data-i18n="dialog.note">
-          Аккаунт Aurora ID синхронизирует твой профиль, шкафчик и вход в Windows-лаунчер.
-        </p>
+        </div>
       </div>
     </dialog>
 
