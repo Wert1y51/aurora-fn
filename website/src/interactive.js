@@ -1,5 +1,5 @@
 import { closeTopLayer } from './dialogs.js';
-import { getLang, t } from './i18n.js';
+import { t } from './i18n.js';
 
 const API_BASE = 'https://aurora-backend-blush.vercel.app';
 const PROFILE_KEY = 'aurora-profile';
@@ -53,10 +53,9 @@ export function initInteractive() {
   const authDialog = document.getElementById('auth-dialog');
   const dlDialog = document.getElementById('download-dialog');
   const dlOpenAuthBtn = document.getElementById('dl-open-auth-btn');
-  const emailForm = document.getElementById('email-auth-form');
-  const nickInput = document.getElementById('nick-input');
-  const emailInput = document.getElementById('email-input');
-  const passInput = document.getElementById('password-input');
+  const discordForm = document.getElementById('discord-auth-form');
+  const discordBtn = document.getElementById('discord-auth-btn');
+  const nickInput = document.getElementById('discord-nick-input');
   const errorEl = document.getElementById('auth-error');
   const logoutBtn = document.getElementById('logout-btn');
 
@@ -72,77 +71,48 @@ export function initInteractive() {
     closeTopLayer(authDialog);
   });
 
-  emailForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = (emailInput?.value || '').trim();
-    const pass = passInput?.value || '';
-    const lang = getLang();
-
-    if (!email.includes('@') || !email.includes('.')) {
-      if (errorEl) {
-        errorEl.textContent =
-          lang === 'en' ? 'Enter a valid email address.' : 'Укажи корректный Email.';
-      }
-      emailInput?.focus();
-      return;
-    }
-
-    if (pass.length < 6) {
-      if (errorEl) {
-        errorEl.textContent =
-          lang === 'en'
-            ? 'Password must be at least 6 characters.'
-            : 'Пароль должен быть не короче 6 символов.';
-      }
-      passInput?.focus();
-      return;
-    }
-
-    const derivedNick = (nickInput?.value || email.split('@')[0] || 'AuroraPlayer')
-      .trim()
-      .slice(0, 20);
+  const handleDiscordLogin = async () => {
+    const cleanNick = (nickInput?.value || 'ZeroFrost').trim().slice(0, 20) || 'ZeroFrost';
+    if (discordBtn) discordBtn.disabled = true;
 
     let profile = {
-      name: derivedNick,
-      provider: 'email',
+      name: cleanNick,
+      provider: 'discord',
       tag: `#SX-${String(Math.floor(1000 + Math.random() * 8999))}`,
     };
 
-    const submitBtn = emailForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-
     try {
-      const res = await fetch(`${API_BASE}/api/auth/email`, {
+      const res = await fetch(`${API_BASE}/api/auth/discord`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: pass, nickname: derivedNick }),
+        body: JSON.stringify({ nickname: cleanNick }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (errorEl) {
-          errorEl.textContent =
-            data.error || (lang === 'en' ? 'Authentication failed.' : 'Ошибка авторизации.');
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user) {
+          profile = {
+            name: data.user.name,
+            provider: 'discord',
+            tag: data.user.tag,
+            token: data.token,
+          };
         }
-        return;
-      }
-      if (data?.user) {
-        profile = {
-          name: data.user.name,
-          provider: 'email',
-          tag: data.user.tag,
-          token: data.token,
-        };
       }
     } catch {
-      // Fallback profile when offline
+      // Offline fallback profile
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
+      if (discordBtn) discordBtn.disabled = false;
     }
 
     saveProfile(profile);
     if (errorEl) errorEl.textContent = '';
     renderProfile();
     closeTopLayer(authDialog);
+  };
+
+  discordForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleDiscordLogin();
   });
 
   renderProfile();

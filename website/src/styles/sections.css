@@ -1,5 +1,5 @@
 /* =========================================================
-   HEADER — Clean Minimalist Navigation
+   HEADER — 4 Navigation Tabs + Geometric A Monogram Avatar
    ========================================================= */
 .site-header {
   position: fixed;
@@ -9,15 +9,21 @@
   height: var(--header-h);
   z-index: 100;
   background: transparent;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 280ms var(--ease-out),
-    border-color 280ms var(--ease-out);
+  transition: background-color 280ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background: rgba(0, 0, 0, 0.92);
-  border-bottom-color: var(--line);
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.site-header.is-scrolled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
 }
 
 .header-inner {
@@ -41,8 +47,8 @@
 }
 
 .brand-logo {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   transition: transform 320ms var(--ease-out);
 }
@@ -90,6 +96,59 @@
 .nav-link.is-active::after,
 .nav-link:hover::after {
   transform: scaleX(1);
+}
+
+/* =========================================================
+   CREATIVE SECTION TRANSITIONS — Sculptural Horizon Glow
+   ========================================================= */
+.section-bridge {
+  position: relative;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-bridge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 88vw);
+  height: 76px;
+  background: radial-gradient(
+    ellipse 54% 100% at 50% 0%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.018) 55%,
+    transparent 80%
+  );
+}
+
+.section-bridge-line {
+  position: relative;
+  width: min(760px, 84vw);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 28%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.16) 72%,
+    transparent 100%
+  );
+  display: grid;
+  place-items: center;
+}
+
+.section-bridge-diamond {
+  width: 8px;
+  height: 8px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transform: rotate(45deg);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
 }
 
 /* =========================================================
@@ -175,18 +234,169 @@
 }
 
 /* =========================================================
-   ABOUT PROJECT — Typographic Statement + Spec Matrix
+   ABOUT + VERTICAL PROGRESSIVE STORY RAIL (1 -> 2 -> 3)
    ========================================================= */
 .section {
   position: relative;
-  padding: clamp(96px, 12vw, 148px) 0;
-  border-top: 1px solid var(--line);
+  padding: clamp(56px, 8vw, 108px) 0 clamp(72px, 10vw, 128px);
   background: transparent;
 }
 
-.section-kicker {
+.about-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.about-lead {
+  margin: 20px 0 0;
+  max-width: 720px;
+  font-size: clamp(1.04rem, 1.45vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.story-rail {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 76px);
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+  padding-left: clamp(28px, 4.5vw, 52px);
+}
+
+.story-rail::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 16px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.story-step {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.story-num {
+  position: absolute;
+  left: calc(-1 * clamp(28px, 4.5vw, 52px));
+  top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition:
+    border-color var(--duration-med) var(--ease-out),
+    box-shadow var(--duration-med) var(--ease-out);
+}
+
+.story-step:hover .story-num {
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.2);
+}
+
+.story-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.story-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.story-version {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.story-body {
+  margin: 0;
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+/* Mode Items inside Step 3 */
+.modes-row {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 680px;
+}
+
+.mode-item {
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #050507;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    border-color var(--duration-med) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.mode-item:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-2px);
+}
+
+.mode-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.mode-type {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   FAQ — Open-Access Information
+   ========================================================= */
+.faq-kicker {
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
@@ -195,70 +405,51 @@
   color: var(--ink-muted);
 }
 
-.about-statement {
-  margin: 0;
-  max-width: 880px;
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 3vw, 2.35rem);
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-}
-
-.about-statement-muted {
-  color: var(--ink-secondary);
-  font-weight: 400;
-}
-
-.spec-matrix {
-  margin-top: clamp(52px, 7vw, 84px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.faq-list {
+  margin-top: clamp(32px, 5vw, 52px);
   border-top: 1px solid var(--line);
+}
+
+.faq-item {
   border-bottom: 1px solid var(--line);
 }
 
-.spec-cell {
-  padding: clamp(28px, 3.5vw, 40px) clamp(20px, 3vw, 32px);
-  border-right: 1px solid var(--line);
+.faq-q {
+  list-style: none;
+  padding: 24px 0;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: background-color var(--duration-med) var(--ease-out);
-}
-
-.spec-cell:first-child {
-  padding-left: 0;
-}
-
-.spec-cell:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.spec-cell:hover {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.spec-num {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-}
-
-.spec-value {
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: var(--ink);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  font-weight: 500;
+  color: #ffffff;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.spec-label {
-  font-size: 0.9rem;
-  line-height: 1.55;
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  transition: transform 240ms var(--ease-out);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  color: #ffffff;
+}
+
+.faq-a {
+  margin: 0 0 24px;
+  max-width: 720px;
+  font-size: 0.96rem;
+  line-height: 1.7;
   color: var(--ink-secondary);
 }
 
@@ -266,8 +457,7 @@
    CLOSING CTA BAND
    ========================================================= */
 .cta-band {
-  border-top: 1px solid var(--line);
-  padding: clamp(56px, 8vw, 88px) 0;
+  padding: clamp(48px, 7vw, 84px) 0 clamp(68px, 9vw, 108px);
   background: transparent;
 }
 
@@ -281,15 +471,17 @@
 .cta-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
 
 .cta-sub {
-  margin: 8px 0 0;
-  font-size: 0.95rem;
+  margin: 10px 0 0;
+  max-width: 580px;
+  font-size: 0.98rem;
+  line-height: 1.65;
   color: var(--ink-secondary);
 }
 
@@ -297,9 +489,8 @@
    FOOTER — Quiet Minimal Brand Bar
    ========================================================= */
 .site-footer {
-  border-top: 1px solid var(--line);
   background: transparent;
-  padding: 36px 0 44px;
+  padding: 24px 0 48px;
 }
 
 .footer-inner {
@@ -322,8 +513,8 @@
 }
 
 .footer-logo {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
@@ -370,25 +561,13 @@
   }
 }
 
-@media (max-width: 780px) {
-  .spec-matrix {
-    grid-template-columns: 1fr;
-  }
-
-  .spec-cell {
-    padding: 24px 0;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .spec-cell:last-child {
-    border-bottom: none;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .header-nav {
     display: none;
+  }
+
+  .modes-row {
+    grid-template-columns: 1fr;
   }
 
   .hero-actions {

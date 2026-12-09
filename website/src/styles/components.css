@@ -69,7 +69,7 @@
   color: #ffffff;
 }
 
-/* Modal Submit Button */
+/* Primary Modal Action */
 .btn-primary {
   background: #ffffff;
   color: #000000;
@@ -79,6 +79,19 @@
 
 .btn-primary:hover {
   background: #e8eaed;
+  transform: translateY(-1px);
+}
+
+/* Discord-only Auth CTA inside Modal */
+.btn-discord {
+  background: #5865f2;
+  color: #ffffff;
+  font-weight: 600;
+  width: 100%;
+}
+
+.btn-discord:hover {
+  background: #4752c4;
   transform: translateY(-1px);
 }
 
@@ -275,7 +288,7 @@ dialog.aurora-dialog[data-closing]::backdrop {
 .field {
   display: grid;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .field label {
@@ -302,8 +315,8 @@ dialog.aurora-dialog[data-closing]::backdrop {
 }
 
 .auth-error {
-  min-height: 20px;
-  margin: 4px 0 12px;
+  min-height: 18px;
+  margin: 2px 0 10px;
   font-size: 0.84rem;
   color: #f87171;
 }
