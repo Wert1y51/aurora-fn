@@ -280,24 +280,6 @@
   z-index: 1;
 }
 
-.sx-asset-rift-hero {
-  top: 6%;
-  left: 1%;
-  width: min(310px, 27vw);
-  opacity: 0.78;
-  filter: drop-shadow(0 0 22px rgba(92, 230, 255, 0.25));
-  animation: sxRiftPulse 7s ease-in-out infinite;
-}
-
-.sx-asset-meteor-hero {
-  top: 5%;
-  right: -2%;
-  width: min(440px, 38vw);
-  opacity: 0.92;
-  filter: drop-shadow(0 0 28px rgba(255, 130, 50, 0.24));
-  animation: sxFloatSlow 9.5s ease-in-out infinite;
-}
-
 .sx-asset-meteor-about {
   bottom: -6%;
   left: -4%;
@@ -323,18 +305,6 @@
   }
   50% {
     transform: translate3d(0, -12px, 0);
-  }
-}
-
-@keyframes sxRiftPulse {
-  0%,
-  100% {
-    transform: scale(0.97);
-    opacity: 0.56;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 0.82;
   }
 }
 
@@ -402,16 +372,6 @@
 }
 
 @media (max-width: 780px) {
-  .sx-asset-rift-hero {
-    width: 170px;
-    opacity: 0.48;
-  }
-
-  .sx-asset-meteor-hero {
-    width: 220px;
-    opacity: 0.58;
-  }
-
   .sx-asset-meteor-about {
     width: 200px;
     opacity: 0.24;
